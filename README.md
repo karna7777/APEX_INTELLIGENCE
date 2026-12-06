@@ -1,6 +1,6 @@
 # APEX Intelligence
 
-Independent motorsport research and decision-support project. This repository currently contains Phase 0 planning and an early Phase 1 data pilot; it is not an official Formula 1 product. There are no trained models or performance claims.
+Independent motorsport research and decision-support project, not an official Formula 1 product. The repository contains Phase 0 planning, a Phase 1 data foundation and an exploratory next-lap experiment. The experiment is not the planned verified green-flag pace benchmark.
 
 ## Local setup
 
@@ -34,4 +34,6 @@ For exploratory retrospective resampling, run `.venv/bin/python -m apex.align PA
 
 `python -m apex.ingest` is an experimental FastF1 adapter: timing feeds failed without credentials in the tested environment. It is not the validated pilot path. Do not add credentials to source or logs.
 
-See [pilot findings](docs/data/PILOT_REPORT.md), [project status](PROJECT_STATUS.md) and [research plan](docs/research/ML_RESEARCH_PLAN.md). Data availability at prediction time is unverified; no model-ready feature dataset has been produced.
+See [pilot findings](docs/data/PILOT_REPORT.md), [project status](PROJECT_STATUS.md) and [research plan](docs/research/ML_RESEARCH_PLAN.md). Data availability at prediction time is unverified; the exploratory features are not a verified production dataset.
+
+The [exploratory forecast report](docs/research/EXPLORATORY_FORECAST_V1.md) describes actual results and their limitations. Its local training command is `.venv/bin/python -m apex.forecast configs/phase2_exploratory_split.json --output data/experiments/NEW_DIRECTORY`; the exact frozen snapshots must exist locally. The reported test races have been consumed and cannot serve as an untouched final benchmark.

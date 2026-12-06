@@ -1,6 +1,6 @@
 # Development roadmap
 
-Estimates are rough **solo focused hours**, not calendar promises; learning, source gaps and debugging can substantially increase them. Phases have review gates, and later scope depends on evidence. Phase 0 is the only current deliverable.
+Estimates are rough **solo focused hours**, not calendar promises; learning, source gaps and debugging can substantially increase them. Phases have review gates, and later scope depends on evidence. Phase 0 is approved; Phase 1 and an exploratory Phase 2 are underway. See [project status](PROJECT_STATUS.md).
 
 | Phase | Objective and deliverables | Estimate | Acceptance and tests |
 |---|---|---:|---|

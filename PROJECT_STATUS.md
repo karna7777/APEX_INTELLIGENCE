@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 6 December 2026. Phase 0 approved; Phase 1 in progress. Python 3.12 environment, Git repository and an OpenF1 2023 Bahrain snapshot exist locally. A verified interim lap table and bounded telemetry sample are documented in [pilot findings](docs/data/PILOT_REPORT.md). FastF1 timing retrieval failed in this environment without credentials. No trained model, model metrics, application or deployment exists.
+Updated: 6 December 2026. Phase 0 approved; Phase 1 foundation and an exploratory Phase 2 experiment are in progress. Sixteen OpenF1 race snapshots and a bounded telemetry sample exist locally. [Exploratory results](docs/research/EXPLORATORY_FORECAST_V1.md) include trained classical models, but are not the planned verified clean-pace benchmark. FastF1 timing retrieval failed in this environment without credentials. No application or deployment exists.
 
 ## Decisions to review
 
@@ -11,7 +11,9 @@ Updated: 6 December 2026. Phase 0 approved; Phase 1 in progress. Python 3.12 env
 
 ## Next actions
 
-Finish Phase 1 in [ROADMAP.md](ROADMAP.md): audit telemetry alignment against independent timing where possible, expand source and timestamp audits and the data dictionary, review rights, and audit multi-race endpoint coverage. The [candidate inventory](docs/data/RACE_INVENTORY.md) lists 70 completed races in 2023–2025; only Bahrain has a captured lap dataset. Exploratory resampling remains retrospective and is not ground-truth validated. Selective endpoint refresh records mixed-time provenance, but does not automatically detect changes. Select expanded seasons and lock the split manifest before modelling.
+Finish Phase 1 in [ROADMAP.md](ROADMAP.md): audit telemetry alignment against independent timing where possible, expand source/timestamp audits and the data dictionary, and review data rights. Sixteen predeclared races have been captured and their basic endpoint coverage checked; two returned 404 for pit records. Exploratory resampling remains retrospective and is not ground-truth validated. Selective endpoint refresh records mixed-time provenance, but does not automatically detect changes.
+
+Finish Phase 2: validate conservative green-flag/non-pit eligibility, reserve a fresh untouched test set (the exploratory test is consumed), run grouped walk-forward validation and the clean-pace benchmark, evaluate conditions and intervals, and complete a leakage audit. Do not present the current all-timed-lap results as a clean pace model.
 
 ## Open issues
 

@@ -1,0 +1,213 @@
+{
+  "calibration_absolute_radius_seconds": 4.459999999999994,
+  "code_sha256": "4b2be3665cf29fc9d570e98d7df458d6fae310d3adc2da797b2b9e1491353f0d",
+  "config_sha256": "7d559e3f39c167e02df44f5dbd5971ac9b24230a0bbfd9ab75c172f609303516",
+  "counts": {
+    "calibration": {
+      "examples": 1846,
+      "races": 2
+    },
+    "test": {
+      "examples": 3376,
+      "races": 3
+    },
+    "train": {
+      "examples": 10154,
+      "races": 9
+    },
+    "validation": {
+      "examples": 2106,
+      "races": 2
+    }
+  },
+  "created_at_utc": "2026-12-06T11:41:44.407763+00:00",
+  "eligibility": {
+    "7953": {
+      "examples": 995,
+      "excluded_cutoff_rows": 63,
+      "source_lap_rows": 1058
+    },
+    "9078": {
+      "examples": 1078,
+      "excluded_cutoff_rows": 61,
+      "source_lap_rows": 1139
+    },
+    "9118": {
+      "examples": 1291,
+      "excluded_cutoff_rows": 64,
+      "source_lap_rows": 1355
+    },
+    "9149": {
+      "examples": 1280,
+      "excluded_cutoff_rows": 64,
+      "source_lap_rows": 1344
+    },
+    "9197": {
+      "examples": 1097,
+      "excluded_cutoff_rows": 62,
+      "source_lap_rows": 1159
+    },
+    "9221": {
+      "examples": 950,
+      "excluded_cutoff_rows": 59,
+      "source_lap_rows": 1009
+    },
+    "9472": {
+      "examples": 1069,
+      "excluded_cutoff_rows": 60,
+      "source_lap_rows": 1129
+    },
+    "9507": {
+      "examples": 1050,
+      "excluded_cutoff_rows": 62,
+      "source_lap_rows": 1112
+    },
+    "9550": {
+      "examples": 1344,
+      "excluded_cutoff_rows": 63,
+      "source_lap_rows": 1407
+    },
+    "9590": {
+      "examples": 948,
+      "excluded_cutoff_rows": 61,
+      "source_lap_rows": 1009
+    },
+    "9625": {
+      "examples": 1158,
+      "excluded_cutoff_rows": 58,
+      "source_lap_rows": 1216
+    },
+    "9662": {
+      "examples": 976,
+      "excluded_cutoff_rows": 61,
+      "source_lap_rows": 1037
+    },
+    "9693": {
+      "examples": 870,
+      "excluded_cutoff_rows": 58,
+      "source_lap_rows": 928
+    },
+    "9839": {
+      "examples": 1096,
+      "excluded_cutoff_rows": 60,
+      "source_lap_rows": 1156
+    },
+    "9912": {
+      "examples": 917,
+      "excluded_cutoff_rows": 59,
+      "source_lap_rows": 976
+    },
+    "9979": {
+      "examples": 1363,
+      "excluded_cutoff_rows": 62,
+      "source_lap_rows": 1425
+    }
+  },
+  "features": [
+    "lap_number",
+    "last_lap",
+    "lag2",
+    "lag3",
+    "rolling3"
+  ],
+  "limitations": [
+    "Target population not restricted to green/non-pit laps",
+    "Final source records may contain revisions unavailable at forecast time",
+    "Calibration laps are dependent and races are few; coverage is not guaranteed",
+    "No deep-learning comparison",
+    "No model selection using test data"
+  ],
+  "python": "3.12.13",
+  "scope": "Exploratory all-timed-laps; pit and neutralised laps are not excluded",
+  "selected_on_validation": "persistence",
+  "sklearn": "1.8.0",
+  "source_manifests": {
+    "7953": "612b27d3cb7616b598afb7adeae20789192b88b0228a8d3b2a683263b0f28910",
+    "9078": "2458f2a20fe126da15241b955884744f3add44ff0b0b1706a031326072779129",
+    "9118": "99d85328e6f8ac2caa185a26478ee1b034b23f7b8554709f4fd7246d5ec81cf6",
+    "9149": "d50fdd08ae4ec9c03f09a24b1267da587fbb5e5ab923e9b6b25cca6f66d898a5",
+    "9197": "8335aad2ce2024cafcbb8648a8eed4caf1b65046929a626889c2c092b4416577",
+    "9221": "7250489e8716052485f6721a05bc03189aa33afb938212e8e7f6aa970732217f",
+    "9472": "fa4b6532c6e28ececc6f8e9184c289d5f065fa845a2ca8134c86b99dfa0a5e70",
+    "9507": "e90d17a81850e228ba7a56d14e849ff3269164bee4ba2270fc709bd30ebde3e6",
+    "9550": "3aee8ee5ade665a9eccd028190a7ed2d46fb54ed37ce275b770c12405549efaa",
+    "9590": "4b398e32a3b437e1c7a77bcfc8ca9dab4cc13c8350fed8c876e82ba5fb56b713",
+    "9625": "8154f5d06ae0547ae31bd5b64af5ccfaa564f99b96166f3618a8ea3e3189158b",
+    "9662": "842694db513cdaa9a6cac4e319802a2513bbf6169b4638bce522395da29cc2f3",
+    "9693": "b5e796ba22c0fb41a5b529b2d6de63d54c5a8a6348492e79b0c68c01724c2a5d",
+    "9839": "ea5aa430f25101101f764df8c2782c96c0c8dc05c4efad0ae6e4b8175b1ebca7",
+    "9912": "4fd12e392745528a7d89a6c6ef2b9d5c930abc0b5db1520546551ff4dfbcdaf4",
+    "9979": "642e4faf2b5483bd51f095ff0ba8ae568ee00ade6c87bee25cee98fe9eed42b8"
+  },
+  "test_per_race": {
+    "9839": {
+      "mae_seconds": 1.2917855839416057,
+      "n": 1096,
+      "rmse_seconds": 4.388811977298674
+    },
+    "9912": {
+      "mae_seconds": 1.1882137404580146,
+      "n": 917,
+      "rmse_seconds": 4.196465043522334
+    },
+    "9979": {
+      "mae_seconds": 2.006435069699193,
+      "n": 1363,
+      "rmse_seconds": 4.639570584479118
+    }
+  },
+  "test_persistence": {
+    "mae_seconds": 1.5521800947867295,
+    "n": 3376,
+    "rmse_seconds": 4.441525921288615
+  },
+  "test_rolling3": {
+    "mae_seconds": 1.7927033965244867,
+    "n": 3376,
+    "rmse_seconds": 4.429659135851666
+  },
+  "test_selected": {
+    "empirical_coverage": 0.9342417061611374,
+    "interval_width_seconds": 8.919999999999987,
+    "mae_seconds": 1.5521800947867295,
+    "n": 3376,
+    "nominal_interval": 0.8,
+    "rmse_seconds": 4.441525921288615
+  },
+  "training_seconds": {
+    "linear": 0.0076339160004863515,
+    "random_forest": 4.565187000000151
+  },
+  "validation": {
+    "linear": {
+      "mae_seconds": 9.001413386725549,
+      "n": 2106,
+      "rmse_seconds": 11.402911179724407
+    },
+    "persistence": {
+      "mae_seconds": 1.8408784425451095,
+      "n": 2106,
+      "rmse_seconds": 5.615629235308546
+    },
+    "random_forest": {
+      "mae_seconds": 7.954871278188221,
+      "n": 2106,
+      "rmse_seconds": 46.88201443457918
+    },
+    "rolling3": {
+      "mae_seconds": 2.4066383349161122,
+      "n": 2106,
+      "rmse_seconds": 6.41886349669186
+    },
+    "training_mean": {
+      "mae_seconds": 9.084649972942795,
+      "n": 2106,
+      "rmse_seconds": 10.175424042534686
+    }
+  },
+  "validation_ablation_linear_last_lap_only": {
+    "mae_seconds": 8.611014334094147,
+    "n": 2106,
+    "rmse_seconds": 9.642640583548497
+  }
+}
