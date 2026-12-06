@@ -13,10 +13,18 @@ import pandas as pd
 def verify(path: Path) -> dict:
     manifest = json.loads((path / "manifest.json").read_text())
     for name, metadata in manifest["files"].items():
+        if Path(name).name != name:
+            raise ValueError(f"Invalid manifest file name: {name}")
         if hashlib.sha256((path / name).read_bytes()).hexdigest() != metadata["sha256"]:
             raise ValueError(f"Checksum mismatch: {name}")
     for endpoint, count in manifest["rows"].items():
+        if Path(endpoint).name != endpoint or f"{endpoint}.json" not in manifest["files"]:
+            raise ValueError(f"Missing or invalid endpoint file: {endpoint}")
+        if count and f"{endpoint}.parquet" not in manifest["files"]:
+            raise ValueError(f"Missing Parquet file in manifest: {endpoint}")
         if manifest["http_status"][endpoint] == 404:
+            if count != 0:
+                raise ValueError(f"404 endpoint has rows: {endpoint}")
             continue
         raw = json.loads((path / f"{endpoint}.json").read_text())
         if len(raw) != count:

@@ -36,9 +36,23 @@ def lap_quality(laps: pd.DataFrame) -> dict:
             "null_counts": {str(k): int(v) for k, v in laps.isna().sum().items()}}
 
 
-def capture(session_key: int, output: Path, *, reuse: bool = False) -> Path:
+def capture(session_key: int, output: Path, *, reuse: bool = False,
+            base: Path | None = None, refresh: tuple[str, ...] = ()) -> Path:
     root = output / "raw" / "openf1"
     root.mkdir(parents=True, exist_ok=True)
+    if reuse and (base is not None or refresh):
+        raise ValueError("Reuse cannot be combined with endpoint refresh")
+    if bool(base) != bool(refresh):
+        raise ValueError("Endpoint refresh requires both a base snapshot and endpoint names")
+    if set(refresh) - set(ENDPOINTS) or len(set(refresh)) != len(refresh):
+        raise ValueError("Invalid or duplicate refresh endpoints")
+    base_manifest = None
+    if base is not None:
+        from apex.verify import verify
+        verify(base)
+        base_manifest = json.loads((base / "manifest.json").read_text())
+        if base_manifest.get("source") != "OpenF1" or base_manifest.get("session_key") != session_key or base_manifest.get("endpoints") != list(ENDPOINTS):
+            raise ValueError("Base snapshot does not match this session and endpoint set")
     if reuse:
         from apex.verify import verify
         candidates = sorted(root.glob(f"{session_key}-*"), reverse=True)
@@ -58,12 +72,26 @@ def capture(session_key: int, output: Path, *, reuse: bool = False) -> Path:
     client.mount("https://", HTTPAdapter(max_retries=retry))
     frames = {}
     statuses = {}
+    provenance = {}
     try:
         for index, endpoint in enumerate(ENDPOINTS):
-            if index:
-                time.sleep(2.1)  # Below both the documented per-second and per-minute limits.
+            if base_manifest is not None and endpoint not in refresh:
+                statuses[endpoint] = base_manifest["http_status"][endpoint]
+                for suffix in ("json", "parquet"):
+                    source = base / f"{endpoint}.{suffix}"
+                    if source.exists():
+                        shutil.copyfile(source, temp / source.name)
+                frames[endpoint] = pd.read_parquet(temp / f"{endpoint}.parquet") if base_manifest["rows"][endpoint] else pd.DataFrame()
+                prior = base_manifest.get("endpoint_provenance", {}).get(endpoint)
+                provenance[endpoint] = dict(prior) if prior else {"retrieved_at_utc": base_manifest["retrieved_at_utc"], "origin_snapshot": base.name}
+                if provenance[endpoint]["origin_snapshot"] == "this_snapshot":
+                    provenance[endpoint]["origin_snapshot"] = base.name
+                continue
+            if provenance:
+                time.sleep(2.1)  # Conservative even when earlier endpoints were copied.
             response = client.get(f"https://api.openf1.org/v1/{endpoint}", params={"session_key": session_key}, timeout=(10, 90))
             statuses[endpoint] = response.status_code
+            provenance[endpoint] = {"retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "origin_snapshot": "this_snapshot"}
             # OpenF1 uses 404 for absent records; mandatory tables still fail below.
             if response.status_code == 404 and endpoint not in {"sessions", "laps"}:
                 payload = []
@@ -85,6 +113,9 @@ def capture(session_key: int, output: Path, *, reuse: bool = False) -> Path:
                     "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
                     "request_parameters": {"session_key": session_key}, "endpoints": list(ENDPOINTS),
                     "rows": {name: len(frame) for name, frame in frames.items()}, "http_status": statuses, "files": files,
+                    "endpoint_provenance": provenance,
+                    "base_manifest_sha256": hashlib.sha256((base / "manifest.json").read_bytes()).hexdigest() if base else None,
+                    "refreshed_endpoints": list(refresh) if base else list(ENDPOINTS),
                     "lap_quality": quality,
                     "limitations": ["Final historical records are not proof of point-in-time availability", "Empty optional tables have JSON only", "Review provider terms before redistribution"]}
         (temp / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
@@ -102,8 +133,10 @@ def main() -> None:
     parser.add_argument("--session-key", type=int, default=7953)
     parser.add_argument("--output", type=Path, default=Path("data"))
     parser.add_argument("--reuse", action="store_true", help="Reuse latest verified complete snapshot; otherwise fetch")
+    parser.add_argument("--base", type=Path, help="Verified prior snapshot for selective endpoint refresh")
+    parser.add_argument("--refresh", nargs="+", choices=ENDPOINTS, default=[], help="Endpoints to refresh from the provider")
     args = parser.parse_args()
-    print(capture(args.session_key, args.output, reuse=args.reuse))
+    print(capture(args.session_key, args.output, reuse=args.reuse, base=args.base, refresh=tuple(args.refresh)))
 
 
 if __name__ == "__main__":
