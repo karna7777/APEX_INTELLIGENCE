@@ -11,7 +11,7 @@ Updated: 6 December 2026. Phase 0 approved; Phase 1 in progress. Python 3.12 env
 
 ## Next actions
 
-Finish Phase 1 in [ROADMAP.md](ROADMAP.md): validate telemetry alignment/resampling, expand source and timestamp audits, add endpoint-level incremental refresh and a broader dictionary, review rights, and inventory candidate races. Local snapshot reuse is available but is not freshness-aware. Select expanded seasons and lock the split manifest before modelling.
+Finish Phase 1 in [ROADMAP.md](ROADMAP.md): audit telemetry alignment against independent timing where possible, expand source and timestamp audits, add endpoint-level incremental refresh and a broader dictionary, review rights, and inventory candidate races. Exploratory backward-only resampling has automated tests and a documented sensitivity check; it is retrospective and not yet ground-truth validated. Local snapshot reuse is available but is not freshness-aware. Select expanded seasons and lock the split manifest before modelling.
 
 ## Open issues
 

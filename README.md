@@ -24,7 +24,9 @@ This fetches historical session, laps, stints, weather, race control, pit and dr
 
 Verify a saved snapshot without network access with `.venv/bin/python -m apex.verify PATH_TO_SNAPSHOT`. This checks recorded file hashes and logical equality between nonempty JSON and Parquet tables; it does not authenticate the manifest or establish data correctness.
 
-Create the versioned interim lap table with `.venv/bin/python -m apex.normalize PATH_TO_SNAPSHOT`. The output under `data/interim/openf1/` is tied to the source manifest hash. It keeps invalid rows with quarantine flags and is retrospective, not model-ready. Repeating the command checks and reuses the existing output. Capture a bounded telemetry sample with `.venv/bin/python -m apex.telemetry --session 7953 --driver 1 --start 2023-03-05T15:10:00Z --end 2023-03-05T15:12:00Z`; requests are limited to five minutes. The sample has not been aligned or resampled.
+Create the versioned interim lap table with `.venv/bin/python -m apex.normalize PATH_TO_SNAPSHOT`. The output under `data/interim/openf1/` is tied to the source manifest hash. It keeps invalid rows with quarantine flags and is retrospective, not model-ready. Repeating the command checks and reuses the existing output. Capture a bounded telemetry sample with `.venv/bin/python -m apex.telemetry --session 7953 --driver 1 --start 2023-03-05T15:10:00Z --end 2023-03-05T15:12:00Z`; requests are limited to five minutes.
+
+For exploratory retrospective resampling, run `.venv/bin/python -m apex.align PATH_TO_INTERIM_LAPS PATH_TO_TELEMETRY_SNAPSHOT`. Defaults use a 250 ms grid, a 500 ms maximum sample age and a 1-second boundary flag; all can be configured with `--help`. Output paths are content-addressed by input manifests and parameters. This is not model-ready data: source lap boundaries are approximate, and assigning lap membership uses the next lap's start. See the [alignment guide](docs/learning/TELEMETRY_ALIGNMENT.md).
 
 `python -m apex.ingest` is an experimental FastF1 adapter: timing feeds failed without credentials in the tested environment. It is not the validated pilot path. Do not add credentials to source or logs.
 
