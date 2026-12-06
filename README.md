@@ -1,0 +1,31 @@
+# APEX Intelligence
+
+Independent motorsport research and decision-support project. This repository currently contains Phase 0 planning and an early Phase 1 data pilot; it is not an official Formula 1 product. There are no trained models or performance claims.
+
+## Local setup
+
+On the tested Apple Silicon Mac, Python 3.12 was used:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pytest -q
+```
+
+The lock is a pip freeze of the tested environment, not a cross-platform lock with package hashes. Installation requires network access; package compatibility on other machines is unverified. `pyproject.toml` records direct dependency ranges. Local data and the environment are excluded by `.gitignore`.
+
+## Pilot capture
+
+```sh
+.venv/bin/python -m apex.openf1 --session-key 7953
+```
+
+This fetches historical session, laps, stints, weather, race control, pit and driver records from OpenF1; it writes raw responses, Parquet and a manifest to a new directory under `data/raw/openf1/`. Each run makes network requests and creates a new snapshot. Add `--reuse` to use the latest locally verified matching snapshot without network access; it does not check for upstream changes or expire snapshots. Requests use bounded retries and spacing; optional 404 responses are preserved and reported. Do not run repeatedly without need. Review [OpenF1 terms](https://openf1.org/) before redistribution or commercial use.
+
+Verify a saved snapshot without network access with `.venv/bin/python -m apex.verify PATH_TO_SNAPSHOT`. This checks recorded file hashes and logical equality between nonempty JSON and Parquet tables; it does not authenticate the manifest or establish data correctness.
+
+Create the versioned interim lap table with `.venv/bin/python -m apex.normalize PATH_TO_SNAPSHOT`. The output under `data/interim/openf1/` is tied to the source manifest hash. It keeps invalid rows with quarantine flags and is retrospective, not model-ready. Repeating the command checks and reuses the existing output. Capture a bounded telemetry sample with `.venv/bin/python -m apex.telemetry --session 7953 --driver 1 --start 2023-03-05T15:10:00Z --end 2023-03-05T15:12:00Z`; requests are limited to five minutes. The sample has not been aligned or resampled.
+
+`python -m apex.ingest` is an experimental FastF1 adapter: timing feeds failed without credentials in the tested environment. It is not the validated pilot path. Do not add credentials to source or logs.
+
+See [pilot findings](docs/data/PILOT_REPORT.md), [project status](PROJECT_STATUS.md) and [research plan](docs/research/ML_RESEARCH_PLAN.md). Data availability at prediction time is unverified; no model-ready feature dataset has been produced.
