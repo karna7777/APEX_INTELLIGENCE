@@ -28,8 +28,8 @@ def select_sessions(rows: list[dict], years: list[int], cutoff: datetime) -> tup
         raise ValueError("Missing or duplicate session key")
     if not frame.year.isin(years).all():
         raise ValueError("Provider returned a year outside the request")
-    ends = pd.to_datetime(frame.date_end, utc=True, errors="coerce")
-    starts = pd.to_datetime(frame.date_start, utc=True, errors="coerce")
+    ends = pd.to_datetime(frame.date_end, utc=True, format="ISO8601", errors="coerce")
+    starts = pd.to_datetime(frame.date_start, utc=True, format="ISO8601", errors="coerce")
     completed = ends.notna() & starts.notna() & (ends > starts) & (ends < pd.Timestamp(cutoff))
     cancelled = frame.is_cancelled.fillna(True).astype(bool)
     race = frame.session_name.eq("Race") & frame.session_type.eq("Race")

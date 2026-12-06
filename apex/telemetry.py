@@ -36,7 +36,7 @@ def capture(session: int, driver: int, start: str, end: str, output: Path) -> Pa
     required = {"date", "session_key", "driver_number", "speed", "throttle", "brake", "rpm", "n_gear", "drs"}
     if missing := required - set(frame):
         raise ValueError(f"Missing telemetry fields: {sorted(missing)}")
-    dates = pd.to_datetime(frame.date, utc=True, errors="coerce")
+    dates = pd.to_datetime(frame.date, utc=True, format="ISO8601", errors="coerce")
     if dates.isna().any() or not dates.between(start_ts, end_ts, inclusive="left").all() or not (frame.session_key == session).all() or not (frame.driver_number == driver).all():
         raise ValueError("Telemetry response is outside requested scope")
     delta = dates.sort_values().diff().dt.total_seconds().dropna()

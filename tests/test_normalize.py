@@ -16,7 +16,7 @@ def source_snapshot(tmp_path):
                    date_start=start, lap_duration=duration, is_pit_out_lap=False)
         return row
     records = [lap(1, 90.0, "2023-01-01T00:00:00Z"),
-               lap(3, None, "2023-01-01T00:03:00Z"),
+               lap(3, None, "2023-01-01T00:03:00.123Z"),
                lap(3, -1.0, "2023-01-01T00:02:00Z")]
     (source / "laps.json").write_text(json.dumps(records))
     pd.DataFrame(records).to_parquet(source / "laps.parquet", index=False)
@@ -32,6 +32,7 @@ def test_normalize_flags_and_reuses_verified_output(tmp_path):
     laps = pd.read_parquet(path / "laps.parquet")
     assert laps.quality_quarantine.tolist() == [False, True, True]
     assert laps.quality_missing_duration.sum() == 1
+    assert laps.quality_missing_start.sum() == 0
     assert normalize(source, tmp_path) == path
     (path / "laps.parquet").write_bytes(b"corrupt")
     with pytest.raises(ValueError, match="integrity"):

@@ -10,7 +10,7 @@ import tempfile
 
 import pandas as pd
 
-VERSION = "1"
+VERSION = "2"
 SIGNALS = ["speed", "throttle", "brake", "rpm", "n_gear", "drs"]
 
 
@@ -34,7 +34,7 @@ def align(laps: pd.DataFrame, telemetry: pd.DataFrame, *, session: int, driver: 
     selected = laps[(laps.session_key == session) & (laps.driver_number == driver)].copy()
     if selected.empty or selected.quality_quarantine.isna().any() or selected.quality_quarantine.any():
         raise ValueError("No matching laps or matching laps are quarantined")
-    selected["date_start"] = pd.to_datetime(selected.date_start, utc=True, errors="coerce")
+    selected["date_start"] = pd.to_datetime(selected.date_start, utc=True, format="ISO8601", errors="coerce")
     selected["lap_number"] = pd.to_numeric(selected.lap_number, errors="coerce")
     if selected[["date_start", "lap_number"]].isna().any().any() or selected.lap_number.duplicated().any():
         raise ValueError("Missing or duplicate lap number/start")
@@ -48,7 +48,7 @@ def align(laps: pd.DataFrame, telemetry: pd.DataFrame, *, session: int, driver: 
     if intervals.empty:
         raise ValueError("No consecutive lap boundaries available")
     telemetry = telemetry.copy()
-    telemetry["sample_time"] = pd.to_datetime(telemetry.date, utc=True, errors="coerce")
+    telemetry["sample_time"] = pd.to_datetime(telemetry.date, utc=True, format="ISO8601", errors="coerce")
     if telemetry.sample_time.isna().any() or telemetry.sample_time.duplicated().any():
         raise ValueError("Invalid or duplicate telemetry timestamps")
     telemetry = telemetry.sort_values("sample_time")

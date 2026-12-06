@@ -11,7 +11,7 @@ import tempfile
 import pandas as pd
 from apex.verify import verify
 
-VERSION = "1"
+VERSION = "2"
 COLUMNS = ["session_key", "meeting_key", "driver_number", "lap_number", "date_start",
            "lap_duration", "duration_sector_1", "duration_sector_2", "duration_sector_3",
            "i1_speed", "i2_speed", "st_speed", "is_pit_out_lap"]
@@ -29,7 +29,7 @@ def normalize(snapshot: Path, output: Path) -> Path:
     frame = raw[COLUMNS].copy()
     for name in ["session_key", "meeting_key", "driver_number", "lap_number"]:
         frame[name] = pd.to_numeric(frame[name], errors="coerce")
-    frame["date_start"] = pd.to_datetime(frame["date_start"], utc=True, errors="coerce")
+    frame["date_start"] = pd.to_datetime(frame["date_start"], utc=True, format="ISO8601", errors="coerce")
     for name in ["lap_duration", "duration_sector_1", "duration_sector_2", "duration_sector_3", "i1_speed", "i2_speed", "st_speed"]:
         frame[name] = pd.to_numeric(frame[name], errors="coerce")
     keys = ["session_key", "driver_number", "lap_number"]

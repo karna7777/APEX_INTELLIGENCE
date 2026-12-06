@@ -15,6 +15,8 @@ Finish Phase 1 in [ROADMAP.md](ROADMAP.md): audit telemetry alignment against in
 
 Finish Phase 2: validate conservative green-flag/non-pit eligibility, reserve a fresh untouched test set (the exploratory test is consumed), run grouped walk-forward validation and the clean-pace benchmark, evaluate conditions and intervals, and complete a leakage audit. Do not present the current all-timed-lap results as a clean pace model.
 
+The [pit/stint audit](docs/data/PIT_STINT_AUDIT.md) found that a single lap-number offset does not consistently match pit events to stint starts across the sampled races. Do not use a fixed offset as a clean-lap label without resolving the discrepancies.
+
 ## Open issues
 
 - Completeness beyond the pilot, event timestamp semantics, availability latency and repeatable logical-content reproducibility are unverified.
