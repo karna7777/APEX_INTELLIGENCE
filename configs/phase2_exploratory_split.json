@@ -1,0 +1,66 @@
+{
+  "description": "Exploratory all-timed-lap h=1 benchmark; NOT a green-flag/non-pit benchmark. Split frozen before model fitting and test evaluation.",
+  "source_coverage_sha256": "fad9a7be3b0f899dd700706c1c10fbef312e72e93e3a76ddb68020125f758c00",
+  "snapshots": {
+    "7953": "data/raw/openf1/7953-20261206T113253860909Z-cacb8c00",
+    "9078": "data/raw/openf1/9078-20261206T113624794618Z-98019306",
+    "9118": "data/raw/openf1/9118-20261206T113641611635Z-e06820e6",
+    "9149": "data/raw/openf1/9149-20261206T113658801362Z-ce9097c9",
+    "9221": "data/raw/openf1/9221-20261206T113715935136Z-229b5a42",
+    "9197": "data/raw/openf1/9197-20261206T113732755387Z-a7c0fd3e",
+    "9472": "data/raw/openf1/9472-20261206T113749567498Z-6b1d1c2e",
+    "9507": "data/raw/openf1/9507-20261206T113806479106Z-1e4c102a",
+    "9550": "data/raw/openf1/9550-20261206T113823147332Z-c3e914c8",
+    "9590": "data/raw/openf1/9590-20261206T113840156742Z-281fee1d",
+    "9625": "data/raw/openf1/9625-20261206T113857132738Z-03f864b0",
+    "9662": "data/raw/openf1/9662-20261206T113914394684Z-04f014ae",
+    "9693": "data/raw/openf1/9693-20261206T113931893236Z-049116da",
+    "9979": "data/raw/openf1/9979-20261206T113948536292Z-e45c78e9",
+    "9912": "data/raw/openf1/9912-20261206T114006030353Z-9062f67e",
+    "9839": "data/raw/openf1/9839-20261206T114023143339Z-0faef120"
+  },
+  "manifest_sha256": {
+    "7953": "612b27d3cb7616b598afb7adeae20789192b88b0228a8d3b2a683263b0f28910",
+    "9078": "2458f2a20fe126da15241b955884744f3add44ff0b0b1706a031326072779129",
+    "9118": "99d85328e6f8ac2caa185a26478ee1b034b23f7b8554709f4fd7246d5ec81cf6",
+    "9149": "d50fdd08ae4ec9c03f09a24b1267da587fbb5e5ab923e9b6b25cca6f66d898a5",
+    "9221": "7250489e8716052485f6721a05bc03189aa33afb938212e8e7f6aa970732217f",
+    "9197": "8335aad2ce2024cafcbb8648a8eed4caf1b65046929a626889c2c092b4416577",
+    "9472": "fa4b6532c6e28ececc6f8e9184c289d5f065fa845a2ca8134c86b99dfa0a5e70",
+    "9507": "e90d17a81850e228ba7a56d14e849ff3269164bee4ba2270fc709bd30ebde3e6",
+    "9550": "3aee8ee5ade665a9eccd028190a7ed2d46fb54ed37ce275b770c12405549efaa",
+    "9590": "4b398e32a3b437e1c7a77bcfc8ca9dab4cc13c8350fed8c876e82ba5fb56b713",
+    "9625": "8154f5d06ae0547ae31bd5b64af5ccfaa564f99b96166f3618a8ea3e3189158b",
+    "9662": "842694db513cdaa9a6cac4e319802a2513bbf6169b4638bce522395da29cc2f3",
+    "9693": "b5e796ba22c0fb41a5b529b2d6de63d54c5a8a6348492e79b0c68c01724c2a5d",
+    "9979": "642e4faf2b5483bd51f095ff0ba8ae568ee00ade6c87bee25cee98fe9eed42b8",
+    "9912": "4fd12e392745528a7d89a6c6ef2b9d5c930abc0b5db1520546551ff4dfbcdaf4",
+    "9839": "ea5aa430f25101101f764df8c2782c96c0c8dc05c4efad0ae6e4b8175b1ebca7"
+  },
+  "splits": {
+    "train": [
+      7953,
+      9078,
+      9118,
+      9149,
+      9221,
+      9197,
+      9472,
+      9507,
+      9550
+    ],
+    "validation": [
+      9590,
+      9625
+    ],
+    "calibration": [
+      9662,
+      9693
+    ],
+    "test": [
+      9979,
+      9912,
+      9839
+    ]
+  }
+}
