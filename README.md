@@ -37,3 +37,5 @@ For exploratory retrospective resampling, run `.venv/bin/python -m apex.align PA
 See [pilot findings](docs/data/PILOT_REPORT.md), [project status](PROJECT_STATUS.md) and [research plan](docs/research/ML_RESEARCH_PLAN.md). Data availability at prediction time is unverified; the exploratory features are not a verified production dataset.
 
 The [exploratory forecast report](docs/research/EXPLORATORY_FORECAST_V1.md) describes actual results and their limitations. Its local training command is `.venv/bin/python -m apex.forecast configs/phase2_exploratory_split.json --output data/experiments/NEW_DIRECTORY`; the exact frozen snapshots must exist locally. The reported test races have been consumed and cannot serve as an untouched final benchmark.
+
+The [neural development report](docs/research/NEURAL_EXPLORATORY_V1.md) covers MLP and GRU training and CPU/MPS checks. It is validation-only and does not complete Phase 3; the clean-pace and fresh-test gates remain open.
