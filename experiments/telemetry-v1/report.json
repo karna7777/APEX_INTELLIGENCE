@@ -1,0 +1,208 @@
+{
+  "scope": "Matched clock windows, different track positions. Synthetic feature perturbations only.",
+  "sources": {
+    "data/raw/openf1_telemetry/7953-1-0871cbf204c4/manifest.json": "9e2a5bccdbf51877a26ccbbe25716c7cdc02e4466072f7e409009ba47fd5fb61",
+    "data/raw/openf1_telemetry/7953-11-b702bfe5063c/manifest.json": "2ed8de1ac27b57120fa3b18f17e8dacf0231157d0b3adf7cd8b1e18896ef9d57",
+    "data/raw/openf1_telemetry/9078-1-89aa2825f830/manifest.json": "559c7d6330bea74892c72a1ff0eda9a87ee9f2cc97d6e23796da6b20eca6643e",
+    "data/raw/openf1_telemetry/9078-11-a42d572cf508/manifest.json": "00a1867c65885e9a165dfa0f252d0be07b3a12fc4c7c6f821eac4bcc67122531",
+    "data/raw/openf1_telemetry/9118-1-f94c78be56d9/manifest.json": "735a5f3d2705fed2d51d5063482aa6387eb1209c945b65c7d089eed8d6eac1d9",
+    "data/raw/openf1_telemetry/9118-11-8968d6a12904/manifest.json": "d50c05c837bdcf86fdde1dd9168b7950043a489109d147cdd9b50374f1a5f8f4",
+    "data/raw/openf1_telemetry/9149-1-851760e2b3a5/manifest.json": "9e92d36de57f2f06b79d8a37b9a5ea7a0b910939b4b767891182f66a79cb635a",
+    "data/raw/openf1_telemetry/9149-11-85c28f0e9d01/manifest.json": "5b2fedebece2a6780933189e4ba73bad9bd0efac44620848ba4169fb272276ca",
+    "data/raw/openf1_telemetry/9221-1-5304b708f153/manifest.json": "614193e3a39e63bad86a475c17c043a6bde9896cb1461e61a0f2ddf32f9e039f",
+    "data/raw/openf1_telemetry/9221-11-1cf867179c87/manifest.json": "ec94ab3f7e82307b7645dddd57370fda5fe4c92d95fc1043a05e2d73e9aecff6",
+    "data/raw/openf1_telemetry/9197-1-9c7d6c3acb96/manifest.json": "08344d76c61885cc123b9b6af75ca89ab5a7536fb27c508cd8ec6999eb090d8b",
+    "data/raw/openf1_telemetry/9197-11-7d00cf257f3f/manifest.json": "0531f2b7e0949ce1db50aa9fa318d84772d3e1dcfe278d5a7a14995ddd589535"
+  },
+  "train": [
+    7953,
+    9078,
+    9118
+  ],
+  "validation": 9149,
+  "test": [
+    9221,
+    9197
+  ],
+  "retained": 702,
+  "possible": 720,
+  "test_windows": 238,
+  "scores": {
+    "robust": {
+      "threshold": 1.8062919968766076,
+      "original_flag_rate": 0.058823529411764705,
+      "injected_flag_rate": 1.0,
+      "paired_synthetic_AP": 0.9865191771534044
+    },
+    "reconstruction": {
+      "threshold": 0.1736105978488922,
+      "original_flag_rate": 0.01680672268907563,
+      "injected_flag_rate": 1.0,
+      "paired_synthetic_AP": 0.9929283869125027
+    }
+  },
+  "cluster_centres": [
+    [
+      120.25044115069653,
+      22.369230769230768,
+      27.011194609484072,
+      0.3519406135660006,
+      8165.907891748773,
+      3.3011570782159008
+    ],
+    [
+      263.3695173700103,
+      9.91452991452992,
+      94.81306337470414,
+      0.019851173892206794,
+      11039.16574569335,
+      6.5100739807880235
+    ],
+    [
+      232.7976564969339,
+      37.703125,
+      43.36673000041325,
+      0.43643544264795237,
+      10086.583855584573,
+      6.241983417419998
+    ],
+    [
+      186.90350042361953,
+      18.49056603773585,
+      64.61416381350702,
+      0.15639087892687695,
+      10162.560474045917,
+      4.616366718190714
+    ]
+  ],
+  "columns": [
+    "speed",
+    "speed_step",
+    "throttle",
+    "braking",
+    "rpm",
+    "gear"
+  ],
+  "summaries": [
+    {
+      "session": 7953,
+      "driver": 1,
+      "speed": 199.15357570312705,
+      "speed_step": 19.93220338983051,
+      "throttle": 61.05039036834965,
+      "braking": 0.20306499238518969,
+      "rpm": 9751.58749327742,
+      "gear": 5.250509495649733
+    },
+    {
+      "session": 7953,
+      "driver": 11,
+      "speed": 195.79793211466023,
+      "speed_step": 21.050847457627118,
+      "throttle": 62.120080620201314,
+      "braking": 0.21053703967462692,
+      "rpm": 10183.242356874744,
+      "gear": 4.794504651898917
+    },
+    {
+      "session": 9078,
+      "driver": 1,
+      "speed": 209.55222786070377,
+      "speed_step": 18.46551724137931,
+      "throttle": 61.86136318961396,
+      "braking": 0.21181408231224075,
+      "rpm": 9903.453903521482,
+      "gear": 5.380342265322782
+    },
+    {
+      "session": 9078,
+      "driver": 11,
+      "speed": 207.4245148722196,
+      "speed_step": 18.0,
+      "throttle": 63.022444728592646,
+      "braking": 0.16637687921783684,
+      "rpm": 9839.974304084362,
+      "gear": 5.380547210772336
+    },
+    {
+      "session": 9118,
+      "driver": 1,
+      "speed": 221.4796926874927,
+      "speed_step": 18.966101694915253,
+      "throttle": 70.37003506207976,
+      "braking": 0.18192041732852365,
+      "rpm": 10440.268739402638,
+      "gear": 5.537759474111174
+    },
+    {
+      "session": 9118,
+      "driver": 11,
+      "speed": 216.73290439784495,
+      "speed_step": 22.627118644067796,
+      "throttle": 64.59792258426855,
+      "braking": 0.21418861763117897,
+      "rpm": 10303.212362562706,
+      "gear": 5.450177006574263
+    },
+    {
+      "session": 9149,
+      "driver": 1,
+      "speed": 183.52925712749214,
+      "speed_step": 18.714285714285715,
+      "throttle": 54.985972181934976,
+      "braking": 0.22642239112550921,
+      "rpm": 9829.904036832038,
+      "gear": 4.588711552204614
+    },
+    {
+      "session": 9149,
+      "driver": 11,
+      "speed": 180.90004901282683,
+      "speed_step": 18.035714285714285,
+      "throttle": 55.209144975773405,
+      "braking": 0.19159841867368957,
+      "rpm": 9617.444077357819,
+      "gear": 4.6312368517981355
+    },
+    {
+      "session": 9197,
+      "driver": 1,
+      "speed": 209.84711469941965,
+      "speed_step": 19.694915254237287,
+      "throttle": 65.04529087984773,
+      "braking": 0.15196409518312232,
+      "rpm": 10107.625913837814,
+      "gear": 5.384037705180199
+    },
+    {
+      "session": 9197,
+      "driver": 11,
+      "speed": 207.6379654506898,
+      "speed_step": 23.1864406779661,
+      "throttle": 62.8232731525557,
+      "braking": 0.19954286055784193,
+      "rpm": 10100.203213403194,
+      "gear": 5.2328610990526565
+    },
+    {
+      "session": 9221,
+      "driver": 1,
+      "speed": 217.19399900337595,
+      "speed_step": 15.516666666666667,
+      "throttle": 66.40575524335199,
+      "braking": 0.15461822541350403,
+      "rpm": 10327.751193016149,
+      "gear": 5.501747035071338
+    },
+    {
+      "session": 9221,
+      "driver": 11,
+      "speed": 210.47780869843953,
+      "speed_step": 19.716666666666665,
+      "throttle": 65.29222339866303,
+      "braking": 0.18659763825785497,
+      "rpm": 10278.866522509856,
+      "gear": 5.2526942914326815
+    }
+  ]
+}

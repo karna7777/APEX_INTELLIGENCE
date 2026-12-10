@@ -1,0 +1,208 @@
+{
+  "sessions": [
+    11404,
+    11412,
+    11420,
+    11428,
+    11436
+  ],
+  "calibration": [
+    11404,
+    11412
+  ],
+  "test": [
+    11420,
+    11428,
+    11436
+  ],
+  "protocol": "All v2 races are now development. Last six available development races are expanding validation. Select minimum equal-race MAE among persistence, median, relative L1 boosting and a half-strength blend with persistence. Relative model predicts target minus last from lap number and pairwise timing differences only. Fit on all eligible development. Use both calibration races for pooled finite-sample 80% radius. Score once on all three final races. Same retrospective screen. Report every result and do not retune on test.",
+  "development": [
+    7953,
+    9078,
+    9118,
+    9149,
+    9221,
+    9197,
+    9472,
+    9507,
+    9550,
+    9590,
+    9625,
+    9662,
+    9693,
+    9979,
+    9912,
+    9839,
+    11234,
+    11245,
+    11253,
+    11280,
+    11291,
+    11299,
+    11307,
+    11315,
+    11326,
+    11334,
+    11342,
+    11353,
+    11361,
+    11369,
+    11377,
+    11388,
+    11396
+  ],
+  "sources": {
+    "7953": [
+      "data/raw/openf1/7953-20261206T113253860909Z-cacb8c00",
+      "612b27d3cb7616b598afb7adeae20789192b88b0228a8d3b2a683263b0f28910"
+    ],
+    "9078": [
+      "data/raw/openf1/9078-20261206T113624794618Z-98019306",
+      "2458f2a20fe126da15241b955884744f3add44ff0b0b1706a031326072779129"
+    ],
+    "9118": [
+      "data/raw/openf1/9118-20261206T113641611635Z-e06820e6",
+      "99d85328e6f8ac2caa185a26478ee1b034b23f7b8554709f4fd7246d5ec81cf6"
+    ],
+    "9149": [
+      "data/raw/openf1/9149-20261206T113658801362Z-ce9097c9",
+      "d50fdd08ae4ec9c03f09a24b1267da587fbb5e5ab923e9b6b25cca6f66d898a5"
+    ],
+    "9221": [
+      "data/raw/openf1/9221-20261206T113715935136Z-229b5a42",
+      "7250489e8716052485f6721a05bc03189aa33afb938212e8e7f6aa970732217f"
+    ],
+    "9197": [
+      "data/raw/openf1/9197-20261206T113732755387Z-a7c0fd3e",
+      "8335aad2ce2024cafcbb8648a8eed4caf1b65046929a626889c2c092b4416577"
+    ],
+    "9472": [
+      "data/raw/openf1/9472-20261206T113749567498Z-6b1d1c2e",
+      "fa4b6532c6e28ececc6f8e9184c289d5f065fa845a2ca8134c86b99dfa0a5e70"
+    ],
+    "9507": [
+      "data/raw/openf1/9507-20261206T113806479106Z-1e4c102a",
+      "e90d17a81850e228ba7a56d14e849ff3269164bee4ba2270fc709bd30ebde3e6"
+    ],
+    "9550": [
+      "data/raw/openf1/9550-20261206T113823147332Z-c3e914c8",
+      "3aee8ee5ade665a9eccd028190a7ed2d46fb54ed37ce275b770c12405549efaa"
+    ],
+    "9590": [
+      "data/raw/openf1/9590-20261206T113840156742Z-281fee1d",
+      "4b398e32a3b437e1c7a77bcfc8ca9dab4cc13c8350fed8c876e82ba5fb56b713"
+    ],
+    "9625": [
+      "data/raw/openf1/9625-20261206T113857132738Z-03f864b0",
+      "8154f5d06ae0547ae31bd5b64af5ccfaa564f99b96166f3618a8ea3e3189158b"
+    ],
+    "9662": [
+      "data/raw/openf1/9662-20261206T113914394684Z-04f014ae",
+      "842694db513cdaa9a6cac4e319802a2513bbf6169b4638bce522395da29cc2f3"
+    ],
+    "9693": [
+      "data/raw/openf1/9693-20261206T113931893236Z-049116da",
+      "b5e796ba22c0fb41a5b529b2d6de63d54c5a8a6348492e79b0c68c01724c2a5d"
+    ],
+    "9979": [
+      "data/raw/openf1/9979-20261206T113948536292Z-e45c78e9",
+      "642e4faf2b5483bd51f095ff0ba8ae568ee00ade6c87bee25cee98fe9eed42b8"
+    ],
+    "9912": [
+      "data/raw/openf1/9912-20261206T114006030353Z-9062f67e",
+      "4fd12e392745528a7d89a6c6ef2b9d5c930abc0b5db1520546551ff4dfbcdaf4"
+    ],
+    "9839": [
+      "data/raw/openf1/9839-20261206T114023143339Z-0faef120",
+      "ea5aa430f25101101f764df8c2782c96c0c8dc05c4efad0ae6e4b8175b1ebca7"
+    ],
+    "11234": [
+      "data/raw/openf1/11234-20261209T152506139002Z-91b7f42a",
+      "919db7cc980238168c61b36d352f0a14743a3cf9ae8e2c0b5bab74e65f784367"
+    ],
+    "11245": [
+      "data/raw/openf1/11245-20261209T152522785009Z-6185eb69",
+      "5f785304f47f6d4898a1d15b17bf7880d5a3e5455b6a988d00aa2ea23b29a728"
+    ],
+    "11253": [
+      "data/raw/openf1/11253-20261209T152539630075Z-82868f7d",
+      "50439a459bfcadbd34862a60669c56b03ea480cba84af9e51cbf6e8c8d0df20b"
+    ],
+    "11280": [
+      "data/raw/openf1/11280-20261209T152556571236Z-59dd6589",
+      "e95e998d1ce14ec2b6b7b71bc408ca2ad7d6af404db6ed6919263b63a46c4ada"
+    ],
+    "11291": [
+      "data/raw/openf1/11291-20261209T152613166847Z-8a49e639",
+      "7a0f13a2da3f7bededbbe1cc3eced34ff86e94ef12c8d6dd011f3ab070d6757b"
+    ],
+    "11299": [
+      "data/raw/openf1/11299-20261209T152629951012Z-6748a283",
+      "4c366eeffb99b0e1057c1bd0ce21de88ed530612da4a22819412cabbf5e1897b"
+    ],
+    "11307": [
+      "data/raw/openf1/11307-20261209T152646862840Z-9248816b",
+      "cf52d33cdc67d09a0d7550996d6318d97cd9f805640f8e02befc08fce370771e"
+    ],
+    "11315": [
+      "data/raw/openf1/11315-20261209T152703531457Z-646566fb",
+      "5975d4e7983d47b19b390c84084151478894e886fe267261a2d56fd305975f9d"
+    ],
+    "11326": [
+      "data/raw/openf1/11326-20261210T193456427038Z-900c08f4",
+      "565717626e2c0b0efd99cb98b1794d91e51498b5cd10b1ecb2b6d2a2c36bcadc"
+    ],
+    "11334": [
+      "data/raw/openf1/11334-20261210T193514036519Z-fddab4d2",
+      "6bf2032c5139147bbf9ed6f299c605c125d0a3db74f4c7e88dfc782155df74f8"
+    ],
+    "11342": [
+      "data/raw/openf1/11342-20261210T193530670132Z-de20e031",
+      "e120a8baa617bf41ed9a8ea43c0b5af7afc06c803c2a4d4ebcf7e3634a96913c"
+    ],
+    "11353": [
+      "data/raw/openf1/11353-20261210T193549000376Z-3c96f8a4",
+      "2c7b8d4bf088dccfac2a6f29c5bcd0d7dbc2512ad9d5076b32e65d8c99de4131"
+    ],
+    "11361": [
+      "data/raw/openf1/11361-20261210T193605720240Z-b06aafb7",
+      "ebcce88b500e28375130213cb5ff7a7525b4a508fcc739d7ea115ea13ee8f99e"
+    ],
+    "11369": [
+      "data/raw/openf1/11369-20261210T193622808634Z-134bd313",
+      "ee29dad4ae1dd901bd0c06fa321067534bfe4a0df1a7dbe5612ea9e19483e2b3"
+    ],
+    "11377": [
+      "data/raw/openf1/11377-20261210T193639732710Z-d695f671",
+      "790d56a3118cfd24afeb2c445de185457e5c24a1587a19dfff66880f19e85c8d"
+    ],
+    "11388": [
+      "data/raw/openf1/11388-20261210T193656811590Z-0d23a050",
+      "6609e4e003155a1d4dabf63c9e2a1556cc2058c87d072adbaf7aa38088d29c26"
+    ],
+    "11396": [
+      "data/raw/openf1/11396-20261210T193716542677Z-9f828de9",
+      "25cef04e828ea582d3be1c16711021d088aaf4af1b39f4388749985f7c5ac29a"
+    ],
+    "11404": [
+      "data/raw/openf1/11404-20261210T194000114053Z-be991efa",
+      "982424ba7084eeb476b9a703f160ce2d9592167a54ad1d2b17b97779c246d59b"
+    ],
+    "11412": [
+      "data/raw/openf1/11412-20261210T194017288181Z-cef85d3a",
+      "ba16083ef1d71937b560274cc600a3bdf20332acffeb6ed137321bdeccf0bdc8"
+    ],
+    "11420": [
+      "data/raw/openf1/11420-20261210T194034127377Z-a2028391",
+      "df658dcce50131e7283b3dbf9095d2cd95faf9f0d6da56add09004706115bc53"
+    ],
+    "11428": [
+      "data/raw/openf1/11428-20261210T194050747166Z-23453954",
+      "38b9b6c3647b6cdbb2b318d929c0f1dc8ba7e571cd17fcb3d417347a84e4400b"
+    ],
+    "11436": [
+      "data/raw/openf1/11436-20261210T194107938456Z-6cadbc24",
+      "c3f52ac80c14848dce13e7449f312583c6c0663f7b08298b45068c9162b612d9"
+    ]
+  }
+}

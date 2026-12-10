@@ -1,0 +1,9 @@
+{
+  "replayed": 4956,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "python": "3.12.13",
+  "warm_handler_ms_100_calls_batch_one": {
+    "p50": 1.9699585000000002,
+    "p95": 2.1511101
+  }
+}

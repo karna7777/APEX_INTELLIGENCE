@@ -1,0 +1,62 @@
+{
+  "11353": {
+    "round": 12,
+    "targets": 939,
+    "pit_driver_laps": 65,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "36260f0c1d851b43268dbe347ec69be0664a07f033123fde5f4c0f5fd1a5cbd2",
+      "pitstops": "06695fdec40b1d8cae3e424b308fdb0cbc009b1ab8fa530b3f14db17bbef543d"
+    }
+  },
+  "11361": {
+    "round": 13,
+    "targets": 811,
+    "pit_driver_laps": 30,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "504a8776105f5309721ef3bd9071c473fff248408628f8dca45776160257fbf4",
+      "pitstops": "ee0f90e44d3b68d2f88b00fda543795154b958e9169ee47ca26ffc6f995d7109"
+    }
+  },
+  "11369": {
+    "round": 14,
+    "targets": 829,
+    "pit_driver_laps": 25,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "7056dbc4a7411a3f9e479ecb58d4aa8db7665a1b95de53890536aa977f33e911",
+      "pitstops": "ee6e9ef5436ab52b1f40a67c52d2e5f4e7d59c7d260ba00cba2b206291df2233"
+    }
+  },
+  "11377": {
+    "round": 15,
+    "targets": 628,
+    "pit_driver_laps": 36,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "88308f2655d860ce345ba360a9ef306cd30cf6928953fb8c2a19e92124304aa3",
+      "pitstops": "957bcde3223c8483828ae4994c0c7057d7c1ec75753962beee1d1f34c4ed5a99"
+    }
+  },
+  "11388": {
+    "round": 17,
+    "targets": 955,
+    "pit_driver_laps": 25,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "4efc2b9d5515c1d7ff13677e97bb7565ade55cfd2567a071e0cab64c85e642bf",
+      "pitstops": "082b4cf16346f9a030570a14e05b8225aedb2b4ebbe89a9d494c0a366300230d"
+    }
+  },
+  "11396": {
+    "round": 18,
+    "targets": 794,
+    "pit_driver_laps": 32,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "1f29359d86fb349b987e313ed39ca20cd62e1846ff3a3daac747e57a8e57ab61",
+      "pitstops": "15fbf5f81b2a23360d37ef4ceabcfea238be553706908764be3154aa6e9c7093"
+    }
+  }
+}

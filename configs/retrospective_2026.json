@@ -1,0 +1,6 @@
+{
+  "sessions": [11234,11245,11253,11280,11291,11299,11307,11315],
+  "calibration": [11234,11245,11253],
+  "test": [11280,11291,11299,11307,11315],
+  "protocol": "Historical proxy only. Use the 16 prior races as development, ordered by start. Expanding validation on the last five eligible development races with earlier races for fitting and an internal last race for neural stopping. Select lowest equal-race MAE. Exclude missing evidence with counts. Require at least two calibration and three test races. Pool calibration absolute errors at finite-sample 80% rank. Report all fixed contenders and per-race results. Reserve every subsequent race for future independent work."
+}

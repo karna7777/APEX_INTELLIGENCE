@@ -1,0 +1,32 @@
+{
+  "11420": {
+    "round": 21,
+    "targets": 660,
+    "pit_driver_laps": 23,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "5e74c72b26ea6d6d6fcb043281be6948e71cdecc82f17e608db94ada4dd313ab",
+      "pitstops": "8ac81c398a2b817dc547be2d61108c0a450b90ad3b023160b3a93dcc08b6fbd0"
+    }
+  },
+  "11428": {
+    "round": 22,
+    "targets": 779,
+    "pit_driver_laps": 41,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "2737999e16ba8051dc49f56e42cba56d885fa90d7bd9d99d99301a7ea2d18f5e",
+      "pitstops": "982ae98c605ea7c2d1ea20844972a92077e94d18014a6e38d38df2309b6811d8"
+    }
+  },
+  "11436": {
+    "round": 23,
+    "targets": 847,
+    "pit_driver_laps": 36,
+    "pit_or_following_lap_overlaps": 0,
+    "sha256": {
+      "results": "2954de957b7ed121100e7c12a73bd34f0b531876bb94770312792ff59e9e7434",
+      "pitstops": "47bc556cf084c75c134698e3f65decf7e2f59c2bce8101b1c2978194959ccb10"
+    }
+  }
+}

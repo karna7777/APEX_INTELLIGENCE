@@ -1,0 +1,6 @@
+{
+  "sessions": [11326,11334,11342,11353,11361,11369,11377,11388,11396],
+  "calibration": [11326,11334,11342],
+  "test": [11353,11361,11369,11377,11388,11396],
+  "protocol": "Use all screened v1 races as development. Compare persistence, three-lap median, direct forest and robust residual boosting around the median using last five available development races as expanding folds. Select lowest equal-race MAE before loading calibration and test outcomes. Fit on all development, calibrate pooled 80% absolute error radius on the next three races, evaluate once on six later races. Require at least two calibration and four test races. Keep later races unused. Same retrospective target screen. No claims of live availability."
+}

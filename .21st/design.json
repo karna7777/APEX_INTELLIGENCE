@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "project": {
+    "name": "APEX_INTELLIGENCE",
+    "productType": "Local historical motorsport research workstation",
+    "stack": [
+      "FastAPI",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "web/style.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "background": "#101418",
+      "accent": "#c6f465",
+      "comparison": "#6fc9ff"
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "compact"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Label historical evidence, units and assumptions",
+      "Support narrow screens and keyboard navigation"
+    ],
+    "avoid": [
+      "Simulated live feeds",
+      "Decorative gradients"
+    ]
+  },
+  "decisions": [],
+  "evidence": [],
+  "generatedAt": "2026-12-09T15:29:35.254Z"
+}

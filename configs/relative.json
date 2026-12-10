@@ -1,0 +1,6 @@
+{
+  "sessions":[11404,11412,11420,11428,11436],
+  "calibration":[11404,11412],
+  "test":[11420,11428,11436],
+  "protocol":"All v2 races are now development. Last six available development races are expanding validation. Select minimum equal-race MAE among persistence, median, relative L1 boosting and a half-strength blend with persistence. Relative model predicts target minus last from lap number and pairwise timing differences only. Fit on all eligible development. Use both calibration races for pooled finite-sample 80% radius. Score once on all three final races. Same retrospective screen. Report every result and do not retune on test."
+}

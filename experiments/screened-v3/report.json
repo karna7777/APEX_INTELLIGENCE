@@ -1,0 +1,627 @@
+{
+  "scope": "Retrospective screened next-lap estimate. Live timing unverified.",
+  "lock_sha256": "b26f53fcb0a26869a677d0fa2492bc2725cfb0df8198110c0c12f1cdf21daacd",
+  "code": {
+    "relative": "fde32e7a132eed59d4f3ed91768897b53991002a86d6068f1f5a18b2c3134823",
+    "benchmark": "0ea4563903b58d948e2d9c223dc839f3469c170043e58a0ee67c88709c9e9f7e",
+    "eligibility": "71c536243e38e8bf0f5fe4c1cd766d9954c92798bba67dc8fd8f4ee7def52e8b",
+    "forecast": "4b2be3665cf29fc9d570e98d7df458d6fae310d3adc2da797b2b9e1491353f0d",
+    "neural": "efeaa7b1ce188cc5b6b6f14da67a237ea3cf6965d3e446a889ef31b110d17dd4",
+    "verify": "aa2502405b1ce241e6f3771c448ea694281f0c97eccd54bf1d5d7965d825a16a"
+  },
+  "artifact_sha256": "5f1fcc18082fe60d1404a1bdcc3fbb5b59f3abfab624fa4baf870bffd0c6ef11",
+  "predictions_sha256": "c13ed97edfbb1aff386e2000ac78e1c54265d8bcf60181a37004fc0725a1010b",
+  "audit": {
+    "7953": {
+      "source": 1058,
+      "contiguous": 995,
+      "excluded": "missing endpoint",
+      "retained": 0,
+      "circuit": "Sakhir",
+      "date": "2023-03-05",
+      "partition": "development"
+    },
+    "9078": {
+      "source": 1139,
+      "contiguous": 1078,
+      "excluded": "missing endpoint",
+      "retained": 0,
+      "circuit": "Miami",
+      "date": "2023-05-07",
+      "partition": "development"
+    },
+    "9118": {
+      "source": 1355,
+      "contiguous": 1291,
+      "timing_and_control_candidates": 1204,
+      "retained": 1009,
+      "circuit": "Spielberg",
+      "date": "2023-07-02",
+      "partition": "development"
+    },
+    "9149": {
+      "source": 1344,
+      "contiguous": 1280,
+      "timing_and_control_candidates": 1147,
+      "retained": 786,
+      "circuit": "Zandvoort",
+      "date": "2023-08-27",
+      "partition": "development"
+    },
+    "9221": {
+      "source": 1009,
+      "contiguous": 950,
+      "timing_and_control_candidates": 875,
+      "retained": 625,
+      "circuit": "Lusail",
+      "date": "2023-10-08",
+      "partition": "development"
+    },
+    "9197": {
+      "source": 1159,
+      "contiguous": 1097,
+      "timing_and_control_candidates": 1136,
+      "retained": 876,
+      "circuit": "Yas Marina Circuit",
+      "date": "2023-11-26",
+      "partition": "development"
+    },
+    "9472": {
+      "source": 1129,
+      "contiguous": 1069,
+      "timing_and_control_candidates": 1067,
+      "retained": 809,
+      "circuit": "Sakhir",
+      "date": "2024-03-02",
+      "partition": "development"
+    },
+    "9507": {
+      "source": 1112,
+      "contiguous": 1050,
+      "timing_and_control_candidates": 961,
+      "retained": 787,
+      "circuit": "Miami",
+      "date": "2024-05-05",
+      "partition": "development"
+    },
+    "9550": {
+      "source": 1407,
+      "contiguous": 1344,
+      "timing_and_control_candidates": 1333,
+      "retained": 1044,
+      "circuit": "Spielberg",
+      "date": "2024-06-30",
+      "partition": "development"
+    },
+    "9590": {
+      "source": 1009,
+      "contiguous": 948,
+      "timing_and_control_candidates": 988,
+      "retained": 761,
+      "circuit": "Monza",
+      "date": "2024-09-01",
+      "partition": "development"
+    },
+    "9625": {
+      "source": 1216,
+      "contiguous": 1158,
+      "timing_and_control_candidates": 1088,
+      "retained": 968,
+      "circuit": "Mexico City",
+      "date": "2024-10-27",
+      "partition": "development"
+    },
+    "9662": {
+      "source": 1037,
+      "contiguous": 976,
+      "timing_and_control_candidates": 927,
+      "retained": 797,
+      "circuit": "Yas Marina Circuit",
+      "date": "2024-12-08",
+      "partition": "development"
+    },
+    "9693": {
+      "source": 928,
+      "contiguous": 870,
+      "timing_and_control_candidates": 538,
+      "retained": 468,
+      "circuit": "Melbourne",
+      "date": "2025-03-16",
+      "partition": "development"
+    },
+    "9979": {
+      "source": 1425,
+      "contiguous": 1363,
+      "timing_and_control_candidates": 1231,
+      "retained": 1040,
+      "circuit": "Monte Carlo",
+      "date": "2025-05-25",
+      "partition": "development"
+    },
+    "9912": {
+      "source": 976,
+      "contiguous": 917,
+      "timing_and_control_candidates": 936,
+      "retained": 772,
+      "circuit": "Monza",
+      "date": "2025-09-07",
+      "partition": "development"
+    },
+    "9839": {
+      "source": 1156,
+      "contiguous": 1096,
+      "timing_and_control_candidates": 1136,
+      "retained": 921,
+      "circuit": "Yas Marina Circuit",
+      "date": "2025-12-07",
+      "partition": "development"
+    },
+    "11234": {
+      "source": 1008,
+      "contiguous": 943,
+      "timing_and_control_candidates": 876,
+      "retained": 664,
+      "circuit": "Melbourne",
+      "date": "2026-03-08",
+      "partition": "development"
+    },
+    "11245": {
+      "source": 924,
+      "contiguous": 865,
+      "timing_and_control_candidates": 733,
+      "retained": 628,
+      "circuit": "Shanghai",
+      "date": "2026-03-15",
+      "partition": "development"
+    },
+    "11253": {
+      "source": 1108,
+      "contiguous": 1040,
+      "timing_and_control_candidates": 939,
+      "retained": 779,
+      "circuit": "Suzuka",
+      "date": "2026-03-29",
+      "partition": "development"
+    },
+    "11280": {
+      "source": 1042,
+      "contiguous": 972,
+      "timing_and_control_candidates": 838,
+      "retained": 665,
+      "circuit": "Miami",
+      "date": "2026-05-03",
+      "partition": "development"
+    },
+    "11291": {
+      "source": 1212,
+      "contiguous": 1143,
+      "timing_and_control_candidates": 992,
+      "retained": 826,
+      "circuit": "Montreal",
+      "date": "2026-05-24",
+      "partition": "development"
+    },
+    "11299": {
+      "source": 1452,
+      "contiguous": 1382,
+      "timing_and_control_candidates": 1228,
+      "retained": 1016,
+      "circuit": "Monte Carlo",
+      "date": "2026-06-07",
+      "partition": "development"
+    },
+    "11307": {
+      "source": 1241,
+      "contiguous": 1168,
+      "timing_and_control_candidates": 1123,
+      "retained": 814,
+      "circuit": "Catalunya",
+      "date": "2026-06-14",
+      "partition": "development"
+    },
+    "11315": {
+      "source": 1342,
+      "contiguous": 1273,
+      "timing_and_control_candidates": 1239,
+      "retained": 966,
+      "circuit": "Spielberg",
+      "date": "2026-06-28",
+      "partition": "development"
+    },
+    "11326": {
+      "source": 1114,
+      "contiguous": 1045,
+      "timing_and_control_candidates": 730,
+      "retained": 586,
+      "circuit": "Silverstone",
+      "date": "2026-07-05",
+      "partition": "development"
+    },
+    "11334": {
+      "source": 875,
+      "contiguous": 808,
+      "timing_and_control_candidates": 693,
+      "retained": 598,
+      "circuit": "Spa-Francorchamps",
+      "date": "2026-07-19",
+      "partition": "development"
+    },
+    "11342": {
+      "source": 1432,
+      "contiguous": 1363,
+      "timing_and_control_candidates": 1327,
+      "retained": 1035,
+      "circuit": "Hungaroring",
+      "date": "2026-07-26",
+      "partition": "development"
+    },
+    "11353": {
+      "source": 1372,
+      "contiguous": 1300,
+      "timing_and_control_candidates": 1165,
+      "retained": 939,
+      "circuit": "Zandvoort",
+      "date": "2026-08-23",
+      "partition": "development"
+    },
+    "11361": {
+      "source": 1055,
+      "contiguous": 988,
+      "timing_and_control_candidates": 915,
+      "retained": 811,
+      "circuit": "Monza",
+      "date": "2026-09-06",
+      "partition": "development"
+    },
+    "11369": {
+      "source": 1109,
+      "contiguous": 1039,
+      "timing_and_control_candidates": 996,
+      "retained": 829,
+      "circuit": "Madring",
+      "date": "2026-09-13",
+      "partition": "development"
+    },
+    "11377": {
+      "source": 983,
+      "contiguous": 910,
+      "timing_and_control_candidates": 729,
+      "retained": 628,
+      "circuit": "Baku",
+      "date": "2026-09-26",
+      "partition": "development"
+    },
+    "11388": {
+      "source": 1240,
+      "contiguous": 1170,
+      "timing_and_control_candidates": 1144,
+      "retained": 955,
+      "circuit": "Singapore",
+      "date": "2026-10-11",
+      "partition": "development"
+    },
+    "11396": {
+      "source": 1166,
+      "contiguous": 1097,
+      "timing_and_control_candidates": 967,
+      "retained": 794,
+      "circuit": "Austin",
+      "date": "2026-10-25",
+      "partition": "development"
+    },
+    "11404": {
+      "source": 1369,
+      "contiguous": 1298,
+      "timing_and_control_candidates": 1105,
+      "retained": 904,
+      "circuit": "Mexico City",
+      "date": "2026-11-01",
+      "partition": "calibration"
+    },
+    "11412": {
+      "source": 1437,
+      "contiguous": 1372,
+      "timing_and_control_candidates": 1180,
+      "retained": 906,
+      "circuit": "Interlagos",
+      "date": "2026-11-08",
+      "partition": "calibration"
+    },
+    "11420": {
+      "source": 989,
+      "contiguous": 921,
+      "timing_and_control_candidates": 781,
+      "retained": 660,
+      "circuit": "Las Vegas",
+      "date": "2026-11-22",
+      "partition": "test"
+    },
+    "11428": {
+      "source": 1135,
+      "contiguous": 1041,
+      "timing_and_control_candidates": 1078,
+      "retained": 779,
+      "circuit": "Lusail",
+      "date": "2026-11-29",
+      "partition": "test"
+    },
+    "11436": {
+      "source": 1157,
+      "contiguous": 1091,
+      "timing_and_control_candidates": 1059,
+      "retained": 847,
+      "circuit": "Yas Marina Circuit",
+      "date": "2026-12-06",
+      "partition": "test"
+    }
+  },
+  "folds": [
+    {
+      "session": 11353,
+      "scores": {
+        "persistence": {
+          "n": 939,
+          "mae_seconds": 1.1986773162939297,
+          "rmse_seconds": 5.526887261842042
+        },
+        "median": {
+          "n": 939,
+          "mae_seconds": 3.5864888178913734,
+          "rmse_seconds": 14.976015220404564
+        },
+        "relative": {
+          "n": 939,
+          "mae_seconds": 1.0705284378478919,
+          "rmse_seconds": 5.258545353449366
+        },
+        "blend": {
+          "n": 939,
+          "mae_seconds": 1.1144830786473408,
+          "rmse_seconds": 5.343915560851765
+        }
+      }
+    },
+    {
+      "session": 11361,
+      "scores": {
+        "persistence": {
+          "n": 811,
+          "mae_seconds": 2.1466831072749692,
+          "rmse_seconds": 9.970844472606991
+        },
+        "median": {
+          "n": 811,
+          "mae_seconds": 5.05360542540074,
+          "rmse_seconds": 20.24930295602013
+        },
+        "relative": {
+          "n": 811,
+          "mae_seconds": 1.8395305065407854,
+          "rmse_seconds": 9.121201544440492
+        },
+        "blend": {
+          "n": 811,
+          "mae_seconds": 1.9466466325844822,
+          "rmse_seconds": 9.48183378857658
+        }
+      }
+    },
+    {
+      "session": 11369,
+      "scores": {
+        "persistence": {
+          "n": 829,
+          "mae_seconds": 0.7522388419782868,
+          "rmse_seconds": 2.4920262232218926
+        },
+        "median": {
+          "n": 829,
+          "mae_seconds": 1.2082352231604343,
+          "rmse_seconds": 3.725793596538169
+        },
+        "relative": {
+          "n": 829,
+          "mae_seconds": 0.5852167061770917,
+          "rmse_seconds": 1.4680824996406043
+        },
+        "blend": {
+          "n": 829,
+          "mae_seconds": 0.6213833078663601,
+          "rmse_seconds": 1.572378132527481
+        }
+      }
+    },
+    {
+      "session": 11377,
+      "scores": {
+        "persistence": {
+          "n": 628,
+          "mae_seconds": 1.424740445859873,
+          "rmse_seconds": 6.871518658923681
+        },
+        "median": {
+          "n": 628,
+          "mae_seconds": 1.5062770700636943,
+          "rmse_seconds": 6.981615112537918
+        },
+        "relative": {
+          "n": 628,
+          "mae_seconds": 1.0829081587006324,
+          "rmse_seconds": 4.921370304074296
+        },
+        "blend": {
+          "n": 628,
+          "mae_seconds": 1.243418227746076,
+          "rmse_seconds": 5.868991414610401
+        }
+      }
+    },
+    {
+      "session": 11388,
+      "scores": {
+        "persistence": {
+          "n": 955,
+          "mae_seconds": 1.456461780104712,
+          "rmse_seconds": 4.187266353753661
+        },
+        "median": {
+          "n": 955,
+          "mae_seconds": 1.8382701570680626,
+          "rmse_seconds": 4.223812770025486
+        },
+        "relative": {
+          "n": 955,
+          "mae_seconds": 1.3324565887391813,
+          "rmse_seconds": 3.539703092759507
+        },
+        "blend": {
+          "n": 955,
+          "mae_seconds": 1.095820851791061,
+          "rmse_seconds": 2.974103200678076
+        }
+      }
+    },
+    {
+      "session": 11396,
+      "scores": {
+        "persistence": {
+          "n": 794,
+          "mae_seconds": 0.7965566750629721,
+          "rmse_seconds": 3.258049627896075
+        },
+        "median": {
+          "n": 794,
+          "mae_seconds": 1.1242984886649874,
+          "rmse_seconds": 4.2815544999180215
+        },
+        "relative": {
+          "n": 794,
+          "mae_seconds": 0.5320999559172819,
+          "rmse_seconds": 1.4298812863430284
+        },
+        "blend": {
+          "n": 794,
+          "mae_seconds": 0.6511788149333431,
+          "rmse_seconds": 2.276506183837844
+        }
+      }
+    }
+  ],
+  "validation_race_mae": {
+    "persistence": 1.2958930277624572,
+    "median": 2.3861958637082155,
+    "relative": 1.073790058987144,
+    "blend": 1.1121551522614437
+  },
+  "selected": "relative",
+  "nominal": 0.8,
+  "calibration_n": 1810,
+  "radius": 0.8482371749312847,
+  "test": {
+    "n": 2286,
+    "mae_seconds": 0.7806544577018031,
+    "rmse_seconds": 3.702003374698865,
+    "coverage": 0.8770778652668416,
+    "width": 1.6964743498625694,
+    "lower_loss": 0.3869162157509304,
+    "upper_loss": 0.24400114073990717
+  },
+  "by_race": {
+    "11420": {
+      "n": 660,
+      "mae_seconds": 1.511020661292745,
+      "rmse_seconds": 6.60593496655674,
+      "coverage": 0.8393939393939394,
+      "width": 1.6964743498625694,
+      "lower_loss": 1.0296333202689167,
+      "upper_loss": 0.23992653363361716,
+      "baseline": 1.6288606060606061
+    },
+    "11428": {
+      "n": 779,
+      "mae_seconds": 0.44562445470504874,
+      "rmse_seconds": 0.9327661790294246,
+      "coverage": 0.8844672657252889,
+      "width": 1.6964743498625694,
+      "lower_loss": 0.12239445756270596,
+      "upper_loss": 0.18564463474862491,
+      "baseline": 0.5815211810012837
+    },
+    "11436": {
+      "n": 847,
+      "mae_seconds": 0.5196706064201619,
+      "rmse_seconds": 1.4779526100300615,
+      "coverage": 0.8996458087367178,
+      "width": 1.6964743498625694,
+      "lower_loss": 0.1293827572465099,
+      "upper_loss": 0.3008476092846065,
+      "baseline": 0.5526788665879572
+    }
+  },
+  "by_compound": {
+    "SOFT": {
+      "n": 869,
+      "mae_seconds": 0.7435348371473405,
+      "rmse_seconds": 2.997912875228249,
+      "coverage": 0.8688147295742232,
+      "width": 1.6964743498625694,
+      "lower_loss": 0.285431282245172,
+      "upper_loss": 0.3079252252210906,
+      "baseline": 0.7487479861910241
+    },
+    "MEDIUM": {
+      "n": 870,
+      "mae_seconds": 1.0303697401001213,
+      "rmse_seconds": 5.153571785206648,
+      "coverage": 0.8839080459770114,
+      "width": 1.6964743498625694,
+      "lower_loss": 0.6530227027871888,
+      "upper_loss": 0.22479927958203122,
+      "baseline": 1.2033436781609195
+    },
+    "HARD": {
+      "n": 547,
+      "mae_seconds": 0.44245455747381623,
+      "rmse_seconds": 0.8684229748182639,
+      "coverage": 0.8793418647166362,
+      "width": 1.6964743498625694,
+      "lower_loss": 0.12490115815487729,
+      "upper_loss": 0.1729875937439358,
+      "baseline": 0.545888482632541
+    }
+  },
+  "paired_bootstrap_95": [
+    -0.13589672629623495,
+    -0.033008260167795234
+  ],
+  "median_absolute_error": 0.22716774548159435,
+  "within_one_second": 0.8941382327209099,
+  "permutation_mae_increase": {
+    "lap": 0.010848477815854402,
+    "latest_change": 0.3989390180416243,
+    "previous_change": 0.6490602774938034,
+    "two_lap_change": 0.9510891271806899
+  },
+  "contenders": {
+    "persistence": {
+      "n": 2286,
+      "mae_seconds": 0.8732160979877515,
+      "rmse_seconds": 4.000691905053437
+    },
+    "median": {
+      "n": 2286,
+      "mae_seconds": 1.4894995625546805,
+      "rmse_seconds": 5.959553521519295
+    },
+    "relative": {
+      "n": 2286,
+      "mae_seconds": 0.7806544577018031,
+      "rmse_seconds": 3.702003374698865
+    },
+    "blend": {
+      "n": 2286,
+      "mae_seconds": 0.7883652118330068,
+      "rmse_seconds": 3.7285233881761175
+    }
+  }
+}

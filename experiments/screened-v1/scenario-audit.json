@@ -1,0 +1,26 @@
+{
+  "scope": "Post-test descriptive sensitivity. Overlapping screened triples, no observed alternative stops or legality validation.",
+  "races": 5,
+  "wear_seconds_per_lap": {
+    "0.0": {
+      "n": 3466,
+      "mae_seconds": 3.4768758031308153,
+      "rmse_seconds": 11.701192855988761
+    },
+    "0.12": {
+      "n": 3466,
+      "mae_seconds": 3.4560804218594994,
+      "rmse_seconds": 11.751562509400438
+    },
+    "0.25": {
+      "n": 3466,
+      "mae_seconds": 3.523823538629871,
+      "rmse_seconds": 11.81826852101968
+    }
+  },
+  "repeat_latest": {
+    "n": 3466,
+    "mae_seconds": 3.6456413733410273,
+    "rmse_seconds": 13.529180485856081
+  }
+}
