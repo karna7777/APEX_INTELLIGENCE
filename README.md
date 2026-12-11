@@ -1,8 +1,14 @@
 # APEX Intelligence
 
-APEX Intelligence is a local motorsport research application for exploring historical Formula 1 race timing, forecasting the next lap and comparing single-driver strategy scenarios. It is an independent project with no official Formula 1 affiliation.
+APEX Intelligence is a motorsport research application for exploring historical Formula 1 race timing, forecasting the next lap and comparing single-driver strategy scenarios. It is an independent project with no official Formula 1 affiliation.
 
 **Start here:** [Project report](PROJECT_REPORT.md) · [Demonstration and reproduction guide](docs/research/WORKSTATION.md) · [Evaluation results](experiments/screened-v3/report.json)
+
+## Hosted workstation
+
+Open [APEX Intelligence](https://apex-intelligence-lab.vercel.app) to explore the historical sessions, inspect telemetry, forecast pace and compare strategy scenarios. The browser loads verified research extracts and evaluates the exported model locally.
+
+Run `node scripts/build-site.mjs` to create the deployable site in `dist/`. To regenerate the published records after a verified research build, run `PYTHONPATH=. .venv/bin/python scripts/export_hosted.py` first.
 
 ## Run locally
 

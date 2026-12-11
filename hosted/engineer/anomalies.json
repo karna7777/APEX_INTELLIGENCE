@@ -1,0 +1,1 @@
+{"answer":"The robust detector flagged 100.0% of injected jumps. Mechanical failures are unverified.","source":"telemetry-v1 / scores / robust","evidence":{"threshold":1.8062919968766076,"original_flag_rate":0.058823529411764705,"injected_flag_rate":1.0,"paired_synthetic_AP":0.9865191771534044}}

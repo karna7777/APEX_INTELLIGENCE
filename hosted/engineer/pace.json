@@ -1,0 +1,1 @@
+{"answer":"The validation-selected RELATIVE averaged 0.781 s absolute error on 2286 screened historical laps.","source":"screened-v3 / test","evidence":{"n":2286,"mae_seconds":0.7806544577018031,"rmse_seconds":3.702003374698865,"coverage":0.8770778652668416,"width":1.6964743498625694,"lower_loss":0.3869162157509304,"upper_loss":0.24400114073990717}}
