@@ -51,3 +51,29 @@ def test_missing_model_abstains(tmp_path,monkeypatch):
     api.artifact.cache_clear()
     response = TestClient(api.app).post("/api/forecast",json=dict(lap=5,history=[90,91,92]))
     assert response.status_code == 503
+
+
+def test_context_checks_manifest_and_limits_fields(tmp_path):
+    pytest.importorskip("torch")
+    import json
+    from apex.benchmark import digest
+    from apex.presentation import context
+    (tmp_path / "configs").mkdir()
+    base = tmp_path / "snapshot"
+    base.mkdir()
+    files = {}
+    for name in ("drivers", "stints", "pit", "race_control"):
+        path = base / f"{name}.json"
+        path.write_text(json.dumps([dict(driver_number=8, first_name="A", extra="hidden")]))
+        files[path.name] = {"sha256": digest(path)}
+    manifest = base / "manifest.json"
+    manifest.write_text(json.dumps(dict(files=files)))
+    (tmp_path / "configs/screened_v3.json").write_text(json.dumps(
+        {"sources": {"1": ["snapshot", digest(manifest)]}}))
+    result = context(tmp_path, False, 1)
+    assert result["drivers"][0]["first_name"] == "A"
+    assert "extra" not in result["drivers"][0]
+    assert result["events"] == []
+    (base / "pit.json").write_text("[]")
+    with pytest.raises(ValueError, match="changed"):
+        context(tmp_path, False, 1)

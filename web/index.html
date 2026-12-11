@@ -3,38 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <title>APEX Intelligence · Research workstation</title>
+    <meta name="theme-color" content="#0b0c0d" />
+    <title>APEX Intelligence</title>
+    <link rel="icon" href="/icon.svg" />
+    <link
+      rel="preload"
+      href="/assets/display.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
-    <script defer src="/app.js"></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to analysis</a>
     <header>
-      <strong
-        ><svg class="mark" viewBox="0 0 44 32" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M0 29 21 3h10L11 29zm16 0L33 8l11 21H32l-2-5h-8z"
-          />
-        </svg>
-        APEX <span>INTELLIGENCE</span></strong
-      ><small><span class="dot"></span> HISTORICAL &nbsp; / &nbsp; 2026</small>
+      <div class="bar">
+        <a class="brand" href="#home" aria-label="APEX Intelligence home"
+          ><svg viewBox="0 0 44 32" aria-hidden="true">
+            <path d="M0 29 21 3h10L11 29zm16 0L33 8l11 21H32l-2-5h-8z" /></svg
+          ><span>APEX<small>INTELLIGENCE</small></span></a
+        ><button id="menu" aria-expanded="false" aria-controls="nav">
+          Menu ☰
+        </button>
+        <nav id="nav" aria-label="Workspaces"></nav>
+        <button id="engineer" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-8 4M3 11h4v7H3zM17 11h4v7h-4z"
+            /></svg
+          >Race Engineer
+        </button>
+      </div>
     </header>
-    <div class="shell">
-      <aside>
-        <div class="rail-title">WORKSPACE</div>
-        <nav aria-label="Workspace"></nav>
-        <div class="rail-foot">LOCAL RESEARCH<br />OpenF1 · Jolpica audit</div>
-      </aside>
-      <main>
-        <div class="eyebrow" id="section"></div>
-        <h1></h1>
-        <div id="view" aria-live="polite">Loading research…</div>
-      </main>
-    </div>
+    <main tabindex="-1" id="main">Loading historical research…</main>
     <footer>
-      Independent motorsport research · Unofficial · Historical OpenF1 snapshots
-      · Local workspace
+      <span>APEX INTELLIGENCE &nbsp; / &nbsp; INDEPENDENT RESEARCH</span
+      ><span>Historical OpenF1 data · Unofficial</span>
     </footer>
+    <dialog aria-labelledby="engineerTitle">
+      <div class="row">
+        <h2 id="engineerTitle">Race Engineer</h2>
+        <button id="close" aria-label="Close Race Engineer">✕</button>
+      </div>
+      <div id="brief"></div>
+    </dialog>
+    <noscript
+      >Enable JavaScript to explore the historical workstation.</noscript
+    >
   </body>
 </html>

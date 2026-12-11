@@ -1,59 +1,151 @@
-// Run with playwright-core on NODE_PATH and Chrome installed.
-const { chromium } = require("playwright-core");
+// Install playwright-core and axe-core on NODE_PATH. Run against scripts/start.sh.
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
-    for (const width of [1440, 390]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
-      await page.goto("http://127.0.0.1:8765");
-      await page.locator("figure").waitFor();
-      async function go(i, selector) {
-        await page.locator("nav button").nth(i).click();
-        await page.locator(selector).first().waitFor({ timeout: 12000 });
-        if (
-          await page.evaluate(
-            () => document.documentElement.scrollWidth > innerWidth,
-          )
-        )
-          throw Error("Overflow " + i);
-      }
-      await page.selectOption("#number", { index: 1 });
-      const driver = await page.inputValue("#number");
-      await page.locator("figure svg").press("ArrowRight");
-      if (!(await page.locator(".readout").textContent()).includes("Observed"))
-        throw Error("Chart keyboard inspection failed");
-      if (
-        await page.evaluate(
-          () => document.documentElement.scrollWidth > innerWidth,
-        )
-      )
-        throw Error("Home overflow");
-      await page.screenshot({
-        path: "/private/tmp/apex-" + width + ".png",
-        fullPage: true,
+    for (const width of [1440, 390, 820]) {
+      const p = await browser.newPage({
+        viewport: { width, height: 940 },
+        reducedMotion: width === 390 ? "reduce" : "no-preference",
       });
-      await page.click("#jump");
-      await page.locator("article table").waitFor();
-      if ((await page.inputValue("#driver")) !== driver)
-        throw Error("Lost driver");
-      await go(1, "article table");
-      await page.locator("input[type=range]").fill("1");
-      await go(2, "#channel");
-      await page.selectOption("#channel", "rpm");
-      await go(3, "form");
-      await page.locator("form button").click();
-      await page.locator("section button").click();
-      await page.locator("table").waitFor();
-      await go(5, "#channel");
-      await go(6, "pre");
-      await go(7, "#topic");
-      await page.locator("form button").click();
-      await page.locator("pre").waitFor();
-      if (errors.length) throw Error(errors.join(","));
-      console.log(width, "passed");
-      await page.close();
+      p.setDefaultTimeout(7000);
+      const errors = [],
+        issues = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      p.on("response", (r) => {
+        if (r.status() >= 400) errors.push(r.url() + " " + r.status());
+      });
+      await p.goto("http://127.0.0.1:8765");
+      await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+      const wait = (s) => p.locator(s).first().waitFor();
+      async function check(name, selector) {
+        await wait(selector);
+        await p.evaluate(() => document.fonts.ready);
+        await p.screenshot({
+          path: "/private/tmp/apex-" + name + "-" + width + ".png",
+          fullPage: true,
+          animations: "disabled",
+        });
+        assert.equal(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth,
+          ),
+          false,
+          name + " overflow",
+        );
+        const a = await p.evaluate(async () =>
+          (
+            await axe.run(document, {
+              runOnly: {
+                type: "tag",
+                values: ["wcag2a", "wcag2aa", "wcag21aa"],
+              },
+            })
+          ).violations.map((v) => [
+            v.id,
+            v.nodes.slice(0, 2).map((n) => n.target),
+          ]),
+        );
+        if (a.length) issues.push([name, a]);
+        console.log(width, name, JSON.stringify(a));
+      }
+      async function go(k) {
+        if (await p.locator("#menu").isVisible()) await p.click("#menu");
+        await p.click('nav a[href="#' + k + '"]');
+      }
+      await check("home", "#useLap");
+      console.log(
+        "initial transfer bytes",
+        await p.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .reduce(
+              (n, x) =>
+                n + (x.name.startsWith(location.origin) ? x.transferSize : 0),
+              0,
+            ),
+        ),
+      );
+      if (width === 390)
+        assert.equal(
+          await p
+            .locator(".hero")
+            .evaluate((e) => getComputedStyle(e, "::before").animationName),
+          "none",
+        );
+      await p.click("#nextRace");
+      await wait('h1:text("Qatar")');
+      await p.click("#prevRace");
+      await wait('h1:text("Las Vegas")');
+      await p.selectOption("#compare", { index: 1 });
+      const lap = await p.inputValue("#lap"),
+        driver = await p.inputValue("#driver");
+      await p.click(".actions a");
+      await check("replay", "#lap");
+      assert.equal(await p.inputValue("#lap"), lap);
+      assert.equal(await p.inputValue("#driver"), driver);
+      await p.selectOption("#speed", "4");
+      await p.click("#play");
+      await p.waitForFunction(
+        (x) => document.querySelector("#lap").value !== x,
+        lap,
+      );
+      await p.click("#play");
+      await p.locator("#pacePlot svg").press("Home");
+      assert.equal(await p.inputValue("#lap"), "1");
+      await p.locator("#pacePlot svg").press("ArrowRight");
+      assert.equal(await p.inputValue("#lap"), "2");
+      await p.locator("#lap").fill(lap);
+      await p.click("#useLap");
+      await check("pace", "#send");
+      assert.equal(+(await p.inputValue("[name=lap]")), +lap - 1);
+      const original = (
+        await (
+          await p.request.get("http://127.0.0.1:8765/api/replay/11420")
+        ).json()
+      ).find((x) => x.driver_number == driver && x.lap_number + 1 == lap);
+      assert.equal(
+        await p.locator("#result .big").innerText(),
+        original.prediction.toFixed(3) + " s",
+      );
+      assert.ok(
+        (await p.locator("#result").innerText()).includes(
+          "Recorded target · " + original.target.toFixed(3),
+        ),
+      );
+      await p.click("#send");
+      await check("strategy", "#stop");
+      await p.fill("[name=pit]", "34");
+      await p.click("form button");
+      await wait("#stop");
+      await p.locator("#stop").fill("1");
+      assert.match(await p.locator("#plan").innerText(), /Stop after lap 1/);
+      await go("telemetry");
+      await check("telemetry", "#plots svg");
+      await p.selectOption("#zoom", "12");
+      await p.selectOption("#channel", "rpm");
+      await p.locator("#plots svg").first().press("ArrowRight");
+      assert.ok(
+        await p
+          .locator("#plots svg")
+          .evaluateAll((nodes) =>
+            nodes.every((e) => e.getAttribute("aria-valuenow") === "5"),
+          ),
+      );
+      await go("anomaly");
+      await check("anomaly", "#detector");
+      await p.selectOption("#detector", "reconstruction");
+      await go("research");
+      await check("research", "#distribution .hist");
+      await p.click("#engineer");
+      await p.click("[data-topic=strategy]");
+      await check("engineer", "#brief article h3");
+      await p.keyboard.press("Escape");
+      assert.equal(await p.locator("dialog").isVisible(), false);
+      assert.deepEqual(errors, []);
+      if (issues.length) process.exitCode = 1;
+      await p.close();
     }
   } finally {
     await browser.close();

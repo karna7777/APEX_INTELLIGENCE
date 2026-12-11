@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from apex.benchmark import digest
 from apex.relative import predict
 from apex.strategy import compare
+from apex.presentation import context
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"data/experiments"
@@ -64,6 +65,30 @@ def replay(session:int):
     if g.empty:
         raise HTTPException(404,"No screened laps")
     return g.to_dict("records")
+
+
+@app.get("/api/context/{session}")
+@lru_cache
+def race_context(session:int):
+    if str(session) not in report("screened-v3")["by_race"]:
+        raise HTTPException(404,"No scored race")
+    try:
+        return context(ROOT, LOCAL, session)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(503,"Verified race context unavailable") from exc
+
+
+@app.get("/api/studies")
+def studies():
+    current = report("screened-v3")
+    result = {k:current[k] for k in ("folds","calibration_n","by_compound","code")}
+    result["local_build"] = LOCAL
+    if not LOCAL:
+        sequence = report("sequence-study")
+        result["sequence"] = [{k:t[k] for k in ("cell","optimizer","weight_decay","final")}
+                              for t in sequence["trials"]]
+        result["previous"] = {v:report(v)["test"] for v in ("screened-v1","screened-v2")}
+    return result
 
 
 @app.get("/api/telemetry")

@@ -16,21 +16,34 @@
       "web/style.css"
     ],
     "components": [],
-    "assets": [],
+    "assets": [
+      "web/assets/apex.webp",
+      "web/assets/display.ttf",
+      "web/assets/OFL.txt"
+    ],
     "instructions": []
   },
   "design": {
     "colorMode": "dark",
     "colors": {
-      "background": "#101418",
-      "accent": "#c6f465",
-      "comparison": "#6fc9ff"
+      "background": "#0e1011",
+      "text": "#f3f3ed",
+      "accent": "#d1f654",
+      "comparison": "#78c7ff",
+      "overlay": "#ffbc72"
     },
-    "typography": {},
+    "typography": {
+      "display": "Barlow Condensed ExtraBold Italic",
+      "body": "System sans serif",
+      "numbers": "System monospace with tabular numerals"
+    },
     "spacing": {},
     "radius": {},
     "shadows": {},
-    "motion": {},
+    "motion": {
+      "entrance": "Once per session; respects reduced motion",
+      "playback": "User-controlled 0.5–4×"
+    },
     "density": "compact"
   },
   "components": {
@@ -48,7 +61,11 @@
       "Decorative gradients"
     ]
   },
-  "decisions": [],
-  "evidence": [],
+  "decisions": [
+    "Use event-led navigation with a shared lap cursor, a separate telemetry clock and a contextual evidence panel."
+  ],
+  "evidence": [
+    "docs/design/DIRECTIONS.md"
+  ],
   "generatedAt": "2026-12-09T15:29:35.254Z"
 }
