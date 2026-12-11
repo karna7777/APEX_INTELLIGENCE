@@ -99,7 +99,7 @@ export async function render(page, main, active) {
       S.compare,
     ) +
     "</div></div>" +
-    '<div class="deck"><div class="trace"><div class="row"><h3>Race pace</h3><div class="controls">' +
+    '<div class="deck broadcast"><section class="timing"><h3>Lap timing</h3><div class="towerHead"><span>RANK / DRIVER</span><span id="towerLap"></span></div><div class="towerRows" id="tower"></div><p class="note">Scored lap times · gaps to fastest</p></section><div class="trace"><div class="row"><h3>Race pace</h3><div class="controls">' +
     (replay
       ? '<label class="check"><input type="checkbox" id="follow" checked> Through selected lap</label>'
       : "") +
@@ -178,9 +178,66 @@ export async function render(page, main, active) {
     window.dispatchEvent(new Event("hashchange"));
   }
   $("#race").onchange = (e) => change(e.target.value);
+  const timingByLap = new Map();
+  for (const row of rows) {
+    const lap = row.lap_number + 1;
+    if (!timingByLap.has(lap)) timingByLap.set(lap, []);
+    timingByLap.get(lap).push(row);
+  }
+  for (const field of timingByLap.values())
+    field.sort(
+      (a, b) => a.target - b.target || a.driver_number - b.driver_number,
+    );
+  const tower = $("#tower");
+  tower.onclick = (event) => {
+    const row = event.target.closest("[data-driver]");
+    if (!row) return;
+    const driver = $("#driver");
+    driver.value = row.dataset.driver;
+    driver.dispatchEvent(new Event("change"));
+    tower
+      .querySelector('[aria-pressed="true"]')
+      ?.focus({ preventScroll: true });
+  };
+  function updateTower(lap) {
+    const field = timingByLap.get(lap) || [];
+    $("#towerLap").textContent = "LAP " + lap;
+    if (!field.length) {
+      tower.innerHTML = "<p>No scored drivers on this lap.</p>";
+      return;
+    }
+    const leader = field[0].target;
+    tower.innerHTML = field
+      .map((row, index) => {
+        const driver = row.driver_number;
+        const code = drivers.get(driver)?.name_acronym || "#" + driver;
+        const gap = index ? signed(row.target - leader) + " s" : clock(leader);
+        return (
+          '<button data-driver="' +
+          driver +
+          '" aria-pressed="' +
+          (driver === S.driver) +
+          '" aria-label="' +
+          esc(name(driver)) +
+          " · rank " +
+          (index + 1) +
+          " · " +
+          gap +
+          '"><span>' +
+          String(index + 1).padStart(2, "0") +
+          "</span><strong>" +
+          esc(code) +
+          "</strong><b>" +
+          gap +
+          "</b></button>"
+        );
+      })
+      .join("");
+  }
   function selectLap(lap) {
     S.lap = Math.max(1, Math.min(max, +lap));
     slider.value = S.lap;
+    updateTower(S.lap);
     if (replay && $("#follow").checked) drawChart();
     else mark(chart, S.lap);
     $("#counter").textContent =

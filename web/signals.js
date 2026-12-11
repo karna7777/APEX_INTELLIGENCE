@@ -19,6 +19,29 @@ const channels = {
   rpm: ["Engine speed", "rpm"],
   speed_step: ["Largest speed change", "km/h"],
 };
+function pedalDisplay(sample) {
+  return (
+    '<div class="pedals">' +
+    [
+      ["Mean throttle", sample.throttle, "throttle"],
+      ["Samples braking", 100 * sample.braking, "brake"],
+    ]
+      .map(
+        ([label, value, kind]) =>
+          "<div><span>" +
+          label +
+          "</span><b>" +
+          n(value, 1) +
+          '%</b><i class="' +
+          kind +
+          '" aria-hidden="true"><em style="width:' +
+          Math.min(100, Math.max(0, value)) +
+          '%"></em></i></div>',
+      )
+      .join("") +
+    "</div>"
+  );
+}
 export async function render(page, main, active) {
   const anomaly = page === "anomaly",
     t = await get("telemetry");
@@ -141,8 +164,10 @@ export async function render(page, main, active) {
             ids[i] +
             "</h3>" +
             (x
-              ? '<dl class="list">' +
+              ? pedalDisplay(x) +
+                '<dl class="list">' +
                 Object.entries(channels)
+                  .filter(([k]) => k !== "throttle" && k !== "braking")
                   .map(
                     ([k, [title, u]]) =>
                       "<dt>" +

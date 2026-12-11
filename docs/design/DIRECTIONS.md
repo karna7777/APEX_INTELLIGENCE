@@ -2,7 +2,7 @@
 
 The original eight-view workflow passed its desktop and mobile smoke test. The old web/app.js mixed navigation, rendering, global selections and async requests. The sidebar consumed horizontal chart space and collapsed into an easily missed scrolling strip. The race handoff kept a driver but lost the lap. Charts used fixed-size labels, individual cursors and similar line treatments regardless of meaning. Replay had no transport. Research evidence and strategy assumptions were hard to find during investigation.
 
-Retain the Python contracts, locked experiments, native SVG, accessible form controls, lime identity and the forecast-to-strategy handoff. Replace the shell, chart interaction and per-page state. Separate modules suffice for the small historical payloads. A framework migration would add build and deployment complexity. The local 21st CLI required sign-in for catalog access. The references below use the original project and its data contracts.
+Retain the Python contracts, locked experiments, native SVG, accessible form controls, motorsport identity and the forecast-to-strategy handoff. Replace the shell, chart interaction and per-page state. Separate modules suffice for the small historical payloads. A framework migration would add build and deployment complexity. The local 21st CLI required sign-in for catalog access. The references below use the original project and its data contracts.
 
 ## Three composition studies
 
@@ -22,7 +22,7 @@ The atlas best supports spatial exploration. The original telemetry windows have
 
 ## Selected design
 
-A horizontal workspace bar and contextual engineer replace the permanent rail. The event opening uses original illustrative car art, a compressed italic display face, warm white on carbon and a single lime action colour. The first entrance is a brief, dismissible inline reveal. No loading theatre or blocked content. Measured traces are solid, forecasts dashed, uncertainty shaded and alternate comparisons separately labelled. Tabular numerals, hairline separators and open layouts keep units close to values.
+A horizontal workspace bar and contextual engineer replace the permanent rail. The event opening uses original illustrative car art, a compressed italic display face, warm white on carbon and a single vermilion action colour. The first entrance is a brief, dismissible inline reveal. No loading theatre or blocked content. Measured traces are solid, forecasts dashed, uncertainty shaded and alternate comparisons separately labelled. Tabular numerals, hairline separators and open layouts keep units close to values.
 
 The signature interaction is a shared lap cursor. Inspect a scored point, advance through the original lap numbers, compare another driver on that lap, then carry the three actual preceding times into a forecast. Gaps stay visible. The engineer reads the same selection. Telemetry uses its own shared five-second clock because the races differ. Strategy uses stint lengths and paired time differences. Research uses an editorial report. No map, position marker, sector alignment or continuous race animation is inferred from missing evidence.
 
