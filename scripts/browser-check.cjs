@@ -3,25 +3,38 @@ const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const origin = process.env.APEX_CHECK_URL || "http://127.0.0.1:8765";
   try {
     for (const width of [1440, 390, 820]) {
       const p = await browser.newPage({
         viewport: { width, height: 940 },
         reducedMotion: width === 390 ? "reduce" : "no-preference",
       });
-      p.setDefaultTimeout(7000);
+      p.setDefaultTimeout(process.env.APEX_CHECK_URL ? 30000 : 7000);
       const errors = [],
         issues = [];
       p.on("pageerror", (e) => errors.push(e.message));
+      p.on("requestfailed", (request) => {
+        if (request.failure()?.errorText !== "net::ERR_ABORTED")
+          console.error("Request failed", request.url(), request.failure());
+      });
       p.on("response", (r) => {
         if (r.status() >= 400) errors.push(r.url() + " " + r.status());
       });
-      await p.goto("http://127.0.0.1:8765");
+      await p.goto(origin);
       await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       const wait = (s) => p.locator(s).first().waitFor();
       async function check(name, selector) {
         await wait(selector);
-        await p.evaluate(() => document.fonts.ready);
+        await p.evaluate(async () => {
+          await document.fonts.ready;
+          const banner = document.querySelector(".hero");
+          if (banner) {
+            const image = new Image();
+            image.src = "/assets/apex.webp";
+            await image.decode();
+          }
+        });
         await p.screenshot({
           path: "/private/tmp/apex-" + name + "-" + width + ".png",
           fullPage: true,
@@ -54,7 +67,7 @@ const { chromium } = require("playwright-core"),
         if (await p.locator("#menu").isVisible()) await p.click("#menu");
         await p.click('nav a[href="#' + k + '"]');
       }
-      await check("home", "#useLap");
+      await check("home", "#enter");
       console.log(
         "initial transfer bytes",
         await p.evaluate(() =>
@@ -67,6 +80,33 @@ const { chromium } = require("playwright-core"),
             ),
         ),
       );
+      assert.equal(await p.locator(".feature").count(), 8);
+      assert.equal(
+        await p.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((e) => e.name.includes("three.module")),
+        ),
+        false,
+      );
+      await p.click("#upcoming");
+      assert.equal(await p.getAttribute("#enter", "href"), "#replay");
+      await p.click("#previous");
+      await p.click("#showCar");
+      await check("car", "#stage canvas, #stage img");
+      if (await p.locator("#stage canvas").count()) {
+        await p.locator("#stage canvas").press("ArrowRight");
+        await p.getByRole("button", { name: "Focus on cockpit" }).click();
+        assert.equal(
+          await p.getAttribute("#component a", "href"),
+          "#telemetry",
+        );
+      }
+      await p.click('[data-view="tyres"]');
+      assert.equal(await p.getAttribute("#component a", "href"), "#strategy");
+      await p.keyboard.press("Escape");
+      await p.click("#enter");
+      await check("mission", "#useLap");
       if (width === 390)
         assert.equal(
           await p
@@ -102,7 +142,12 @@ const { chromium } = require("playwright-core"),
       assert.equal(+(await p.inputValue("[name=lap]")), +lap - 1);
       const original = (
         await (
-          await p.request.get("http://127.0.0.1:8765/api/replay/11420")
+          await p.request.get(
+            origin +
+              (process.env.APEX_CHECK_URL
+                ? "/records/replay/11420.json"
+                : "/api/replay/11420"),
+          )
         ).json()
       ).find((x) => x.driver_number == driver && x.lap_number + 1 == lap);
       assert.equal(

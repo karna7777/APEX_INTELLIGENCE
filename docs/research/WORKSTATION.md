@@ -4,7 +4,7 @@ Independent, local research software. The primary task is predicting the duratio
 
 ## Run and demonstrate
 
-From the repository root, use Python 3.12 and install the locked dependencies as described in the README. On the original machine run `./scripts/start.sh`, then open [Mission Control](http://127.0.0.1:8765). Stop the foreground server with Ctrl+C. Keep it on loopback. There is no authentication or public hosting configuration.
+From the repository root, use Python 3.12 and install the locked dependencies as described in the README. On the original machine run `./scripts/start.sh`, then open [Mission Control](http://127.0.0.1:8765/#mission). Stop the foreground server with Ctrl+C. Keep it on loopback. There is no authentication or public hosting configuration.
 
 1. Choose a race and driver in Mission Control. Select a comparison driver, open Race Replay and scrub the lap strip. Replay follows the selected lap by default. Turn off “Through selected lap” to inspect the complete trace. Stint and event controls jump to their reported lap. Blank sections represent missing or excluded observations.
 2. Use “Inspect forecast” on a scored lap to replay the estimate from its three recorded input times, or enter three completed times in chronological order in Pace Forecast. Send the point estimate into Strategy Lab. Vary pit cost and degradation. Inspect the difference from staying out, including a two-second pit penalty sensitivity.

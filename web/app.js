@@ -12,7 +12,8 @@ import {
   error,
 } from "./core.js";
 const pages = {
-  home: "Mission Control",
+  home: "Home",
+  mission: "Mission Control",
   replay: "Race Replay",
   telemetry: "Telemetry",
   pace: "Pace Forecast",
@@ -24,7 +25,7 @@ const nav = $("#nav"),
   main = $("#main"),
   dialog = $("dialog");
 nav.innerHTML = Object.entries(pages)
-  .map(([k, v]) => '<a href="#' + k + '">' + v + "</a>")
+  .map(([k, v]) => `<a href="#${k}">${v}</a>`)
   .join("");
 function menu(open) {
   nav.classList.toggle("open", open);
@@ -58,9 +59,15 @@ async function route() {
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
+  main.dataset.page = k;
   try {
+    if (k === "home") {
+      const { render } = await import("./intro.js");
+      if (v === version) cleanup = render(main);
+      return;
+    }
     const file = {
-      home: "race",
+      mission: "race",
       replay: "race",
       telemetry: "signals",
       anomaly: "signals",

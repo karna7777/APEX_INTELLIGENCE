@@ -6,13 +6,15 @@ APEX Intelligence is a motorsport research application for exploring historical 
 
 ## Hosted workstation
 
-Open [APEX Intelligence](https://apex-intelligence-lab.vercel.app) to explore the historical sessions, inspect telemetry, forecast pace and compare strategy scenarios. The browser loads verified research extracts and evaluates the exported model locally.
+Open [APEX Intelligence](https://apex-intelligence-lab.vercel.app) for a guide to the eight workspaces, or go straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). The browser loads verified research extracts and evaluates the exported model locally.
+
+Choose **Explore in 3D** to rotate the illustrative car by dragging or using the arrow keys. Select the front wing for Race Replay, the cockpit for Telemetry Studio or the rear tyres for Strategy Lab. The viewer loads Three.js on demand and offers a photo tour on devices without WebGL 2.
 
 Run `node scripts/build-site.mjs` to create the deployable site in `dist/`. To regenerate the published records after a verified research build, run `PYTHONPATH=. .venv/bin/python scripts/export_hosted.py` first.
 
 ## Run locally
 
-On the configured project Mac, run the following from the repository root and open [Mission Control](http://127.0.0.1:8765). Stop the server with Ctrl+C.
+On the configured project Mac, run the following from the repository root and open [Mission Control](http://127.0.0.1:8765/#mission). Stop the server with Ctrl+C.
 
 ```sh
 ./scripts/start.sh

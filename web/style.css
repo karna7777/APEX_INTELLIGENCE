@@ -7,15 +7,17 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #0e1011;
+  --bg: #0b0d10;
   --ink: #f3f3ed;
   --dim: #afb4b5;
-  --line: #323638;
-  --accent: #ff795b;
+  --line: #30343a;
+  --red: #e4212b;
+  --signal: #ff343a;
+  --accent: #ff645e;
   --ice: #78c7ff;
   --amber: #ffbc72;
-  --surface: #171a1b;
-  --black: #08090a;
+  --surface: #15191e;
+  --black: #080a0d;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --edge: clamp(18px, 4.6vw, 84px);
   font:
@@ -101,7 +103,7 @@ button.primary {
 }
 .primary:hover,
 button.primary:hover:not(:disabled) {
-  background: #ffab92;
+  background: #ff8c84;
   color: var(--black);
 }
 :focus-visible {
@@ -151,7 +153,7 @@ footer {
 }
 .brand svg {
   width: 39px;
-  fill: var(--accent);
+  fill: var(--signal);
 }
 .brand small {
   display: block;
@@ -160,7 +162,7 @@ footer {
 }
 nav {
   display: flex;
-  gap: clamp(14px, 2vw, 35px);
+  gap: clamp(15px, 1.65vw, 32px);
 }
 nav a {
   display: flex;
@@ -176,8 +178,8 @@ nav a:hover {
   color: var(--ink);
 }
 nav [aria-current="page"] {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: white;
+  border-color: var(--signal);
 }
 #engineer {
   display: inline-flex;
@@ -997,7 +999,7 @@ footer {
   flex: auto;
 }
 .hero::before {
-  filter: hue-rotate(-59deg) saturate(1.2);
+  filter: hue-rotate(-85deg) saturate(1.55);
 }
 .timing {
   padding-right: 20px;
@@ -1045,7 +1047,7 @@ footer {
 .towerRows button[aria-pressed="true"] {
   box-shadow: inset 3px 0 var(--accent);
   background: #382420;
-  color: #ffd9ca;
+  color: #ffdad7;
 }
 .towerRows button:focus-visible {
   outline-offset: -2px;

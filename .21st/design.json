@@ -8,29 +8,33 @@
       "HTML",
       "CSS",
       "JavaScript",
-      "SVG"
+      "SVG",
+      "Three.js"
     ]
   },
   "sources": {
     "tokens": [
-      "web/style.css"
+      "web/style.css",
+      "web/intro.css"
     ],
     "components": [],
     "assets": [
       "web/assets/apex.webp",
       "web/assets/display.ttf",
-      "web/assets/OFL.txt"
+      "web/assets/OFL.txt",
+      "web/assets/grand-prix.webp"
     ],
     "instructions": []
   },
   "design": {
     "colorMode": "dark",
     "colors": {
-      "background": "#0e1011",
+      "background": "#0b0d10",
       "text": "#f3f3ed",
-      "accent": "#ff795b",
+      "accent": "#ff645e",
       "comparison": "#78c7ff",
-      "overlay": "#ffbc72"
+      "overlay": "#ffbc72",
+      "action": "#e4212b"
     },
     "typography": {
       "display": "Barlow Condensed ExtraBold Italic",
@@ -41,7 +45,7 @@
     "radius": {},
     "shadows": {},
     "motion": {
-      "entrance": "Once per session; respects reduced motion",
+      "entrance": "Brief camera move on Home, first session reveal in Mission Control, reduced motion supported",
       "playback": "User-controlled 0.5–4×"
     },
     "density": "compact"
@@ -62,7 +66,8 @@
     ]
   },
   "decisions": [
-    "Use event-led navigation with a shared lap cursor, a separate telemetry clock and a contextual evidence panel."
+    "Use event-led navigation with a shared lap cursor, a separate telemetry clock and a contextual evidence panel.",
+    "Open on a cinematic race programme with a workspace directory and optional interactive car. Preserve direct hash routes and keep illustrations separate from measured values."
   ],
   "evidence": [
     "docs/design/DIRECTIONS.md"

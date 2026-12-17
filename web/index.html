@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0b0c0d" />
+    <meta name="theme-color" content="#090b0e" />
     <title>APEX Intelligence</title>
     <link rel="icon" href="/icon.svg" />
     <link
@@ -14,10 +14,11 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/intro.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to analysis</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="bar">
         <a class="brand" href="#home" aria-label="APEX Intelligence home"
@@ -25,7 +26,7 @@
             <path d="M0 29 21 3h10L11 29zm16 0L33 8l11 21H32l-2-5h-8z" /></svg
           ><span>APEX<small>INTELLIGENCE</small></span></a
         ><button id="menu" aria-expanded="false" aria-controls="nav">
-          Menu ☰
+          Menu <span aria-hidden="true">☰</span>
         </button>
         <nav id="nav" aria-label="Workspaces"></nav>
         <button id="engineer" aria-haspopup="dialog">
