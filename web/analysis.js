@@ -119,6 +119,8 @@ function pace(main) {
 }
 function strategy(main) {
   const q = { ...S.scenario, pace: S.pendingPace ?? S.scenario.pace };
+  let previewStop = S.previewStop;
+  delete S.previewStop;
   main.innerHTML =
     heading(
       "Scenario simulation / Single driver",
@@ -218,7 +220,10 @@ function strategy(main) {
       cursor: s.best,
     });
     slider.oninput = () => choose(+slider.value);
-    choose(s.best);
+    const selectedStop = s.rows[previewStop] ? previewStop : s.best;
+    slider.value = selectedStop;
+    choose(selectedStop);
+    previewStop = undefined;
   });
 }
 async function research(main, active) {

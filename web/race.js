@@ -13,6 +13,20 @@ import {
   heading,
 } from "./core.js";
 import { plot, mark } from "./plots.js";
+import { circuits } from "./circuits.js";
+
+function circuitOutline(key, name) {
+  const points = circuits[key];
+  if (!points) return "";
+  const xs = points.map(([x]) => x),
+    ys = points.map(([, y]) => y);
+  const x = Math.min(...xs),
+    y = Math.min(...ys);
+  const bounds = [x, y, Math.max(...xs) - x, Math.max(...ys) - y].join(" ");
+  return `<svg class="outline" role="img" aria-label="${esc(name)} circuit outline" viewBox="${bounds}">
+    <polygon points="${points.join(" ")}" pathLength="1"/>
+  </svg>`;
+}
 const venues = {
   11420: ["Las Vegas", "21", "🇺🇸", "Las Vegas Strip Circuit"],
   11428: ["Qatar", "22", "🇶🇦", "Lusail International Circuit"],
@@ -73,7 +87,9 @@ export async function render(page, main, active) {
     date +
     ' UTC</p><div class="actions"><a class="primary" href="#replay">▷ &nbsp; Race replay</a><button id="switch" aria-expanded="false">Change race &nbsp;⌄</button></div><div id="picker" hidden>' +
     raceSelect +
-    '</div></div><div class="heroFoot"><small>HISTORICAL SESSION</small><div><button id="prevRace" aria-label="Previous race">←</button> <b>0' +
+    "</div></div>" +
+    circuitOutline(key, circuit) +
+    '<div class="heroFoot"><small>HISTORICAL SESSION</small><div><button id="prevRace" aria-label="Previous race">←</button> <b>0' +
     (keys.indexOf(key) + 1) +
     " / 0" +
     keys.length +

@@ -22,7 +22,11 @@
       "web/assets/apex.webp",
       "web/assets/display.ttf",
       "web/assets/OFL.txt",
-      "web/assets/grand-prix.webp"
+      "web/assets/frozen.webp",
+      "web/assets/frozen-mobile.webp",
+      "web/assets/visor.webp",
+      "web/assets/pitwall.webp",
+      "web/assets/finish.webp"
     ],
     "instructions": []
   },
@@ -31,10 +35,10 @@
     "colors": {
       "background": "#0b0d10",
       "text": "#f3f3ed",
-      "accent": "#ff645e",
+      "accent": "#ff8356",
       "comparison": "#78c7ff",
       "overlay": "#ffbc72",
-      "action": "#e4212b"
+      "action": "#c43508"
     },
     "typography": {
       "display": "Barlow Condensed ExtraBold Italic",
@@ -67,7 +71,7 @@
   },
   "decisions": [
     "Use event-led navigation with a shared lap cursor, a separate telemetry clock and a contextual evidence panel.",
-    "Open on a cinematic race programme with a workspace directory and optional interactive car. Preserve direct hash routes and keep illustrations separate from measured values."
+    "Pin a reversible film to native scroll. The visor dissolves into a recorded speed trace, then into geographic circuit outlines. Keep the workspace available through the header and hash routes."
   ],
   "evidence": [
     "docs/design/DIRECTIONS.md"

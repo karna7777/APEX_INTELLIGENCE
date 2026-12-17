@@ -37,7 +37,7 @@ const { chromium } = require("playwright-core"),
         });
         await p.screenshot({
           path: "/private/tmp/apex-" + name + "-" + width + ".png",
-          fullPage: true,
+          fullPage: !(await p.locator("#sequence").count()),
           animations: "disabled",
         });
         assert.equal(
@@ -67,7 +67,7 @@ const { chromium } = require("playwright-core"),
         if (await p.locator("#menu").isVisible()) await p.click("#menu");
         await p.click('nav a[href="#' + k + '"]');
       }
-      await check("home", "#enter");
+      await check("home", ".frontMatter h1");
       console.log(
         "initial transfer bytes",
         await p.evaluate(() =>
@@ -80,7 +80,7 @@ const { chromium } = require("playwright-core"),
             ),
         ),
       );
-      assert.equal(await p.locator(".feature").count(), 8);
+      assert.equal(await p.locator(".timeline button").count(), 6);
       assert.equal(
         await p.evaluate(() =>
           performance
@@ -89,9 +89,11 @@ const { chromium } = require("playwright-core"),
         ),
         false,
       );
-      await p.click("#upcoming");
-      assert.equal(await p.getAttribute("#enter", "href"), "#replay");
-      await p.click("#previous");
+      await p.click("#openIndex");
+      await check("index", "#index[open]");
+      assert.equal(await p.locator("#index a").count(), 7);
+      await p.click('#index [data-seek="1"]');
+      await wait(".chapter:not([inert]) #showCar");
       await p.click("#showCar");
       await check("car", "#stage canvas, #stage img");
       if (await p.locator("#stage canvas").count()) {
@@ -105,6 +107,32 @@ const { chromium } = require("playwright-core"),
       await p.click('[data-view="tyres"]');
       assert.equal(await p.getAttribute("#component a", "href"), "#strategy");
       await p.keyboard.press("Escape");
+      for (const [i, selector] of [
+        [2, "#sample input"],
+        [3, "#raceSummary"],
+        [4, "#pitPreview input"],
+        [5, "#prediction input"],
+      ]) {
+        await p.click('.timeline [data-seek="' + i + '"]');
+        await wait(".chapter:not([inert]) " + selector);
+        await p.waitForFunction(
+          (index) =>
+            Math.abs(
+              (window.scrollY /
+                (document.documentElement.scrollHeight - innerHeight)) *
+                5 -
+                index,
+            ) < 0.01,
+          i,
+        );
+        await p.waitForFunction(
+          (sel) =>
+            getComputedStyle(document.querySelector(sel).closest(".chapter"))
+              .opacity === "1",
+          selector,
+        );
+        await check("scene" + i, selector);
+      }
       await p.click("#enter");
       await check("mission", "#useLap");
       if (width === 390)

@@ -11,9 +11,9 @@
   --ink: #f3f3ed;
   --dim: #afb4b5;
   --line: #30343a;
-  --red: #e4212b;
-  --signal: #ff343a;
-  --accent: #ff645e;
+  --red: #c43508;
+  --signal: #ff521c;
+  --accent: #ff8356;
   --ice: #78c7ff;
   --amber: #ffbc72;
   --surface: #15191e;
@@ -217,7 +217,7 @@ main > .heading {
   position: relative;
   margin: 0 calc(-1 * var(--edge));
   background: #050606;
-  min-height: clamp(395px, 31vw, 505px);
+  min-height: clamp(300px, 24vw, 400px);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -285,7 +285,7 @@ h1 {
   margin: 11px 0 16px;
 }
 .hero h1 {
-  font-size: clamp(76px, 6.6vw, 114px);
+  font-size: clamp(60px, 5.25vw, 94px);
   line-height: 0.89;
   margin: 12px 0 19px;
 }
@@ -494,7 +494,7 @@ dt {
 }
 .grid {
   stroke: var(--line);
-  stroke-dasharray: 2 4;
+  stroke-dasharray: 3 5;
 }
 .s0 {
   --series: var(--accent);
@@ -530,7 +530,7 @@ dt {
 }
 .band {
   fill: var(--ice);
-  fill-opacity: 0.12;
+  fill-opacity: 0.17;
 }
 .reference {
   stroke: var(--amber);
@@ -572,7 +572,9 @@ dt {
   display: block;
   color: var(--ink);
   font: 12px/1.6 var(--mono);
-  padding: 8px 0;
+  padding: 9px 12px;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
   white-space: pre-wrap;
 }
 .transport {
@@ -917,7 +919,7 @@ footer {
   .hero p {
     font-size: 13px;
     max-width: none;
-    margin: 0 0 43vw;
+    margin: 0 0 37vw;
   }
   .heroFoot {
     bottom: 12px;
@@ -999,7 +1001,8 @@ footer {
   flex: auto;
 }
 .hero::before {
-  filter: hue-rotate(-85deg) saturate(1.55);
+  filter: grayscale(1);
+  opacity: .29;
 }
 .timing {
   padding-right: 20px;
@@ -1123,4 +1126,30 @@ footer {
     transparent 0 calc(5% - 2px),
     var(--bg) calc(5% - 2px) 5%
   );
+}
+
+.outline {
+  position:absolute;
+  right:9%;
+  width:39%;
+  height:62%;
+  top:9%;
+  overflow:visible;
+  pointer-events:none;
+}
+.outline polygon {
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:3;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;
+  animation:traceTrack .85s ease-out both;
+}
+@keyframes traceTrack {
+  from {stroke-dashoffset:1}
+  to {stroke-dashoffset:0}
+}
+@media(max-width:640px){
+  .outline {width:76%;right:12%;top:auto;bottom:125px;height:31vw}
 }

@@ -1,115 +1,88 @@
-import { $ } from "./core.js";
+import { $, get, api, state as S, clock, signed, n } from "./core.js";
+import { bindCar } from "./tour.js";
+import { makeFilm } from "./film.js";
 
-const workspaces = [
-  [
-    "mission",
-    "Mission Control",
-    "Choose a Grand Prix and compare drivers, lap times and forecasts.",
-  ],
-  [
-    "replay",
-    "Race Replay",
-    "Step through a race lap by lap and inspect pit stops and tyre stints.",
-  ],
-  [
-    "telemetry",
-    "Telemetry Studio",
-    "Compare speed, braking, throttle, gears and RPM across two drivers.",
-  ],
-  [
-    "pace",
-    "Pace Forecast",
-    "Use three completed laps to estimate the next lap and its likely range.",
-  ],
-  [
-    "strategy",
-    "Strategy Lab",
-    "Test pit windows, tyre wear and the cost of staying out.",
-  ],
-  [
-    "anomaly",
-    "Anomaly Centre",
-    "Find unusual telemetry and compare two detection methods.",
-  ],
-  [
-    "research",
-    "Research Lab",
-    "Review the datasets, model tests and prediction errors.",
-  ],
-  [
-    "engineer",
-    "Race Engineer",
-    "Ask about the data, model accuracy or your latest strategy.",
-  ],
+const chapters = [
+  "The frozen millisecond",
+  "Inside the cockpit",
+  "Driver telemetry",
+  "Circuit archive",
+  "Pit strategy",
+  "Predicting pace",
 ];
-
-const scenes = [
-  [
-    "grand-prix",
-    "Apex",
-    "Intelligence",
-    "Replay Formula 1 races, compare driver telemetry and predict lap times with machine learning.",
-    "mission",
-    "Enter Mission Control",
-  ],
-  [
-    "replay",
-    "Race",
-    "Replay",
-    "Revisit Las Vegas, Qatar and Abu Dhabi. Follow a driver through each lap and see where the gaps opened up.",
-    "replay",
-    "Open Race Replay",
-  ],
-  [
-    "telemetry",
-    "Telemetry",
-    "Studio",
-    "Follow two drivers through the same five minutes. Compare braking, throttle and speed on a shared timeline.",
-    "telemetry",
-    "Open Telemetry Studio",
-  ],
-];
-
-const arrow =
-  '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
-const cube =
-  '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 20V12l9-5m-9 5L3 7"/></svg>';
-
-function feature([key, name, copy]) {
-  const engineer = key === "engineer";
-  const tag = engineer ? "button" : "a";
-  return `<${tag} class="feature" ${engineer ? 'id="ask" aria-haspopup="dialog"' : 'href="#' + key + '"'}>
-    <span class="still"><img loading="lazy" width="880" height="436" alt="" src="/assets/${key}.webp"></span>
-    <span class="featureTitle">${name}${arrow}</span>
-    <span class="caption">${copy}</span>
-  </${tag}>`;
-}
+const races = { 11420: "Las Vegas", 11428: "Lusail", 11436: "Yas Marina" };
+const arrow = '<span aria-hidden="true">↗</span>';
+const number = (i) => String(i + 1).padStart(2, "0");
 
 export function render(main) {
   main.innerHTML = `
-    <section class="cinema" aria-label="Featured workspaces" aria-roledescription="carousel">
-      <div class="camera"></div>
-      <div class="lead">
-        <div class="eyebrow">Formula 1 analytics</div>
-        <div class="story" aria-live="polite" aria-atomic="true"></div>
-        <div class="launch">
-          <a id="enter" class="primary"></a>
-          <button id="showCar" aria-haspopup="dialog">${cube}Explore in 3D</button>
-        </div>
+  <div id="sequence">
+    <div id="screen">
+      <div id="cameraRig" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcset="/assets/frozen-mobile.webp">
+          <img id="frozen" src="/assets/frozen.webp" alt="" fetchpriority="high">
+        </picture>
+        <img id="visor" alt="">
+        <img id="pit" alt="">
+        <img id="finish" alt="">
       </div>
-      <div class="reel">
-        <button id="explore">${arrow} Explore workspaces</button>
-        <div class="frames">
-          <span id="frame"></span><span class="track"><i></i></span>03
-          <button aria-label="Previous feature" id="previous">${arrow}</button>
-          <button aria-label="Next feature" id="upcoming">${arrow}</button>
-        </div>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="frontMatter">
+        <h1>Anatomy <em>of</em> Speed</h1>
       </div>
-    </section>
-    <section class="directory" aria-labelledby="directoryTitle">
-      <h2 tabindex="-1" id="directoryTitle">Workspaces</h2>
-      <div class="features">${workspaces.map(feature).join("")}</div>
-    </section>
+      <section class="chapter" inert>
+        <div class="subtitle">Driver perspective</div>
+        <h2>Behind <br>the visor</h2>
+        <p>Every lift, shift and touch of the brakes leaves a trace. Follow the signals from the cockpit to the pit wall.</p>
+        <button id="showCar" class="filmLink" aria-haspopup="dialog">Explore the car in 3D ${arrow}</button>
+      </section>
+      <section class="chapter" inert>
+        <div class="subtitle">Lusail · 08 Oct 2023 · Driver 1</div>
+        <h2>Speed <br>trace</h2>
+        <div id="sample" class="sample">Loading telemetry…</div>
+        <div class="choices"><a id="inspectSignal" class="filmLink" href="#telemetry">Telemetry Studio ${arrow}</a><a href="#anomaly">Anomalies ${arrow}</a></div>
+      </section>
+      <section class="chapter" inert>
+        <div class="subtitle">Race Replay · 2026</div>
+        <h2 id="place">Lusail</h2>
+        <div class="tracks">${Object.entries(races)
+          .map(([key, name]) => `<button data-race="${key}">${name}</button>`)
+          .join("")}</div>
+        <p id="raceSummary">Choose a circuit to open a historical replay.</p>
+        <a id="openRace" class="filmLink" href="#replay">Replay race ${arrow}</a>
+      </section>
+      <section class="chapter" inert>
+        <div class="subtitle">Strategy Lab · simulation</div>
+        <h2>Box or <br>stay out?</h2>
+        <div id="pitPreview" class="sample">Calculating scenarios…</div>
+        <a href="#strategy" id="planRace" class="filmLink">Compare strategies ${arrow}</a>
+      </section>
+      <section class="chapter" inert>
+        <div class="subtitle">Pace Forecast · Historical test</div>
+        <h2>The next lap</h2>
+        <div id="prediction" class="sample">Loading lap history…</div>
+        <div class="choices"><a class="filmLink" href="#pace" id="predict">Inspect forecast ${arrow}</a><a href="#research">Research Lab ${arrow}</a></div>
+        <button id="ask" class="ask">Ask Race Engineer ${arrow}</button>
+      </section>
+      <div class="filmBar">
+        <div id="chapterName"><b>01</b><i></i><span>The frozen millisecond</span></div>
+        <button id="advance"><span class="down">↓</span><span>Scroll to explore</span></button>
+        <button id="audio" aria-pressed="false"><span class="wave" aria-hidden="true">${"<i></i>".repeat(7)}</span><span>Sound off</span></button>
+      </div>
+      <div class="timeline" aria-label="Story chapters" role="group">${chapters.map((label, i) => `<button aria-label="Go to ${label}" data-seek="${i}"><i></i></button>`).join("")}</div>
+    </div>
+  </div>
+  <dialog id="index" aria-label="Experience and workspaces">
+    <div class="row"><div class="subtitle">Apex Intelligence</div><button id="closeIndex" aria-label="Close menu">✕</button></div>
+    <div class="contents">
+      <div><h2>Experience</h2>${chapters.map((label, i) => `<button data-seek="${i}"><small>${number(i)}</small>${label}</button>`).join("")}</div>
+      <div><h2>Workspaces</h2>${Array.from(document.querySelectorAll("#nav a"))
+        .slice(1)
+        .map((a) => `<a href="${a.hash}">${a.textContent}${arrow}</a>`)
+        .join("")}<button id="askMenu">Race Engineer ${arrow}</button></div>
+    </div>
+  </dialog>
     <dialog id="garage" aria-labelledby="carTitle">
       <div class="row"><h2 id="carTitle">Explore the car</h2><button id="exit" aria-label="Close 3D viewer">✕</button></div>
       <div id="stage"><p role="status">Preparing the 3D model…</p></div>
@@ -120,116 +93,387 @@ export function render(main) {
       </div>
       <div id="component" aria-live="polite"></div>
     </dialog>`;
-  let index = 0;
-  const camera = $(".camera");
+  const unbind = bindCar();
+  const sections = [...main.querySelectorAll(".frontMatter,.chapter")];
+  const seek = [...main.querySelectorAll(".timeline button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  // A brief trail follows the entry shot, then leaves the scene still.
-  function sparks() {
-    const burst = document.createElement("span");
-    burst.className = "sparks";
-    burst.ariaHidden = "true";
-    for (let i = 0; i < 26; i++) {
-      const spark = document.createElement("i");
-      spark.style.setProperty("--angle", -64 + ((i * 37) % 73) + "deg");
-      spark.style.setProperty("--travel", 44 + ((i * 23) % 120) + "px");
-      spark.style.animationDelay = 180 + ((i * 71) % 795) + "ms";
-      burst.append(spark);
-    }
-    camera.append(burst);
-  }
-  function change(step) {
-    index = (index + step + scenes.length) % scenes.length;
-    const [image, first, second, text, route, label] = scenes[index];
-    camera.innerHTML = `<img src="/assets/${image}.webp" fetchpriority="high" alt="">`;
-    if (!index && !reduced.matches) sparks();
-    $(".story").innerHTML = `<h1>${first}<br>${second}</h1><p>${text}</p>`;
-    $("#enter").href = "#" + route;
-    $("#enter").innerHTML = label + arrow;
-    $("#frame").textContent = "0" + (index + 1);
-    $(".track i").style.transform = "translateX(" + index * 100 + "%)";
-    $(".cinema").dataset.scene = image;
-  }
-  change(0);
-  $("#previous").onclick = () => change(-1);
-  $("#upcoming").onclick = () => change(1);
-  $("#ask").onclick = () => $("#engineer").click();
-  $("#explore").onclick = () => {
-    const title = $("#directoryTitle");
-    title.focus({ preventScroll: true });
-    title.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth" });
+  const sequence = $("#sequence");
+  const screen = $("#screen");
+  const index = $("#index");
+  const controller = new AbortController();
+  const { signal } = controller;
+  const film = makeFilm(screen);
+  let frame = 0,
+    current = -1,
+    position = 0,
+    target = 0,
+    audio,
+    loading = false;
+  let race = "11428",
+    sampleIndex = 7,
+    strategy,
+    recorded;
+  const scenario = {
+    pace: 90,
+    laps: 20,
+    wear: 0.12,
+    gain: 0.6,
+    pit: 17,
+    noise: 1,
   };
-
-  const garage = $("#garage");
-  let viewer,
-    opening = 0;
-  const views = {
-    front: [
-      "grand-prix",
-      "Start at the front wing. Follow the car through a race and compare each lap with another driver’s.",
-      "replay",
-      "Race Replay",
-    ],
-    cockpit: [
-      "telemetry",
-      "See what the driver does behind the wheel. Compare braking, throttle and gear changes over time.",
-      "telemetry",
-      "Telemetry Studio",
-    ],
-    tyres: [
-      "strategy",
-      "As tyres wear, lap times can rise. Change the wear rate and pit loss to see when a stop pays off.",
-      "strategy",
-      "Strategy Lab",
-    ],
+  const last = chapters.length - 1;
+  function schedule() {
+    if (!frame && !signal.aborted) frame = requestAnimationFrame(draw);
+  }
+  let previousTime = 0;
+  function draw(now = performance.now()) {
+    frame = 0;
+    const diff = target - position;
+    const elapsed = Math.min(100, now - previousTime);
+    previousTime = now;
+    if (reduced.matches) position = Math.round(target);
+    else if (Math.abs(diff) < 0.002) position = target;
+    else position += diff * (1 - Math.exp(-elapsed / 69));
+    if (!loading && target > 0.03) preload();
+    if (target > 1.85 && !$("#pit").src) {
+      $("#pit").src = "/assets/pitwall.webp";
+      $("#finish").src = "/assets/finish.webp";
+      loadScenarios();
+    }
+    const chapter = Math.round(position);
+    if (chapter !== current) {
+      current = chapter;
+      $("#chapterName b").textContent = number(current);
+      $("#chapterName span").textContent = chapters[current];
+      $("#advance span:last-child").textContent =
+        current === last
+          ? "Back to start"
+          : current
+            ? "Next chapter"
+            : "Scroll to explore";
+      $("#advance .down").textContent = current === last ? "↑" : "↓";
+      sections.forEach((section, i) => {
+        section.inert = i !== current;
+        seek[i].setAttribute("aria-current", i === current ? "step" : "false");
+      });
+    }
+    sections.forEach((section, i) => {
+      const offset = i - position;
+      section.style.visibility = Math.abs(offset) > 0.5 ? "hidden" : "visible";
+      section.style.opacity = Math.min(
+        1,
+        Math.max(0, (0.5 - Math.abs(offset)) * 5),
+      );
+      section.style.transform = `translate3d(0,${offset * (i ? 14 : 33)}vh,0) scale(${i ? 1 : 1 + position * 0.42})`;
+      seek[i].style.setProperty(
+        "--progress",
+        Math.min(1, Math.max(0, position - i + 1)),
+      );
+    });
+    film.paint(position, reduced.matches);
+    if (audio) audio.move(position, Math.abs(diff));
+    if (!reduced.matches && position !== target) schedule();
+  }
+  function scroll() {
+    const travel = Math.max(1, sequence.offsetHeight - screen.offsetHeight);
+    target = Math.max(0, Math.min(last, (scrollY * last) / travel));
+    schedule();
+  }
+  function jump(i) {
+    index.close();
+    const top = (i * (sequence.offsetHeight - screen.offsetHeight)) / last;
+    window.scrollTo({
+      top,
+      behavior:
+        reduced.matches || Math.abs(position - i) > 1.2 ? "instant" : "smooth",
+    });
+    if (reduced.matches || Math.abs(position - i) > 1.2) position = i;
+    scroll();
+  }
+  document.querySelector(".brand").onclick = () => jump(0);
+  for (const b of main.querySelectorAll("[data-seek]"))
+    b.onclick = () => jump(+b.dataset.seek);
+  $("#advance").onclick = () => jump((current + 1) % chapters.length);
+  $("#openIndex").onclick = () => index.showModal();
+  $("#closeIndex").onclick = () => index.close();
+  $("#askMenu").onclick = $("#ask").onclick = () => {
+    index.close();
+    $("#engineer").click();
   };
-  function select(move) {
-    const buttons = garage.querySelectorAll("[data-view]");
-    function visit(view) {
-      const [, description, route, name] = views[view];
-      for (const button of buttons)
-        button.setAttribute("aria-pressed", button.dataset.view === view);
-      $("#component").innerHTML =
-        `<p>${description}</p><a class="primary" href="#${route}">${name} →</a>`;
-      move(view);
-    }
-    for (const button of buttons) {
-      button.disabled = false;
-      button.onclick = () => visit(button.dataset.view);
-    }
-    visit("front");
-    return visit;
-  }
-  function close() {
-    opening++;
-    for (const button of garage.querySelectorAll("[data-view]"))
-      button.onclick = null;
-    viewer?.();
-    viewer = null;
-  }
-  garage.onclose = close;
-  $("#exit").onclick = () => garage.close();
-  $("#showCar").onclick = async () => {
-    const id = ++opening;
-    $("#stage").innerHTML = '<p role="status">Preparing the 3D model…</p>';
-    $("#component").replaceChildren();
-    for (const button of garage.querySelectorAll("[data-view]"))
-      button.disabled = true;
-    garage.showModal();
-    try {
-      const { show } = await import("./garage.js");
-      if (id === opening && garage.open && garage.isConnected)
-        viewer = show(garage, select);
-    } catch {
-      if (id === opening && garage.isConnected) {
-        select((view) => {
-          $("#stage").innerHTML =
-            `<img src="/assets/${views[view][0]}.webp" alt=""><p>Photo tour · 3D requires WebGL 2</p>`;
-        });
+  $("#audio").onclick = async () => {
+    const b = $("#audio");
+    if (audio) {
+      audio.close();
+      audio = null;
+    } else {
+      try {
+        audio = soundtrack();
+        await audio.context.resume();
+      } catch {
+        b.lastElementChild.textContent = "Sound unavailable";
+        b.disabled = true;
+        return;
       }
     }
+    b.setAttribute("aria-pressed", !!audio);
+    b.lastElementChild.textContent = audio ? "Sound on" : "Sound off";
+    schedule();
   };
+  window.addEventListener("scroll", scroll, { signal, passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      film.resize();
+      scroll();
+    },
+    { signal },
+  );
+  reduced.addEventListener("change", scroll, { signal });
+  screen.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "mouse" && !reduced.matches) {
+        film.point(
+          e.clientX / innerWidth - 0.5,
+          e.clientY / screen.clientHeight - 0.5,
+        );
+        schedule();
+      }
+    },
+    { signal },
+  );
+  for (const image of screen.querySelectorAll("img")) {
+    image.addEventListener("load", schedule, { signal });
+    image.addEventListener(
+      "error",
+      () => {
+        setTimeout(() => {
+          if (!signal.aborted) image.src = image.currentSrc || image.src;
+        }, 500);
+      },
+      { signal, once: true },
+    );
+  }
+  function choose(key) {
+    race = key;
+    $("#place").textContent = races[key];
+    for (const b of document.querySelectorAll("[data-race]"))
+      b.setAttribute("aria-pressed", b.dataset.race === race);
+    const row = S.report?.by_race[key];
+    if (row)
+      $("#raceSummary").textContent =
+        `${row.n} scored laps · ${n(row.mae_seconds)} s mean absolute forecast error.`;
+    film.track(key);
+    schedule();
+  }
+  for (const b of main.querySelectorAll("[data-race]"))
+    b.onclick = () => choose(b.dataset.race);
+  $("#openRace").onclick = () => {
+    if (S.race !== race)
+      Object.assign(S, {
+        race,
+        lap: null,
+        driver: null,
+        current: null,
+        compare: "",
+      });
+  };
+  function selectWindow() {
+    Object.assign(S.tele, {
+      key: 9221,
+      x: sampleIndex,
+      first: "speed",
+      driver: "1",
+      zoom: 60,
+    });
+  }
+  $("#inspectSignal").onclick = selectWindow;
+  $(".chapter a[href='#anomaly']").onclick = selectWindow;
+  $("#planRace").onclick = () => {
+    if (strategy) {
+      S.scenario = { ...scenario };
+      S.pendingPace = null;
+      S.previewStop = +$("#pitPreview input").value;
+    }
+  };
+  $("#predict").onclick = () => {
+    if (!recorded) return;
+    S.origin = { ...recorded, name: "Driver " + recorded.driver_number };
+    S.history = {
+      lap: recorded.lap_number,
+      a: recorded.lag3,
+      b: recorded.lag2,
+      c: recorded.last_lap,
+    };
+  };
+  function preview(selector, request, render) {
+    request
+      .then((data) => {
+        if (!signal.aborted) render($(selector), data);
+      })
+      .catch(() => {
+        if (!signal.aborted)
+          $(selector).textContent =
+            "Preview unavailable. Open the workspace to retry.";
+      });
+  }
+  function preload() {
+    loading = true;
+    $("#visor").src = "/assets/visor.webp";
+
+    preview("#sample", get("telemetry"), (el, data) => {
+      const rows = data.rows
+        .filter((r) => r.session === 9221 && r.driver === 1)
+        .sort((a, b) => a.window - b.window);
+      if (
+        rows.length !== 60 ||
+        rows.some((r, i) => r.window !== i || !Number.isFinite(r.speed))
+      )
+        throw Error();
+      film.samples(rows);
+      el.innerHTML =
+        '<output></output><input type="range" min="0" max="59" aria-label="Telemetry window"><small>Five-second averages · drag to inspect</small>';
+      const slider = el.querySelector("input");
+      slider.value = sampleIndex;
+      slider.oninput = () => {
+        sampleIndex = +slider.value;
+        const row = rows[sampleIndex];
+        el.querySelector("output").textContent =
+          `${n(row.speed, 1)} km/h · ${n(row.throttle, 0)}% throttle`;
+        slider.setAttribute(
+          "aria-valuetext",
+          `${5 * sampleIndex} to ${5 * sampleIndex + 5} seconds, ${el.querySelector("output").textContent}`,
+        );
+        film.cursor(sampleIndex);
+        schedule();
+      };
+      slider.oninput();
+      function inspect(e) {
+        if (current !== 2 || e.target !== screen) return;
+        const sample = film.hit(
+          e.clientX,
+          e.clientY - screen.getBoundingClientRect().top,
+        );
+        if (sample !== null && sample !== sampleIndex) {
+          slider.value = sample;
+          slider.oninput();
+        }
+      }
+      screen.addEventListener("pointerdown", inspect, { signal });
+      screen.addEventListener(
+        "pointermove",
+        (e) => {
+          if (e.buttons === 1) inspect(e);
+        },
+        { signal },
+      );
+    });
+    preview("#raceSummary", get("research"), (_, report) => {
+      S.report = report;
+      choose(race);
+    });
+    choose(race);
+  }
+  function loadScenarios() {
+    preview("#pitPreview", api("strategy", scenario), (el, result) => {
+      strategy = result;
+      el.innerHTML =
+        '<output></output><input aria-label="Stop after lap" type="range" min="1" max="19" value="7"><small>20 laps · 17 s pit loss · 0.12 s wear per lap</small>';
+      const slider = el.querySelector("input");
+      slider.oninput = () => {
+        el.querySelector("output").textContent =
+          `Lap ${slider.value} · ${signed(result.rows[+slider.value].delta)} s vs staying out`;
+        slider.setAttribute(
+          "aria-valuetext",
+          el.querySelector("output").textContent,
+        );
+      };
+      slider.oninput();
+    });
+    preview("#prediction", get("replay/11420"), (el, rows) => {
+      const laps = rows.filter((x) => x.driver_number === 1);
+      el.innerHTML =
+        '<output></output><input type="range" min="0" value="0" aria-label="Scored lap"><small></small>';
+      const slider = el.querySelector("input");
+      if (!laps.length) throw Error("No scored laps");
+      slider.max = laps.length - 1;
+      slider.oninput = () => {
+        recorded = laps[+slider.value];
+        el.querySelector("output").textContent =
+          `${clock(recorded.prediction)} forecast`;
+        el.querySelector("small").textContent =
+          `Las Vegas · Driver 1 · Lap ${recorded.lap_number + 1} · ${clock(recorded.target)} observed`;
+        slider.setAttribute(
+          "aria-valuetext",
+          el.querySelector("small").textContent +
+            ", " +
+            el.querySelector("output").textContent,
+        );
+      };
+      slider.oninput();
+    });
+  }
+  scroll();
+  const idle = setTimeout(preloadIfNeeded, 2200);
+  function preloadIfNeeded() {
+    if (!loading) preload();
+  }
   return () => {
-    close();
-    garage.close();
+    controller.abort();
+    clearTimeout(idle);
+    cancelAnimationFrame(frame);
+    audio?.close();
+    unbind();
+    index.close();
+    document.querySelector(".brand").onclick = null;
+    $("#openIndex").onclick = null;
+  };
+}
+
+// A user-enabled, scroll-responsive chord and filtered wind.
+function soundtrack() {
+  const context = new AudioContext();
+  const master = context.createGain();
+  master.gain.value = 0;
+  master.connect(context.destination);
+  const tones = [49, 73.42, 98.12, 146.84].map((freq, i) => {
+    const tone = context.createOscillator(),
+      gain = context.createGain();
+    tone.frequency.value = freq;
+    gain.gain.value = 0.055 / (1 + i);
+    tone.connect(gain).connect(master);
+    tone.start();
+    return tone;
+  });
+  const buffer = context.createBuffer(
+    1,
+    context.sampleRate * 3,
+    context.sampleRate,
+  );
+  const noise = buffer.getChannelData(0);
+  for (let i = 0; i < noise.length; i++) noise[i] = Math.random() * 2 - 1;
+  const wind = context.createBufferSource(),
+    filter = context.createBiquadFilter();
+  wind.buffer = buffer;
+  wind.loop = true;
+  wind.connect(filter).connect(master);
+  wind.start();
+  return {
+    context,
+    move(p, velocity) {
+      const t = context.currentTime;
+      master.gain.setTargetAtTime(0.35, t, 0.2);
+      filter.frequency.setTargetAtTime(
+        145 + Math.min(velocity, 1) * 720,
+        t,
+        0.12,
+      );
+      tones.forEach((tone, i) =>
+        tone.detune.setTargetAtTime(p * 36 + i * velocity * 25, t, 0.14),
+      );
+    },
+    close() {
+      context.close();
+    },
   };
 }

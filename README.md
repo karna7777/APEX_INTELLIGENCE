@@ -6,9 +6,11 @@ APEX Intelligence is a motorsport research application for exploring historical 
 
 ## Hosted workstation
 
-Open [APEX Intelligence](https://apex-intelligence-lab.vercel.app) for a guide to the eight workspaces, or go straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). The browser loads verified research extracts and evaluates the exported model locally.
+[Anatomy of Speed](https://apex-intelligence-lab.vercel.app) is a six-chapter introduction. Scroll in either direction, use the chapter strip, or jump straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). Sound is opt-in. Reduced motion switches scenes without the camera moves and particle transitions.
 
-Choose **Explore in 3D** to rotate the illustrative car by dragging or using the arrow keys. Select the front wing for Race Replay, the cockpit for Telemetry Studio or the rear tyres for Strategy Lab. The viewer loads Three.js on demand and offers a photo tour on devices without WebGL 2.
+The cockpit chapter opens an optional Three.js car viewer. Drag or use the arrow keys to rotate the illustrative car. A photo tour is available without WebGL 2. Later chapters carry the selected telemetry window, race, simulated stop or scored lap into the corresponding workspace.
+
+The film uses original generated artwork. The speed trace shows five-second averages for driver 1 at Lusail in 2023. The transition to the circuit outline is illustrative. The telemetry does not include corner coordinates. Circuit outlines are adapted from [Tomislav Bacinger’s f1-circuits](https://github.com/bacinger/f1-circuits) under the [MIT license](web/assets/circuits-LICENSE.txt).
 
 Run `node scripts/build-site.mjs` to create the deployable site in `dist/`. To regenerate the published records after a verified research build, run `PYTHONPATH=. .venv/bin/python scripts/export_hosted.py` first.
 
