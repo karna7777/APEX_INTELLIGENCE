@@ -312,7 +312,8 @@ body:has([data-page="home"]) #filmNav {
   position: sticky;
   top: 0;
   isolation: isolate;
-  overflow: hidden;
+  /* Only the page scrolls, even when the browser restores focus after a dialog. */
+  overflow: clip;
   background: radial-gradient(ellipse at 71% 49%, #20262b, #090b0e 63%);
 }
 #cameraRig,

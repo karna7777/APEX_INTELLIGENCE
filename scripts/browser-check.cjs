@@ -23,7 +23,14 @@ const { chromium } = require("playwright-core"),
       });
       await p.goto(origin);
       await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-      const wait = (s) => p.locator(s).first().waitFor();
+      async function wait(s) {
+        try {
+          await p.locator(s).first().waitFor();
+        } catch (error) {
+          console.error(p.url(), (await p.locator("main").innerText()).slice(0, 250), errors);
+          throw error;
+        }
+      }
       async function check(name, selector) {
         await wait(selector);
         await p.evaluate(async () => {
@@ -35,6 +42,11 @@ const { chromium } = require("playwright-core"),
             await image.decode();
           }
         });
+        if (await p.locator("#screen").count()) {
+          const bounds = await p.locator("#dust").boundingBox();
+          assert.equal(bounds.x, 0, name + " shifted horizontally");
+          assert.ok(Math.abs(bounds.y) < 1, name + " shifted vertically");
+        }
         await p.screenshot({
           path: "/private/tmp/apex-" + name + "-" + width + ".png",
           fullPage: !(await p.locator("#sequence").count()),
