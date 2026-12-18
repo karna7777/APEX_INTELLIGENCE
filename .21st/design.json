@@ -26,7 +26,10 @@
       "web/assets/frozen-mobile.webp",
       "web/assets/visor.webp",
       "web/assets/pitwall.webp",
-      "web/assets/finish.webp"
+      "web/assets/finish.webp",
+      "web/assets/anton.woff2",
+      "web/assets/instrument-serif.woff2",
+      "web/assets/manrope.woff2"
     ],
     "instructions": []
   },
@@ -41,15 +44,15 @@
       "action": "#c43508"
     },
     "typography": {
-      "display": "Barlow Condensed ExtraBold Italic",
-      "body": "System sans serif",
+      "display": "Anton with Instrument Serif Italic for emphasis. Barlow Condensed ExtraBold Italic for the mark and timing tower.",
+      "body": "Manrope for editorial copy and navigation, system sans serif for analysis",
       "numbers": "System monospace with tabular numerals"
     },
     "spacing": {},
     "radius": {},
     "shadows": {},
     "motion": {
-      "entrance": "Brief camera move on Home, first session reveal in Mission Control, reduced motion supported",
+      "entrance": "Film title reveal, on-demand WebGL2 optical effects and scroll or drag scrubbing. Reduced motion skips transitions.",
       "playback": "User-controlled 0.5–4×"
     },
     "density": "compact"

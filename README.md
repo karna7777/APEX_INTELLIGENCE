@@ -6,7 +6,9 @@ APEX Intelligence is a motorsport research application for exploring historical 
 
 ## Hosted workstation
 
-[Anatomy of Speed](https://apex-intelligence-lab.vercel.app) is a six-chapter introduction. Scroll in either direction, use the chapter strip, or jump straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). Sound is opt-in. Reduced motion switches scenes without the camera moves and particle transitions.
+[Anatomy of Speed](https://apex-intelligence-lab.vercel.app) is a six-chapter introduction. Scroll in either direction, click or drag the chapter strip, or jump straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). Sound is opt-in. Reduced motion switches scenes without the camera moves and particle transitions.
+
+The film uses a WebGL 2 shader for focus, light and transitions over still artwork. Without WebGL the same chapters use CSS masks and canvas graphics. Anton, Instrument Serif, Manrope and Barlow Condensed are bundled with their licenses in [web/assets](web/assets).
 
 The cockpit chapter opens an optional Three.js car viewer. Drag or use the arrow keys to rotate the illustrative car. A photo tour is available without WebGL 2. Later chapters carry the selected telemetry window, race, simulated stop or scored lap into the corresponding workspace.
 

@@ -27,7 +27,11 @@ const { chromium } = require("playwright-core"),
         try {
           await p.locator(s).first().waitFor();
         } catch (error) {
-          console.error(p.url(), (await p.locator("main").innerText()).slice(0, 250), errors);
+          console.error(
+            p.url(),
+            (await p.locator("main").innerText()).slice(0, 250),
+            errors,
+          );
           throw error;
         }
       }
@@ -144,7 +148,33 @@ const { chromium } = require("playwright-core"),
           selector,
         );
         await check("scene" + i, selector);
+        if (i === 2 || i === 4 || i === 5) {
+          const input = p.locator(selector);
+          const before = await input.getAttribute("aria-valuetext");
+          await input.press("ArrowRight");
+          assert.notEqual(await input.getAttribute("aria-valuetext"), before);
+        }
+        if (i === 4 && width === 1440) {
+          assert.equal(await p.locator(".lapNumbers span").count(), 20);
+          assert.equal(
+            await p
+              .locator(".pitRail")
+              .evaluate(
+                (el) =>
+                  el.clientHeight === el.scrollHeight ||
+                  getComputedStyle(el).overflow === "visible",
+              ),
+            true,
+          );
+        }
       }
+      const strip = await p.locator(".timeline").boundingBox();
+      const y = strip.y + strip.height / 2;
+      await p.mouse.move(strip.x + (strip.width * 11) / 12, y);
+      await p.mouse.down();
+      await p.mouse.move(strip.x + (strip.width * 5) / 12, y, { steps: 5 });
+      await p.mouse.up();
+      await wait('.timeline [data-seek="2"][aria-current="step"]');
       await p.click("#enter");
       await check("mission", "#useLap");
       if (width === 390)

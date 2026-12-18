@@ -1,3 +1,4 @@
+import { optics } from "./optics.js";
 import { circuits } from "./circuits.js";
 // A single reversible timeline keeps the image mask, particle field and data in sync.
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -20,7 +21,12 @@ function path(ctx, points, close = false) {
 }
 
 export function makeFilm(screen) {
-  const canvas = screen.querySelector("canvas"),
+  const rig = screen.querySelector("#cameraRig");
+  let lens,
+    aimX = 0,
+    aimY = 0,
+    last = 0;
+  const canvas = screen.querySelector("#dust"),
     ctx = canvas.getContext("2d");
   const [car, visor, pit, finish] = screen.querySelectorAll("img");
   let w,
@@ -96,13 +102,13 @@ export function makeFilm(screen) {
     ctx.restore();
   }
   function chartPoints() {
-    const left = narrow ? 0.11 : 0.46,
-      right = 0.945;
+    const left = narrow ? 0.125 : 0.079,
+      right = 0.95;
     return rows
       .map((r, i) => [
         mix(left, right, i / 59) * w,
-        (narrow ? 0.798 : 0.69) -
-          ((r.speed - 100) / 220) * (narrow ? 0.191 : 0.385),
+        (narrow ? 0.59 : 0.677) -
+          ((r.speed - 100) / 220) * (narrow ? 0.175 : 0.261),
       ])
       .map(([x, y]) => [x, y * h]);
   }
@@ -118,33 +124,47 @@ export function makeFilm(screen) {
     for (const v of [100, 200, 300]) {
       const y =
         h *
-        ((narrow ? 0.798 : 0.69) -
-          ((v - 100) / 220) * (narrow ? 0.191 : 0.385));
+        ((narrow ? 0.59 : 0.677) -
+          ((v - 100) / 220) * (narrow ? 0.175 : 0.261));
       path(ctx, [
         [x, y],
         [end, y],
       ]);
       ctx.fillText(v, x - 29, y + 4);
     }
-    ctx.fillText("MEAN SPEED  /  KM/H", x, h * (narrow ? 0.59 : 0.265));
-    ctx.fillText("0 s", x, h * (narrow ? 0.798 : 0.69) + 22);
-    ctx.fillText("295 s", end - 36, h * (narrow ? 0.798 : 0.69) + 22);
-    ctx.strokeStyle = "#ff6331";
+    ctx.fillText("MEAN SPEED  /  KM/H", x, h * (narrow ? 0.396 : 0.398));
+    ctx.fillText("0 s", x, h * (narrow ? 0.59 : 0.677) + 22);
+    ctx.fillText("295 s", end - 36, h * (narrow ? 0.59 : 0.677) + 22);
+    const base = h * (narrow ? 0.59 : 0.677);
+    const wash = ctx.createLinearGradient(0, h * 0.41, 0, base);
+    wash.addColorStop(0, "#ff683972");
+    wash.addColorStop(1, "#ff683900");
+    ctx.fillStyle = wash;
+    ctx.beginPath();
+    ctx.moveTo(x, base);
+    for (const [a, b] of points) ctx.lineTo(a, b);
+    ctx.lineTo(end, base);
+    ctx.fill();
+    ctx.strokeStyle = "#ff6938";
     ctx.lineWidth = 2.3;
     path(ctx, points);
     const [cx, cy] = points[cursor];
     ctx.strokeStyle = "#fff9";
     ctx.lineWidth = 1;
     path(ctx, [
-      [cx, h * (narrow ? 0.61 : 0.29)],
-      [cx, h * (narrow ? 0.798 : 0.69)],
+      [cx, h * 0.415],
+      [cx, h * (narrow ? 0.59 : 0.677)],
     ]);
+    ctx.fillStyle = "#ff6a3852";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.arc(cx, cy, 5, 0, Math.PI * 2);
     ctx.fill();
     const label = cursor * 5 + "–" + (cursor + 1) * 5 + " s";
-    ctx.fillText(label, end - 72, h * (narrow ? 0.59 : 0.265));
+    ctx.fillText(label, end - 72, h * (narrow ? 0.396 : 0.398));
     ctx.restore();
   }
   // Project the geographic outline as a tabletop. The mouse changes the viewing angle.
@@ -166,14 +186,14 @@ export function makeFilm(screen) {
     const scale = Math.min(
       ((narrow ? 0.75 : 0.48) * w) /
         Math.max(...xy.map(([x]) => Math.abs(x) * 2)),
-      (h * (narrow ? 0.28 : 0.54)) /
+      (h * (narrow ? 0.245 : 0.49)) /
         Math.max(...xy.map(([, y]) => Math.abs(y) * 2)),
     );
     return xy.map(([x, y]) => {
       const perspective = scale / (1 - ((y * scale) / h) * 0.65);
       return [
         w * (narrow ? 0.5 : 0.693) + x * perspective,
-        h * (narrow ? 0.69 : 0.49) + y * perspective,
+        h * (narrow ? 0.585 : 0.49) + y * perspective,
       ];
     });
   }
@@ -181,7 +201,26 @@ export function makeFilm(screen) {
     ctx.save();
     ctx.lineJoin = "round";
     ctx.globalAlpha = opacity;
-    for (let d = 13; d >= 0; d--) {
+    // A projected station grid stays behind the circuit, never over the selector.
+    ctx.strokeStyle = "#c6ddff1a";
+    ctx.lineWidth = 1;
+    const top = h * (narrow ? 0.42 : 0.2),
+      bottom = h * (narrow ? 0.75 : 0.84);
+    const left = w * (narrow ? 0.04 : 0.407),
+      right = w * 0.97;
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const y = mix(top, bottom, t * t * 0.48 + t * 0.52);
+      path(ctx, [
+        [left, y],
+        [right, y],
+      ]);
+      path(ctx, [
+        [mix(left, right, 0.13 + t * 0.74), top],
+        [mix(left, right, t), bottom],
+      ]);
+    }
+    for (let d = 10; d >= 0; d--) {
       ctx.strokeStyle = d === 0 ? "#f3ede3" : d === 1 ? "#fa511c" : "#552314";
       ctx.lineWidth = d === 0 ? 3 : 7;
       ctx.save();
@@ -241,6 +280,17 @@ export function makeFilm(screen) {
     ctx.restore();
   }
   function paint(p, reduced) {
+    const now = performance.now();
+    const inertia = 1 - Math.exp(-Math.min(40, now - last) / 90);
+    last = now;
+    mouseX += inertia * (aimX - mouseX);
+    mouseY += inertia * (aimY - mouseY);
+    const moving =
+      !reduced && Math.abs(mouseX - aimX) + Math.abs(mouseY - aimY) > 0.001;
+    render(p, reduced);
+    return moving;
+  }
+  function render(p, reduced) {
     const dx = reduced ? 0 : mouseX * 16,
       dy = reduced ? 0 : mouseY * 11;
     const push = phase(p, 0, 0.94),
@@ -259,6 +309,84 @@ export function makeFilm(screen) {
     pit.style.transform = `scale(${1.045 + 1.6 * (1 - toPit) + 0.42 * out}) rotate(${(1 - toPit) * -42 + out * 12}deg) translateX(${dx}px)`;
     finish.style.opacity = out * 0.77;
     finish.style.transform = `scale(${1.025 + (1 - out) * 0.58}) translateX(${dx}px)`;
+    // Keep a faint photographic trace below the signal, then open the grid.
+    const trace = 0.15 * phase(p, 1.42, 1.88) * (1 - phase(p, 2.15, 2.82));
+    const ratio = w / h;
+    const usePlate =
+      !reduced && (p >= 1 || ratio <= 0.75 || (ratio >= 1.5 && ratio < 2));
+    if (
+      usePlate &&
+      lens === undefined &&
+      car.naturalWidth &&
+      (p > 0 || aimX !== 0 || aimY !== 0)
+    ) {
+      try {
+        lens = optics(rig);
+      } catch {
+        lens = null;
+      }
+    }
+    if (usePlate && lens?.available()) {
+      try {
+        lens.start(w, h, dx, dy);
+        lens.layer(
+          car,
+          1 - cut,
+          1.025 + push * 2.25,
+          dx - push * w * 0.057,
+          dy + push * h * 0.085,
+          0.5,
+          0.54,
+          0.51,
+          push,
+        );
+        lens.layer(
+          visor,
+          cut * (1 - phase(p, 1.53, 1.82)),
+          1.02 + (1 - push) * 0.34,
+          dx * 0.6,
+          dy * 0.4,
+          0.72,
+          0.72,
+          0.51,
+          1 - push,
+          dissolve,
+        );
+        lens.layer(visor, trace, 1.15, dx, dy, 0.72, 0.72, 0.51, 1);
+        lens.layer(
+          pit,
+          toPit * (1 - out),
+          1.045 + 1.6 * (1 - toPit) + 0.42 * out,
+          dx,
+          dy,
+          0.65,
+          0.68,
+          0.48,
+          1 - toPit + out,
+          out,
+        );
+        lens.layer(
+          finish,
+          out * 0.94,
+          1.025 + (1 - out) * 0.58,
+          dx,
+          dy,
+          0.65,
+          0.69,
+          0.58,
+          1 - out,
+        );
+      } catch {
+        lens.dispose();
+        lens = null;
+      }
+    } else {
+      rig.classList.remove("graded");
+      if (trace && dissolve === 1) {
+        visor.style.opacity = trace;
+        visor.style.maskImage = "";
+      }
+    }
     ctx.clearRect(0, 0, w, h);
     if (p < 1.17) sparks(p, dx, dy);
     if (p <= 1 || p >= 3.95) return;
@@ -274,18 +402,20 @@ export function makeFilm(screen) {
     const points = chartPoints();
     const start = points[0][0],
       end = points.at(-1)[0];
-    const inside =
-      y >= h * (narrow ? 0.6 : 0.29) && y <= h * (narrow ? 0.82 : 0.71);
+    const inside = y >= h * 0.405 && y <= h * (narrow ? 0.62 : 0.71);
     if (!inside || x < start || x > end) return null;
     return Math.round(((x - start) / (end - start)) * (rows.length - 1));
   }
   return {
+    dispose() {
+      lens?.dispose();
+    },
     paint,
     resize,
     hit,
     point(x, y) {
-      mouseX = x;
-      mouseY = y;
+      aimX = x;
+      aimY = y;
     },
     track(k) {
       key = k;

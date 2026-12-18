@@ -29,48 +29,52 @@ export function render(main) {
       </div>
       <canvas id="dust" aria-hidden="true"></canvas>
       <div class="frontMatter">
-        <h1>Anatomy <em>of</em> Speed</h1>
+        <div class="byline">A motorsport study</div>
+        <h1><span>Anatomy</span> <em>of</em> <span>Speed</span></h1>
       </div>
-      <section class="chapter" inert>
+      <section class="chapter cockpit" inert>
         <div class="subtitle">Driver perspective</div>
-        <h2>Behind <br>the visor</h2>
-        <p>Every lift, shift and touch of the brakes leaves a trace. Follow the signals from the cockpit to the pit wall.</p>
-        <button id="showCar" class="filmLink" aria-haspopup="dialog">Explore the car in 3D ${arrow}</button>
+        <h2>Behind<br> <em>the visor</em></h2>
+        <p>A lift, a shift, a brush of the brakes. In the cockpit it’s instinct. At the pit wall it’s a signal.</p>
+        <button id="showCar" class="filmLink" aria-haspopup="dialog"><i aria-hidden="true">+</i> Explore the car in 3D ${arrow}</button>
       </section>
-      <section class="chapter" inert>
+      <section class="chapter signals" inert>
+        <h2>Speed <em>trace</em></h2>
         <div class="subtitle">Lusail · 08 Oct 2023 · Driver 1</div>
-        <h2>Speed <br>trace</h2>
         <div id="sample" class="sample">Loading telemetry…</div>
-        <div class="choices"><a id="inspectSignal" class="filmLink" href="#telemetry">Telemetry Studio ${arrow}</a><a href="#anomaly">Anomalies ${arrow}</a></div>
+        <div class="choices"><a id="inspectSignal" class="filmLink" href="#telemetry">Telemetry Studio ${arrow}</a><a class="filmLink" href="#anomaly">Anomalies ${arrow}</a></div>
       </section>
-      <section class="chapter" inert>
-        <div class="subtitle">Race Replay · 2026</div>
+      <section class="chapter atlas" inert>
+        <div class="subtitle">Circuit archive &nbsp;/&nbsp; 2026</div>
         <h2 id="place">Lusail</h2>
         <div class="tracks">${Object.entries(races)
-          .map(([key, name]) => `<button data-race="${key}">${name}</button>`)
+          .map(
+            ([key, name], i) =>
+              `<button data-race="${key}"><small>${number(i)}</small>${name}<i aria-hidden="true">→</i></button>`,
+          )
           .join("")}</div>
         <p id="raceSummary">Choose a circuit to open a historical replay.</p>
         <a id="openRace" class="filmLink" href="#replay">Replay race ${arrow}</a>
       </section>
-      <section class="chapter" inert>
-        <div class="subtitle">Strategy Lab · simulation</div>
-        <h2>Box or <br>stay out?</h2>
+      <section class="chapter pitlane" inert>
+        <div class="subtitle">Strategy Lab &nbsp;/&nbsp; Simulation</div>
+        <h2>Box <em>or</em><br> stay out?</h2>
         <div id="pitPreview" class="sample">Calculating scenarios…</div>
         <a href="#strategy" id="planRace" class="filmLink">Compare strategies ${arrow}</a>
       </section>
-      <section class="chapter" inert>
-        <div class="subtitle">Pace Forecast · Historical test</div>
-        <h2>The next lap</h2>
+      <section class="chapter finale" inert>
+        <div class="subtitle">Pace forecast &nbsp;/&nbsp; Historical test</div>
+        <h2>The <em>next</em> lap</h2>
         <div id="prediction" class="sample">Loading lap history…</div>
-        <div class="choices"><a class="filmLink" href="#pace" id="predict">Inspect forecast ${arrow}</a><a href="#research">Research Lab ${arrow}</a></div>
-        <button id="ask" class="ask">Ask Race Engineer ${arrow}</button>
+        <div class="choices"><a class="filmLink" href="#pace" id="predict">Inspect forecast ${arrow}</a><a class="filmLink" href="#research">Research Lab ${arrow}</a></div>
+        <button id="ask" class="filmLink ask">Ask Race Engineer ${arrow}</button>
       </section>
       <div class="filmBar">
         <div id="chapterName"><b>01</b><i></i><span>The frozen millisecond</span></div>
         <button id="advance"><span class="down">↓</span><span>Scroll to explore</span></button>
         <button id="audio" aria-pressed="false"><span class="wave" aria-hidden="true">${"<i></i>".repeat(7)}</span><span>Sound off</span></button>
       </div>
-      <div class="timeline" aria-label="Story chapters" role="group">${chapters.map((label, i) => `<button aria-label="Go to ${label}" data-seek="${i}"><i></i></button>`).join("")}</div>
+      <div class="timeline" aria-label="Story chapters" role="group">${chapters.map((label, i) => `<button aria-label="Go to ${label}" data-seek="${i}"><span aria-hidden="true">${number(i)} / ${label}</span><i></i></button>`).join("")}</div>
     </div>
   </div>
   <dialog id="index" aria-label="Experience and workspaces">
@@ -134,15 +138,22 @@ export function render(main) {
     if (reduced.matches) position = Math.round(target);
     else if (Math.abs(diff) < 0.002) position = target;
     else position += diff * (1 - Math.exp(-elapsed / 69));
-    if (!loading && target > 0.03) preload();
+    if (!loading && target > 0) preload();
     if (target > 1.85 && !$("#pit").src) {
       $("#pit").src = "/assets/pitwall.webp";
       $("#finish").src = "/assets/finish.webp";
       loadScenarios();
     }
+    // Hold the reading position through the centre of each shot.
     const chapter = Math.round(position);
+    const distance = position - chapter;
+    const cue = reduced.matches
+      ? chapter
+      : chapter +
+        (Math.sign(distance) * Math.max(0, Math.abs(distance) - 0.11)) / 0.78;
     if (chapter !== current) {
       current = chapter;
+      screen.removeAttribute("data-chart-hit");
       $("#chapterName b").textContent = number(current);
       $("#chapterName span").textContent = chapters[current];
       $("#advance span:last-child").textContent =
@@ -158,19 +169,31 @@ export function render(main) {
       });
     }
     sections.forEach((section, i) => {
-      const offset = i - position;
+      const offset = i - cue;
       section.style.visibility = Math.abs(offset) > 0.5 ? "hidden" : "visible";
       section.style.opacity = Math.min(
         1,
         Math.max(0, (0.5 - Math.abs(offset)) * 5),
       );
-      section.style.transform = `translate3d(0,${offset * (i ? 14 : 33)}vh,0) scale(${i ? 1 : 1 + position * 0.42})`;
+      if (Math.abs(offset) <= 0.5) {
+        const d = offset * 2;
+        const moves = [
+          `translateY(${d * 16}vh) scale(${1 - d * 0.34})`,
+          `translateX(${d * 9}vw) rotateY(${-d * 15}deg)`,
+          `translateY(${d * 6}vh)`,
+          `translateX(${-d * 8}vw)`,
+          `translateY(${d * 8}vh) rotate(${-d * 4}deg)`,
+          `translateX(${d * 10}vw) scale(${1 - d * 0.18})`,
+        ];
+        section.style.transform = moves[i];
+        section.style.setProperty("--shift", d);
+      }
       seek[i].style.setProperty(
         "--progress",
         Math.min(1, Math.max(0, position - i + 1)),
       );
     });
-    film.paint(position, reduced.matches);
+    if (film.paint(cue, reduced.matches)) schedule();
     if (audio) audio.move(position, Math.abs(diff));
     if (!reduced.matches && position !== target) schedule();
   }
@@ -193,6 +216,44 @@ export function render(main) {
   document.querySelector(".brand").onclick = () => jump(0);
   for (const b of main.querySelectorAll("[data-seek]"))
     b.onclick = () => jump(+b.dataset.seek);
+  // A tap seeks a chapter. Dragging the same strip shuttles through the film.
+  const rail = $(".timeline");
+  let drag;
+  rail.onpointerdown = (e) => {
+    const button = e.target.closest("button");
+    if (!e.isPrimary || e.button !== 0 || !button) return;
+    button.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, start: e.clientX, moved: false };
+  };
+  rail.onpointermove = (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const delta = e.clientX - drag.start;
+    if (!drag.moved && Math.abs(delta) < 5) return;
+    drag.moved = true;
+    rail.classList.add("scrubbing");
+    const bounds = rail.getBoundingClientRect();
+    const fraction = (e.clientX - bounds.left) / bounds.width;
+    const frame = Math.max(0, Math.min(last, fraction * chapters.length - 0.5));
+    window.scrollTo({
+      top: (frame * (sequence.offsetHeight - screen.offsetHeight)) / last,
+      behavior: "instant",
+    });
+    scroll();
+  };
+  rail.onlostpointercapture = (e) => {
+    if (e.pointerId !== drag?.id) return;
+    if (drag.moved) {
+      rail.classList.remove("scrubbing");
+      jump(Math.round(target));
+      // Suppress only the click synthesized at the end of this gesture.
+      const block = (event) => {
+        if (event.detail) event.stopPropagation();
+      };
+      rail.addEventListener("click", block, true);
+      setTimeout(() => rail.removeEventListener("click", block, true), 0);
+    }
+    drag = null;
+  };
   $("#advance").onclick = () => jump((current + 1) % chapters.length);
   $("#openIndex").onclick = () => index.showModal();
   $("#closeIndex").onclick = () => index.close();
@@ -317,6 +378,12 @@ export function render(main) {
             "Preview unavailable. Open the workspace to retry.";
       });
   }
+  function fill(slider) {
+    const progress =
+      (slider.valueAsNumber - Number(slider.min)) /
+      Math.max(1, slider.max - slider.min);
+    slider.style.setProperty("--fill", 100 * progress + "%");
+  }
   function preload() {
     loading = true;
     $("#visor").src = "/assets/visor.webp";
@@ -332,14 +399,16 @@ export function render(main) {
         throw Error();
       film.samples(rows);
       el.innerHTML =
-        '<output></output><input type="range" min="0" max="59" aria-label="Telemetry window"><small>Five-second averages · drag to inspect</small>';
+        '<output><b></b> km/h <span></span></output><input type="range" min="0" max="59" aria-label="Telemetry window"><small>Five-second means · Drag to inspect</small>';
       const slider = el.querySelector("input");
       slider.value = sampleIndex;
       slider.oninput = () => {
         sampleIndex = +slider.value;
         const row = rows[sampleIndex];
-        el.querySelector("output").textContent =
-          `${n(row.speed, 1)} km/h · ${n(row.throttle, 0)}% throttle`;
+        fill(slider);
+        el.querySelector("b").textContent = n(row.speed, 1);
+        el.querySelector("output span").textContent =
+          n(row.throttle, 0) + "% throttle";
         slider.setAttribute(
           "aria-valuetext",
           `${5 * sampleIndex} to ${5 * sampleIndex + 5} seconds, ${el.querySelector("output").textContent}`,
@@ -349,24 +418,23 @@ export function render(main) {
       };
       slider.oninput();
       function inspect(e) {
-        if (current !== 2 || e.target !== screen) return;
+        const overGraph = current === 2 && e.target === screen;
+        if (!overGraph) {
+          screen.removeAttribute("data-chart-hit");
+          return;
+        }
         const sample = film.hit(
           e.clientX,
           e.clientY - screen.getBoundingClientRect().top,
         );
-        if (sample !== null && sample !== sampleIndex) {
+        screen.toggleAttribute("data-chart-hit", sample !== null);
+        if (e.buttons === 1 && sample !== null && sample !== sampleIndex) {
           slider.value = sample;
           slider.oninput();
         }
       }
       screen.addEventListener("pointerdown", inspect, { signal });
-      screen.addEventListener(
-        "pointermove",
-        (e) => {
-          if (e.buttons === 1) inspect(e);
-        },
-        { signal },
-      );
+      screen.addEventListener("pointermove", inspect, { signal });
     });
     preview("#raceSummary", get("research"), (_, report) => {
       S.report = report;
@@ -378,11 +446,22 @@ export function render(main) {
     preview("#pitPreview", api("strategy", scenario), (el, result) => {
       strategy = result;
       el.innerHTML =
-        '<output></output><input aria-label="Stop after lap" type="range" min="1" max="19" value="7"><small>20 laps · 17 s pit loss · 0.12 s wear per lap</small>';
+        '<output></output><div class="pitRail"><div class="lapNumbers" aria-hidden="true"></div><input aria-label="Stop after lap" type="range" min="1" max="19" value="7"></div><small>20 laps · 17 s pit loss · 0.12 s wear per lap</small><div class="risk"></div>';
+      el.querySelector(".lapNumbers").innerHTML = Array.from(
+        { length: scenario.laps },
+        (_, i) => `<span>${number(i)}</span>`,
+      ).join("");
       const slider = el.querySelector("input");
       slider.oninput = () => {
-        el.querySelector("output").textContent =
-          `Lap ${slider.value} · ${signed(result.rows[+slider.value].delta)} s vs staying out`;
+        const row = result.rows[+slider.value];
+        el.querySelector(".pitRail").style.setProperty(
+          "--stop",
+          5 * slider.value + "%",
+        );
+        el.querySelector("output").innerHTML =
+          `<span>Pit after lap <strong>${slider.value}</strong></span> <b>${signed(row.delta)} s <small>vs staying out</small></b>`;
+        el.querySelector(".risk").textContent =
+          `Faster than staying out in ${n(row.faster * 100, 1)}% of simulations`;
         slider.setAttribute(
           "aria-valuetext",
           el.querySelector("output").textContent,
@@ -393,16 +472,19 @@ export function render(main) {
     preview("#prediction", get("replay/11420"), (el, rows) => {
       const laps = rows.filter((x) => x.driver_number === 1);
       el.innerHTML =
-        '<output></output><input type="range" min="0" value="0" aria-label="Scored lap"><small></small>';
+        '<output></output><input type="range" min="0" value="0" aria-label="Scored lap"><small></small><div class="errorReadout"></div>';
       const slider = el.querySelector("input");
       if (!laps.length) throw Error("No scored laps");
       slider.max = laps.length - 1;
       slider.oninput = () => {
         recorded = laps[+slider.value];
-        el.querySelector("output").textContent =
-          `${clock(recorded.prediction)} forecast`;
+        fill(slider);
+        el.querySelector("output").innerHTML =
+          `<b>${clock(recorded.prediction)} <span>Forecast</span></b> <b>${clock(recorded.target)} <span>Observed</span></b>`;
         el.querySelector("small").textContent =
-          `Las Vegas · Driver 1 · Lap ${recorded.lap_number + 1} · ${clock(recorded.target)} observed`;
+          `Las Vegas · Driver 1 · Lap ${recorded.lap_number + 1}`;
+        el.querySelector(".errorReadout").textContent =
+          `Forecast − observed  ${signed(recorded.prediction - recorded.target)} s`;
         slider.setAttribute(
           "aria-valuetext",
           el.querySelector("small").textContent +
@@ -414,15 +496,13 @@ export function render(main) {
     });
   }
   scroll();
-  const idle = setTimeout(preloadIfNeeded, 2200);
-  function preloadIfNeeded() {
-    if (!loading) preload();
-  }
+
   return () => {
     controller.abort();
-    clearTimeout(idle);
+
     cancelAnimationFrame(frame);
     audio?.close();
+    film.dispose();
     unbind();
     index.close();
     document.querySelector(".brand").onclick = null;

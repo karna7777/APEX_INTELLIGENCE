@@ -350,51 +350,9 @@ body:has([data-page="home"]) #filmNav {
 #screen::after {
   content: "";
   z-index: -2;
-  background:
-    linear-gradient(0deg, #040506fa, transparent 22%),
-    linear-gradient(180deg, #07080948, transparent 39%);
 }
 #dust {
   z-index: -1;
-}
-.frontMatter {
-  position: absolute;
-  top: 12%;
-  width: 100%;
-  text-align: center;
-  pointer-events: none;
-  transform-origin: center 100%;
-  color: #f6f4ed;
-}
-.frontMatter h1 {
-  font:
-    italic 800 min(12.3vw, 19.2svh)/1 Grid,
-    Impact,
-    sans-serif;
-  letter-spacing: -0.03em;
-  margin: 0;
-  white-space: nowrap;
-  animation: titles 0.95s cubic-bezier(0.19, 0.88, 0.28, 1);
-}
-.frontMatter em {
-  font:
-    italic 400 0.85em/.8 "Baskerville",
-    "Times New Roman",
-    serif;
-  letter-spacing: -0.085em;
-  text-transform: lowercase;
-  display: inline-block;
-  margin: 0 0.13em 0 0.015em;
-  color: var(--flame);
-}
-@keyframes titles {
-  from {
-    clip-path: inset(96% -4% 0);
-    transform: translateY(32px);
-  }
-  to {
-    clip-path: inset(0 -4% -20%);
-  }
 }
 .filmBar,
 .timeline {
@@ -537,118 +495,6 @@ button.ask {
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
 }
-.chapter {
-  position: absolute;
-  left: calc(var(--edge) * 1.55);
-  width: 36%;
-  top: 50%;
-  translate: 0 -50%;
-  visibility: hidden;
-  isolation: isolate;
-}
-.chapter::before {
-  content: "";
-  position: absolute;
-  inset: -42% -24% -42% -80%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 40%, #06090bde 23%, transparent 72%);
-}
-.chapter[inert] {
-  pointer-events: none;
-}
-.chapter h2,
-#index h2 {
-  font:
-    italic 800 clamp(54px, min(7.9vw, 13vh), 156px)/0.91 Grid,
-    Impact,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 20px 0 24px;
-}
-.chapter p,
-.sample {
-  max-width: 35ch;
-  color: #e6e6e6;
-  font-size: clamp(16px, 1.15vw, 21px);
-  margin-bottom: 26px;
-}
-.chapter .subtitle,
-#index .subtitle {
-  color: #ff956c;
-}
-.chapter .subtitle::before {
-  content: "";
-  height: 1px;
-  width: 32px;
-  background: currentColor;
-}
-.chapter .filmLink,
-.chapter .choices a,
-.chapter button.ask {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 42px;
-  text-decoration: none;
-  background: none;
-  color: white;
-  font-weight: 550;
-  font-size: 15px;
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid var(--flame);
-  padding: 0;
-}
-.chapter button.filmLink:hover,
-.chapter a:hover,
-.chapter .choices a:hover {
-  background: transparent;
-  color: #ff966f;
-}
-.choices,
-.tracks {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.tracks {
-  gap: 8px;
-}
-.tracks button {
-  background: none;
-  border-color: #ffffff70;
-  font-size: 14px;
-}
-.tracks button[aria-pressed="true"] {
-  background: #efede6;
-  color: #080a0c;
-}
-.sample {
-  display: grid;
-  gap: 7px;
-}
-.sample output {
-  font-size: clamp(18px, 1.65vw, 32px);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.sample input {
-  padding: 0;
-  width: 100%;
-  margin: 0;
-  accent-color: var(--signal);
-  min-height: 30px;
-}
-.sample small {
-  color: #cccfd4;
-  font-size: 13px;
-}
-#ask {
-  margin-top: 16px;
-}
 #index {
   margin: auto;
   width: 100%;
@@ -694,81 +540,6 @@ button.ask {
 .contents span {
   margin-left: auto;
 }
-@media (min-aspect-ratio: 2/1) {
-  #cameraRig #frozen {
-    object-fit: contain;
-    mask-image: linear-gradient(
-      90deg,
-      transparent 7%,
-      #000 24% 76%,
-      transparent 93%
-    );
-  }
-  .frontMatter {
-    top: 11%;
-  }
-}
-@media (max-aspect-ratio: 3/2) {
-  #cameraRig #frozen {
-    height: 78%;
-    top: 11%;
-    object-fit: contain;
-    mask-image: linear-gradient(0deg, transparent, black 14% 82%, transparent);
-  }
-  #cameraRig {
-    background: linear-gradient(#10151a, #191f24 35%, #080909 74%);
-  }
-  .frontMatter {
-    top: 16%;
-  }
-}
-@media (max-aspect-ratio: 108/100) {
-  .chapter {
-    top: 20%;
-    translate: none;
-    left: var(--edge);
-    width: calc(100% - 2 * var(--edge));
-  }
-  .chapter h2 {
-    font-size: clamp(50px, 10vw, 88px);
-    margin: 14px 0 16px;
-  }
-  .chapter h2 br {
-    display: none;
-  }
-
-  .chapter::before {
-    inset: -43% -10% -30%;
-    background: linear-gradient(#080a0de0 45%, transparent);
-  }
-  .chapter p,
-  .sample {
-    max-width: 35ch;
-  }
-  #cameraRig img:not(#frozen) {
-    top: 23%;
-    height: 77%;
-    mask-image: linear-gradient(transparent, #000 29%);
-  }
-  #cameraRig #frozen {
-    top: 7%;
-    height: 85%;
-    object-fit: cover;
-    object-position: 52% 45%;
-  }
-  .frontMatter h1 {
-    font-size: 14vw;
-  }
-  .frontMatter {
-    top: 18%;
-  }
-  #chapterName i {
-    width: 16px;
-  }
-  #chapterName {
-    gap: 9px;
-  }
-}
 @media (max-width: 760px) {
   .bar {
     min-height: 66px;
@@ -796,7 +567,869 @@ button.ask {
     max-width: 100%;
   }
   body:has([data-page="home"]) .bar {
-    height: 76px;
+    height: 72px;
+    gap: 8px;
+  }
+}
+@font-face {
+  font-family: Anton;
+  src: url(/assets/anton.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url(/assets/instrument-serif.woff2) format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/assets/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --poster: Anton, Impact, sans-serif;
+  --folio: Instrument, Georgia, serif;
+  --reading: Manrope, system-ui, sans-serif;
+}
+#main:not([data-page="home"]) .heading h1,
+.hero h1 {
+  font-family: var(--poster);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.05;
+}
+.heading p,
+.hero p,
+.bar nav,
+.bar #engineer,
+#main:not([data-page="home"]) h2 {
+  font-family: var(--reading);
+}
+#main:not([data-page="home"]) > :is(.heading, .hero) {
+  animation: arrive 0.42s ease-out both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+body:has([data-page="home"]) {
+  font-family: var(--reading);
+  --paper: #fff9ed;
+}
+#cameraRig canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+#cameraRig.graded canvas {
+  display: block;
+}
+#cameraRig.graded img {
+  visibility: hidden;
+}
+#screen {
+  perspective: 1400px;
+}
+#screen::after {
+  background:
+    linear-gradient(0deg, #030406f5, transparent 21%),
+    linear-gradient(#06080ab0, transparent 42%);
+}
+#enter {
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+#enter:active,
+.filmLink:active {
+  scale: 0.97;
+}
+#openIndex i {
+  transition: translate 0.23s;
+}
+#openIndex:hover i:first-child {
+  translate: 3px 0;
+}
+#openIndex:hover i:last-child {
+  translate: -3px 0;
+}
+#index[open] {
+  animation: index-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes index-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+#index h2 {
+  font: 400 clamp(42px, 5.8vw, 110px)/1.3 var(--poster);
+  text-transform: uppercase;
+  margin-bottom: 2vh;
+}
+#index .contents > div + div h2 {
+  font: italic clamp(48px, 6.5vw, 120px)/1.16 var(--folio);
+  text-transform: none;
+}
+#index .contents :is(a, button) {
+  transition:
+    padding 0.25s,
+    color 0.25s;
+}
+#index .contents :is(a, button):hover {
+  padding-left: 10px;
+}
+.timeline button {
+  position: relative;
+}
+.timeline span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  opacity: 0;
+  translate: 0 7px;
+  transition: 0.2s;
+  pointer-events: none;
+  background: #101318;
+  padding: 7px 10px;
+  font: 11px var(--mono);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.timeline button:nth-last-child(-n + 2) span {
+  left: auto;
+  right: 0;
+}
+.timeline button:is(:hover, :focus-visible) span {
+  opacity: 1;
+  translate: none;
+}
+#advance {
+  font-family: var(--reading);
+  font-weight: 650;
+}
+#advance:hover .down {
+  color: white;
+  translate: 0 3px;
+}
+#chapterName b {
+  font-size: 16px;
+}
+#chapterName i {
+  width: 30px;
+}
+#chapterName span {
+  letter-spacing: 0.13em;
+}
+#screen button:is(#advance, #audio):hover {
+  background: transparent;
+}
+.frontMatter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11.2%;
+  text-align: center;
+  color: var(--paper);
+  pointer-events: none;
+}
+.byline,
+.chapter .subtitle,
+#index .subtitle {
+  font: 600 clamp(10px, 0.8vw, 15px)/1.3 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  letter-spacing: 0.32em;
+  margin-bottom: 1.6svh;
+  animation: arrive 0.6s ease-out;
+}
+.byline::before,
+.byline::after,
+.chapter .subtitle::before {
+  content: "";
+  height: 1px;
+  width: 42px;
+  background: var(--flame);
+}
+.frontMatter h1 {
+  font: 400 min(12.5vw, 19svh)/1 var(--poster);
+  letter-spacing: -0.031em;
+  margin: 0;
+  white-space: nowrap;
+}
+.frontMatter h1 span,
+.frontMatter em {
+  display: inline-block;
+  animation: develop 0.66s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.frontMatter h1 span:first-child {
+  translate: calc(var(--shift, 0) * 15vw) 0;
+}
+.frontMatter h1 span:last-child {
+  animation-delay: 90ms;
+  translate: calc(var(--shift, 0) * -15vw) 0;
+}
+.frontMatter em,
+.chapter em {
+  font: italic 400 1.19em/0.8 var(--folio);
+  letter-spacing: -0.048em;
+  text-transform: lowercase;
+}
+.frontMatter em {
+  color: #ff7042;
+  vertical-align: 0.064em;
+  rotate: -9deg;
+  margin: 0 0.05em 0 -0.035em;
+  animation-delay: 160ms;
+  font-size: 1.02em;
+}
+@keyframes develop {
+  from {
+    opacity: 0.48;
+    transform: translateY(0.12em);
+    clip-path: inset(0 -35% 12% -35%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-35% -35%);
+  }
+}
+.chapter {
+  position: absolute;
+  left: 6.25%;
+  top: 50%;
+  translate: 0 -50%;
+  width: 39%;
+  visibility: hidden;
+  color: var(--paper);
+  --step: clamp(12px, 2.6svh, 42px);
+}
+.chapter[inert] {
+  pointer-events: none;
+}
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: -40vh -20% -40vh -25%;
+  background: linear-gradient(90deg, #05070ad9 5%, #05070a99 62%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+.chapter .subtitle {
+  color: #ffd2bd;
+  gap: 12px;
+}
+.chapter h2 {
+  font: 400 min(8.4vw, 14svh)/1.02 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.024em;
+  margin: var(--step) 0;
+}
+.chapter em {
+  color: #ff8b5b;
+  display: inline-block;
+  translate: calc(var(--shift) * 4vw) 0;
+}
+.chapter p {
+  max-width: 33ch;
+  font-size: clamp(16px, 1.28vw, 26px);
+  line-height: 1.55;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.chapter .filmLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--paper);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #ffffff88;
+  border-radius: 0;
+  min-height: 42px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  padding: 5px 0;
+  margin-top: var(--step);
+  font-size: clamp(14px, 1.12vw, 22px);
+  transition:
+    color 0.24s,
+    border-color 0.24s;
+}
+.chapter .filmLink:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: currentColor;
+  background: none;
+}
+.filmLink span {
+  color: var(--accent);
+}
+.choices {
+  display: flex;
+  gap: 2vw;
+}
+.cockpit h2 {
+  font-size: min(10.2vw, 16svh);
+}
+.cockpit h2 em {
+  word-spacing: 0.06em;
+  font-size: 1.18em;
+  margin: -0.1em 0 0.05em 0.22em;
+}
+#showCar {
+  border: none;
+}
+#showCar i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font: 300 32px/1 var(--reading);
+  border: 1px solid var(--flame);
+  transition:
+    transform 0.38s,
+    background 0.38s;
+}
+#showCar:hover i {
+  transform: rotate(90deg);
+  background: var(--flame);
+  color: #090a0c;
+}
+.sample {
+  font-size: clamp(15px, 1.22vw, 22px);
+  font-weight: 600;
+}
+.sample small,
+.risk,
+.errorReadout,
+#raceSummary {
+  display: block;
+  color: #dddcd9;
+  font: clamp(12px, 0.94vw, 18px)/1.55 var(--mono);
+  letter-spacing: -0.02em;
+}
+.sample input[type="range"] {
+  appearance: none;
+  display: block;
+  min-height: 36px;
+  border-radius: 0;
+  background: linear-gradient(
+      to right,
+      var(--flame) var(--fill),
+      #ffffff59 var(--fill)
+    )
+    center/100% 2px no-repeat;
+}
+.sample input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px #ffffff18;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: scale 0.15s;
+}
+.sample input:hover::-webkit-slider-thumb {
+  scale: 1.35;
+}
+.sample input::-moz-range-thumb {
+  background: var(--paper);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.signals {
+  inset: 0;
+  translate: none;
+  width: auto;
+  pointer-events: none;
+}
+.signals::before,
+.atlas::before {
+  display: none;
+}
+.signals:not([inert]) a,
+.signals:not([inert]) input {
+  pointer-events: auto;
+}
+.signals h2,
+.signals .subtitle,
+.signals .choices,
+#sample {
+  position: absolute;
+}
+.signals h2 {
+  top: 18%;
+  left: var(--edge);
+  font-size: min(7.3vw, 11svh);
+  margin: 0;
+}
+.signals .subtitle {
+  top: 32%;
+  left: var(--edge);
+}
+.signals .choices {
+  top: 74%;
+  right: 5%;
+}
+#screen[data-chart-hit] {
+  cursor: crosshair;
+}
+#sample {
+  inset: 18% 5% auto 8%;
+}
+#sample output {
+  display: block;
+  text-align: right;
+  font-size: clamp(18px, 1.75vw, 36px);
+}
+#sample b {
+  font: 400 min(9vw, 12svh)/1 var(--poster);
+  letter-spacing: -0.02em;
+}
+#sample output span {
+  display: block;
+  color: var(--accent);
+  font: clamp(12px, 1vw, 18px)/2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#sample input,
+#sample small {
+  position: absolute;
+  left: 0;
+  width: 48%;
+  top: 56svh;
+}
+#sample small {
+  top: calc(56svh + 36px);
+}
+.atlas {
+  width: 30%;
+}
+.atlas h2 {
+  font: italic 400 min(7.8vw, 12svh)/1 var(--folio);
+  letter-spacing: -0.052em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.tracks button {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  width: 100%;
+  padding: 1.4svh 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #ffffff44;
+  background: none;
+  color: #d7d7d8;
+  font-size: clamp(17px, 1.6vw, 32px);
+  letter-spacing: -0.04em;
+}
+.tracks button:hover:not(:disabled) {
+  background: none;
+  color: var(--paper);
+}
+.tracks button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.tracks small {
+  font: 12px var(--mono);
+}
+.tracks i {
+  font-style: normal;
+  margin-left: auto;
+  opacity: 0;
+  translate: -10px;
+  transition: 0.25s;
+}
+.tracks button:is([aria-pressed="true"], :hover) i {
+  opacity: 1;
+  translate: none;
+}
+#raceSummary {
+  margin-top: var(--step);
+  max-width: 42ch;
+}
+.pitlane h2 {
+  font-size: min(8.4vw, 14svh);
+}
+.pitlane h2 em {
+  font-size: 0.92em;
+  rotate: -9deg;
+}
+#pitPreview {
+  width: min(92%, 530px);
+}
+#pitPreview output {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+#pitPreview strong,
+#pitPreview b {
+  font: 400 min(3vw, 5svh) var(--poster);
+}
+#pitPreview b {
+  color: var(--accent);
+}
+.timeline {
+  touch-action: pan-y;
+  user-select: none;
+}
+.timeline.scrubbing button {
+  cursor: grabbing;
+}
+.timeline.scrubbing span {
+  display: none;
+}
+#pitPreview b small {
+  display: block;
+  text-align: right;
+  line-height: 1;
+}
+.lapNumbers {
+  display: none;
+}
+.pitRail {
+  position: relative;
+  margin: 0.6svh 0;
+}
+.pitRail::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 6px) 0;
+  background: linear-gradient(
+    90deg,
+    var(--flame) var(--stop),
+    #e8dfd1 var(--stop)
+  );
+  mask-image: repeating-linear-gradient(
+    to right,
+    black 0 calc(5% - 2px),
+    transparent calc(5% - 2px) 5%
+  );
+  pointer-events: none;
+}
+.pitRail input[type="range"] {
+  position: relative;
+  width: calc(90% + 12px);
+  margin: auto;
+  background: none;
+}
+.pitRail input::-webkit-slider-thumb {
+  height: 28px;
+  width: 12px;
+  border-radius: 1px;
+  box-shadow: 0 0 0 2px black;
+}
+.risk {
+  color: var(--paper);
+  margin-top: 0.75svh;
+}
+.finale {
+  width: 44%;
+}
+.finale h2 {
+  font-size: min(7.7vw, 13svh);
+}
+.finale::before {
+  background: linear-gradient(90deg, #030508 20%, #040609ae 64%, transparent);
+}
+#prediction {
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 1svh;
+}
+#prediction small {
+  order: -1;
+}
+#prediction output {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+#prediction b {
+  font: 400 min(4vw, 7svh)/1.3 var(--poster);
+}
+#prediction b:first-child {
+  color: var(--ice);
+}
+#prediction b span {
+  display: block;
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#prediction input {
+  --flame: var(--ice);
+}
+#ask {
+  margin-top: 0.6svh;
+}
+@media (min-aspect-ratio: 1.081) and (min-height: 651px) {
+  .pitlane {
+    inset: 0;
+    translate: none;
+    width: auto;
+    padding: 18svh 6.25% 0;
+    pointer-events: none;
+  }
+  .pitlane::before {
+    inset: 0;
+    background:
+      linear-gradient(0deg, #05070a 4%, #05070ac4 28%, transparent 54%),
+      linear-gradient(90deg, #06080bb0, transparent 60%);
+  }
+  .pitlane:not([inert]) :is(input, a) {
+    pointer-events: auto;
+  }
+  .pitlane h2 {
+    font-size: min(8.6vw, 13svh);
+    margin-bottom: 1.2svh;
+  }
+  #pitPreview {
+    position: absolute;
+    left: 6.25%;
+    right: 6.25%;
+    width: auto;
+    bottom: 15.5svh;
+  }
+  #pitPreview output {
+    align-items: center;
+  }
+  #pitPreview output span,
+  #pitPreview b {
+    text-shadow: 0 2px 16px #040608;
+  }
+  #pitPreview b {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .lapNumbers {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    font: 12px var(--mono);
+    text-align: center;
+    color: #ddd;
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+  }
+  .pitRail {
+    margin-bottom: 3.5svh;
+  }
+  .pitRail::before {
+    inset: calc(50% - 8px) 0;
+  }
+  #pitPreview .risk {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+}
+@media (min-aspect-ratio: 2/1),
+  (min-aspect-ratio: 3/4) and (max-aspect-ratio: 3/2) {
+  #cameraRig #frozen {
+    width: min(100%, 177.65svh);
+    height: min(100%, 56.3vw);
+    margin: auto;
+    object-fit: cover;
+    mask-image:
+      linear-gradient(transparent, black 17% 84%, transparent),
+      linear-gradient(90deg, transparent, black 10% 90%, transparent);
+    mask-composite: intersect;
+  }
+  #cameraRig {
+    background: linear-gradient(#111820, #1a2026 35%, #080909 76%);
+  }
+  .frontMatter {
+    top: 14%;
+  }
+}
+@media (max-aspect-ratio: 1.08) {
+  .frontMatter {
+    top: 18%;
+  }
+  .frontMatter h1 {
+    font-size: 13.2vw;
+  }
+  #cameraRig img:not(#frozen) {
+    height: 78%;
+    top: 22%;
+    mask-image: linear-gradient(transparent, black 27%);
+  }
+  .chapter:not(.signals) {
+    top: 14%;
+    translate: none;
+    left: var(--edge);
+    width: calc(100% - 2 * var(--edge));
+    --step: 1.8svh;
+  }
+  .chapter::before {
+    inset: -20vh -10vw -14vh;
+    background: linear-gradient(#080a0df5, #080a0dc9 58%, transparent);
+  }
+  .chapter h2,
+  .cockpit h2,
+  .pitlane h2,
+  .finale h2 {
+    font-size: min(12vw, 8.4svh);
+  }
+  .chapter h2 br {
+    display: none;
+  }
+  .cockpit h2 em {
+    margin: 0;
+  }
+  .chapter p {
+    font-size: clamp(14px, 1.8svh, 20px);
+  }
+  #showCar i {
+    height: 38px;
+    width: 38px;
+  }
+  .chapter .subtitle {
+    font-size: clamp(9px, 1.3svh, 13px);
+    letter-spacing: 0.1em;
+    gap: 9px;
+  }
+  .chapter .subtitle::before {
+    width: 25px;
+  }
+  .chapter .filmLink {
+    gap: 8px;
+  }
+  .choices {
+    gap: 5vw;
+  }
+  .signals h2 {
+    font-size: min(9vw, 6svh);
+    top: 15%;
+  }
+  .signals .subtitle {
+    top: 29.5%;
+  }
+  #sample {
+    inset: 14% 5% auto;
+  }
+  #sample b {
+    font-size: min(13vw, 8svh);
+  }
+  #sample output {
+    font-size: 14px;
+  }
+  #sample input,
+  #sample small {
+    width: 100%;
+    top: 49svh;
+  }
+  #sample small {
+    top: calc(49svh + 33px);
+  }
+  .signals .choices {
+    top: 71%;
+    left: 5%;
+    right: auto;
+  }
+  .signals .filmLink {
+    margin: 0;
+  }
+  .atlas h2 {
+    font-size: min(15vw, 8svh);
+  }
+  .tracks {
+    display: flex;
+    gap: 4vw;
+  }
+  .tracks button {
+    width: auto;
+    flex: 1;
+    justify-content: center;
+    font-size: clamp(14px, 2.2svh, 24px);
+    white-space: nowrap;
+    padding: 0;
+  }
+  .tracks small,
+  .tracks i {
+    display: none;
+  }
+  #raceSummary {
+    font-size: clamp(11px, 1.48svh, 14px);
+    max-width: none;
+    margin-top: 1svh;
+  }
+  #openRace {
+    position: absolute;
+    top: 59svh;
+    margin: 0;
+  }
+  #pitPreview,
+  #prediction {
+    width: min(100%, 530px);
+  }
+  #pitPreview strong,
+  #pitPreview b {
+    font-size: clamp(23px, 4svh, 40px);
+  }
+  #prediction b {
+    font-size: min(9vw, 5.9svh);
+  }
+  #chapterName i {
+    width: 16px;
+  }
+  #chapterName {
+    gap: 8px;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .frontMatter {
+    top: 15%;
+  }
+  .frontMatter h1 {
+    white-space: normal;
+    font-size: min(23vw, 12.5svh);
+    line-height: 1.02;
+  }
+  .frontMatter h1 span:first-child {
+    display: block;
+  }
+  .frontMatter em {
+    margin-right: 0.12em;
+  }
+  #cameraRig #frozen {
+    object-fit: cover;
+    mask-image: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (max-width: 760px) {
+  body:has([data-page="home"]) {
+    --edge: 5vw;
   }
   body:has([data-page="home"]) #filmNav {
     gap: 10px;
@@ -804,272 +1437,202 @@ button.ask {
   #enter {
     font-size: 12px;
     gap: 8px;
-    min-height: 37px;
-    padding: 0 13px;
+    padding: 0 12px;
+    min-height: 38px;
   }
   #openIndex {
     width: 38px;
     height: 38px;
     min-height: 38px;
   }
+  .byline {
+    font-size: 9px;
+    gap: 10px;
+    letter-spacing: 0.24em;
+  }
+  .byline::before,
+  .byline::after {
+    width: 24px;
+  }
   .filmBar {
-    bottom: 32px;
+    bottom: 28px;
   }
   #chapterName,
   #audio {
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: 9px;
+    gap: 7px;
   }
-  #audio {
-    gap: 8px;
+  #chapterName span {
+    letter-spacing: 0.05em;
   }
   #advance {
-    bottom: 49px;
+    bottom: 41px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .down {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  .wave {
+    gap: 2px;
+  }
+  .timeline {
+    gap: 4px;
+  }
+  .timeline span {
+    display: none;
+  }
+  .sample small,
+  .errorReadout,
+  .risk {
+    font-size: 11px;
   }
   .contents {
     grid-template-columns: 1fr;
     gap: 24px;
     margin-top: 10px;
   }
+  #index h2,
+  #index .contents > div + div h2 {
+    font-size: 37px;
+    margin: 0;
+  }
   .contents :is(button, a) {
     padding: 9px 0;
   }
-  .chapter {
-    top: 15%;
-  }
-  .chapter p,
-  .sample {
-    font-size: 15px;
-    margin: 10px 0 14px;
-  }
-  .chapter .subtitle {
-    font-size: 10px;
-    gap: 7px;
-  }
-  .chapter .filmLink,
-  .chapter .choices a,
-  .chapter button.ask {
-    font-size: 14px;
-    gap: 8px;
-  }
-  .chapter h2 {
-    font-size: min(12.8vw, 7.4svh);
-    margin: 10px 0 12px;
-  }
-  .tracks button {
-    font-size: 13px;
-    padding: 6px 9px;
-  }
-  .sample small {
-    font-size: 12px;
-  }
-  .sample {
-    gap: 2px;
-  }
-  .timeline {
-    gap: 4px;
-  }
-  .choices {
-    gap: 12px;
-  }
-  .wave {
-    gap: 2px;
-  }
-  .down {
-    width: 29px;
-    height: 29px;
-    font-size: 16px;
-  }
 }
-@media (max-aspect-ratio: 3/4) {
-  .frontMatter {
-    top: 16%;
-  }
-  .frontMatter h1 {
-    white-space: normal;
-    line-height: 0.88;
-    font-size: min(21vw, 12.5svh);
-  }
-  .frontMatter em {
-    display: inline;
-    font-size: 0.87em;
-    margin-right: 0.08em;
-  }
-  #cameraRig #frozen {
-    top: 0;
-    height: 100%;
-    object-position: 50% 50%;
-    mask-image: none;
-  }
-  #advance {
-    white-space: nowrap;
-  }
-}
-@media (max-height: 640px) and (min-aspect-ratio: 109/100) {
-  .chapter {
-    top: 48%;
-    translate: 0 -50%;
-    width: 43%;
-  }
-  .chapter h2 {
-    font-size: 9vh;
-    margin: 6px 0 9px;
-  }
-  .chapter p,
-  .sample {
-    font-size: 13px;
-    margin: 7px 0 10px;
-  }
-  .chapter .subtitle {
-    font-size: 9px;
-  }
-  .filmBar {
-    bottom: 20px;
-  }
-  #advance {
-    bottom: auto;
-  }
-  .chapter .filmLink,
-  .chapter .choices a,
-  .chapter button.ask {
-    font-size: 12px;
-    min-height: 34px;
-  }
-  .choices {
-    gap: 8px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #sequence {
-    height: 600svh;
-  }
-}
-
 @media (max-width: 375px) {
-  body:has(#main[data-page="home"]) {
-    --edge: 14px;
-  }
-  body:has([data-page="home"]) .brand small {
-    font-size: 6px;
-  }
   #enter {
     font-size: 11px;
     padding: 0 9px;
     white-space: nowrap;
   }
-  #chapterName,
-  #audio {
-    font-size: 9px;
-    gap: 6px;
+  body:has([data-page="home"]) .brand small {
+    font-size: 6px;
   }
   #chapterName i {
     width: 9px;
   }
+  .chapter .filmLink {
+    font-size: 12px;
+  }
 }
-@media (max-height: 740px) and (max-aspect-ratio: 108/100) {
-  .chapter {
-    top: 14%;
+@media (max-height: 740px) and (max-aspect-ratio: 1.08) {
+  .chapter:not(.signals) {
+    --step: 1.2svh;
   }
   .chapter h2 {
-    font-size: min(11.5vw, 6.3svh);
-    margin: 7px 0;
+    font-size: min(11.6vw, 7svh);
   }
-  .chapter p,
-  .sample {
-    font-size: 13px;
-    margin: 5px 0 8px;
+  #chapterName {
+    letter-spacing: 0;
   }
-  .sample output {
-    font-size: 16px;
-  }
-  .sample small {
-    font-size: 11px;
-  }
-  #advance {
-    bottom: 28px;
-  }
-  .filmBar {
-    bottom: 21px;
-  }
-  .chapter .filmLink,
-  .chapter .choices a,
-  .chapter button.ask {
-    font-size: 13px;
+  .chapter .filmLink {
     min-height: 32px;
   }
-  #ask {
-    margin-top: 4px;
-  }
-}
-@media (max-width: 900px) and (min-aspect-ratio: 109/100) {
   #advance {
     bottom: auto;
   }
   #advance span:last-child {
     display: none;
   }
-  .chapter {
-    left: var(--edge);
+  .filmBar {
+    bottom: 21px;
   }
-  .tracks {
-    gap: 4px;
+  #chapterName span {
+    max-width: 65px;
   }
-  .tracks button {
-    padding: 3px 6px;
-    min-height: 34px;
-    font-size: 12px;
+  .signals .choices {
+    top: 75%;
   }
-  .chapter .choices {
-    gap: 8px;
+  #raceSummary {
+    margin-top: 5px;
   }
-  .chapter .choices a {
-    font-size: 12px;
+  #openRace {
+    top: 63svh;
   }
 }
-
-@media (max-height: 500px) and (min-aspect-ratio: 109/100) {
+@media (max-height: 650px) and (min-aspect-ratio: 1.081) {
   body:has([data-page="home"]) .bar {
-    height: 54px;
-    min-height: 54px;
-  }
-  .frontMatter {
-    top: 16%;
-  }
-  .frontMatter h1 {
-    font-size: 15.5svh;
+    height: 55px;
+    min-height: 55px;
   }
   .chapter {
-    top: 50%;
-    width: 41%;
+    --step: 1.8svh;
+    top: 49%;
+  }
+  .chapter h2,
+  .cockpit h2 {
+    font-size: min(8vw, 10.5svh);
+  }
+  .signals {
+    top: 0;
+  }
+  .signals h2 {
+    font-size: 8svh;
+  }
+  .chapter p,
+  .sample {
+    font-size: 13px;
   }
   .chapter .subtitle {
-    font-size: 8px;
+    font-size: 9px;
   }
-  .chapter .ask {
-    margin-top: 4px;
+  .chapter .filmLink {
+    font-size: 12px;
+    min-height: 30px;
+    gap: 7px;
+    margin-top: 6px;
   }
-  .sample {
-    gap: 0;
-  }
-  .sample output {
-    font-size: 16px;
-  }
-  .sample small {
+  .sample small,
+  .risk,
+  .errorReadout,
+  #raceSummary {
     font-size: 11px;
   }
   #chapterName,
   #audio {
     font-size: 9px;
   }
+  #advance {
+    bottom: auto;
+  }
   #advance span:last-child {
     display: none;
   }
-  #cameraRig #frozen {
-    mask-image: linear-gradient(
-      90deg,
-      transparent 8%,
-      #000 24% 76%,
-      transparent 92%
-    );
+  #showCar i {
+    height: 30px;
+    width: 30px;
+    font-size: 20px;
+  }
+  .filmBar {
+    bottom: 17px;
+  }
+  .frontMatter {
+    top: 16%;
+  }
+  .frontMatter h1 {
+    font-size: 15svh;
+  }
+  .byline {
+    display: none;
+  }
+  .tracks button {
+    font-size: 14px;
+    min-height: 32px;
+    padding: 4px 0;
+  }
+  .sample input[type="range"] {
+    min-height: 28px;
+  }
+  #sample small {
+    top: calc(56svh + 25px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sequence {
+    height: 600svh;
   }
 }
