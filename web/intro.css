@@ -86,140 +86,6 @@ button.primary:hover:not(:disabled) {
   max-width: none;
   padding: 0;
 }
-#garage {
-  margin: auto;
-  width: min(1080px, 96%);
-  height: fit-content;
-  max-height: 96dvh;
-  padding: clamp(16px, 3vw, 38px);
-  border: 1px solid #454b54;
-  border-radius: 6px;
-  background: radial-gradient(ellipse at 50% 37%, #313a48, #101319 65%);
-}
-#garage::backdrop {
-  background: #030508eb;
-}
-#carTitle {
-  margin: 0;
-  font:
-    italic 800 36px/1 Grid,
-    sans-serif;
-  text-transform: uppercase;
-}
-#exit {
-  background: none;
-  border-radius: 50%;
-  width: 42px;
-  padding: 0;
-}
-#stage {
-  position: relative;
-  height: clamp(220px, 49vh, 500px);
-  display: grid;
-  place-items: center;
-}
-#stage canvas {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
-}
-#stage canvas:active {
-  cursor: grabbing;
-}
-#stage p {
-  position: absolute;
-  bottom: 0;
-  font-size: 13px;
-  margin: 0;
-  pointer-events: none;
-  text-align: center;
-}
-#stage img {
-  width: 100%;
-  height: 80%;
-  object-fit: contain;
-  position: absolute;
-  top: 0;
-}
-.views {
-  display: flex;
-  gap: 10px;
-  margin: 20px 0;
-  justify-content: center;
-}
-.views button[aria-pressed="true"] {
-  background: white;
-  color: #101318;
-}
-#component {
-  border-top: 1px solid #ffffff33;
-  padding-top: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-#component p {
-  margin: 0;
-  max-width: 52ch;
-}
-#component a {
-  flex: none;
-}
-@media (max-width: 700px) {
-  #component {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .views {
-    gap: 5px;
-  }
-  .views button {
-    padding: 7px;
-    font-size: 13px;
-  }
-  #stage {
-    height: clamp(180px, 35vh, 340px);
-  }
-}
-.marker {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  min-height: 34px;
-  width: 34px;
-  padding: 0;
-  border-radius: 50%;
-  background: #0b0d1073;
-  border: 1px solid #ffffffb0;
-  box-shadow: 0 1px 10px #0008;
-}
-.marker::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: white;
-}
-.marker:hover:not(:disabled),
-.marker:focus-visible {
-  background: var(--red);
-  border-color: white;
-}
-.marker:active:not(:disabled) {
-  transform: translate(-50%, -50%);
-}
-.marker.selected {
-  background: var(--red);
-  border-color: white;
-}
-
 /* The film and the workstation share the identity, but have separate navigation. */
 #filmNav {
   display: none;
@@ -304,7 +170,7 @@ body:has([data-page="home"]) #filmNav {
   background: #ffffff32;
 }
 #sequence {
-  height: 760svh;
+  height: 990svh;
   background: #080a0c;
 }
 #screen {
@@ -892,26 +758,6 @@ body:has([data-page="home"]) {
   font-size: 1.18em;
   margin: -0.1em 0 0.05em 0.22em;
 }
-#showCar {
-  border: none;
-}
-#showCar i {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  font: 300 32px/1 var(--reading);
-  border: 1px solid var(--flame);
-  transition:
-    transform 0.38s,
-    background 0.38s;
-}
-#showCar:hover i {
-  transform: rotate(90deg);
-  background: var(--flame);
-  color: #090a0c;
-}
 .sample {
   font-size: clamp(15px, 1.22vw, 22px);
   font-weight: 600;
@@ -1308,10 +1154,6 @@ body:has([data-page="home"]) {
   .chapter p {
     font-size: clamp(14px, 1.8svh, 20px);
   }
-  #showCar i {
-    height: 38px;
-    width: 38px;
-  }
   .chapter .subtitle {
     font-size: clamp(9px, 1.3svh, 13px);
     letter-spacing: 0.1em;
@@ -1602,11 +1444,6 @@ body:has([data-page="home"]) {
   #advance span:last-child {
     display: none;
   }
-  #showCar i {
-    height: 30px;
-    width: 30px;
-    font-size: 20px;
-  }
   .filmBar {
     bottom: 17px;
   }
@@ -1633,6 +1470,50 @@ body:has([data-page="home"]) {
 }
 @media (prefers-reduced-motion: reduce) {
   #sequence {
-    height: 600svh;
+    height: 700svh;
+  }
+}
+
+.chapter.slide {
+  width: 32%;
+  pointer-events: none;
+}
+.slide h2 {
+  font-size: min(7.45vw, 12svh);
+}
+.slide h2 em {
+  word-spacing: 0.08em;
+}
+.slide p {
+  max-width: 28ch;
+}
+.slide::before {
+  inset: -65vh -30% -65vh -30%;
+  background: linear-gradient(90deg, #020407ed, #03040977 54%, transparent);
+}
+#toSignals:hover span {
+  transform: translateY(4px);
+}
+@media (max-aspect-ratio: 1.08) {
+  .chapter.slide {
+    top: max(76px, 12%);
+    width: calc(100% - 2 * var(--edge));
+  }
+  .slide::before {
+    inset: -30vh -10vw -6vh;
+    background: linear-gradient(#030406, #030406e6 60%, transparent);
+  }
+  .slide p {
+    max-width: 40ch;
+    font-size: clamp(13px, 1.7svh, 18px);
+  }
+  .slide h2 {
+    font-size: min(10vw, 6svh);
+    margin: 1svh 0;
+  }
+}
+@media (max-height: 620px) {
+  .slide p {
+    font-size: 13px;
   }
 }

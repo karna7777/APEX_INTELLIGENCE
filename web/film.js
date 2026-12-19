@@ -1,3 +1,4 @@
+import { corner } from "./corner.js";
 import { optics } from "./optics.js";
 import { circuits } from "./circuits.js";
 // A single reversible timeline keeps the image mask, particle field and data in sync.
@@ -20,7 +21,8 @@ function path(ctx, points, close = false) {
   ctx.stroke();
 }
 
-export function makeFilm(screen) {
+export function makeFilm(screen, repaint) {
+  const pursuit = corner(repaint);
   const rig = screen.querySelector("#cameraRig");
   let lens,
     aimX = 0,
@@ -47,14 +49,21 @@ export function makeFilm(screen) {
     angle: random() * 6.28,
     size: random(),
   }));
+  let slowFrames = 0,
+    soft = false;
+  function resolution(fast) {
+    soft = fast;
+    const budget = fast ? 410000 : 2400000;
+    const ratio = Math.min(1.5, devicePixelRatio, Math.sqrt(budget / (w * h)));
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+  }
   function resize() {
     w = screen.clientWidth;
     h = screen.clientHeight;
     narrow = w / h < 1.08;
-    const ratio = Math.min(1.5, devicePixelRatio);
-    canvas.width = w * ratio;
-    canvas.height = h * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    resolution(false);
     pixels = null;
   }
   resize();
@@ -279,15 +288,45 @@ export function makeFilm(screen) {
     }
     ctx.restore();
   }
-  function paint(p, reduced) {
+  function paint(cue, reduced, position, traveling) {
     const now = performance.now();
+    // Drop only the background raster budget on sustained slow frames.
+    // Controls and type stay native resolution; restore fine detail at rest.
+    if (!reduced && traveling && position < 1.84) {
+      if (now - last > 32 && now - last < 1000) slowFrames++;
+      else if (!soft) slowFrames = Math.max(0, slowFrames - 1);
+      if (!soft && slowFrames >= 3) resolution(true);
+    } else {
+      if (soft) resolution(false);
+      slowFrames = 0;
+    }
     const inertia = 1 - Math.exp(-Math.min(40, now - last) / 90);
     last = now;
     mouseX += inertia * (aimX - mouseX);
     mouseY += inertia * (aimY - mouseY);
     const moving =
       !reduced && Math.abs(mouseX - aimX) + Math.abs(mouseY - aimY) > 0.001;
-    render(p, reduced);
+    if (position > 0 && position < 2) pursuit.load();
+    const shot = position < 2 ? position : cue;
+    if (shot >= 0.45 && shot <= 1.61 && pursuit.ready()) {
+      ctx.clearRect(0, 0, w, h);
+    } else {
+      const filmTime =
+        shot < 1
+          ? shot * 0.93
+          : shot < 2
+            ? 0.85 + 0.15 * phase(shot, 1.62, 2)
+            : shot - 1;
+      render(filmTime, reduced);
+    }
+    pursuit.paint(
+      ctx,
+      w,
+      h,
+      shot,
+      reduced ? 0 : mouseX * 12,
+      reduced ? 0 : mouseY * 9,
+    );
     return moving;
   }
   function render(p, reduced) {
@@ -313,7 +352,9 @@ export function makeFilm(screen) {
     const trace = 0.15 * phase(p, 1.42, 1.88) * (1 - phase(p, 2.15, 2.82));
     const ratio = w / h;
     const usePlate =
-      !reduced && (p >= 1 || ratio <= 0.75 || (ratio >= 1.5 && ratio < 2));
+      !reduced &&
+      !soft &&
+      (p >= 1 || ratio <= 0.75 || (ratio >= 1.5 && ratio < 2));
     if (
       usePlate &&
       lens === undefined &&
@@ -407,7 +448,9 @@ export function makeFilm(screen) {
     return Math.round(((x - start) / (end - start)) * (rows.length - 1));
   }
   return {
+    warm: pursuit.load,
     dispose() {
+      pursuit.dispose();
       lens?.dispose();
     },
     paint,

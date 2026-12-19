@@ -9,7 +9,7 @@
       "CSS",
       "JavaScript",
       "SVG",
-      "Three.js"
+      "Canvas 2D and WebGL 2"
     ]
   },
   "sources": {
@@ -23,6 +23,8 @@
       "web/assets/display.ttf",
       "web/assets/OFL.txt",
       "web/assets/frozen.webp",
+      "web/assets/overhead.webp",
+      "web/assets/asphalt.webp",
       "web/assets/frozen-mobile.webp",
       "web/assets/visor.webp",
       "web/assets/pitwall.webp",

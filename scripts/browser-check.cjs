@@ -96,7 +96,7 @@ const { chromium } = require("playwright-core"),
             ),
         ),
       );
-      assert.equal(await p.locator(".timeline button").count(), 6);
+      assert.equal(await p.locator(".timeline button").count(), 7);
       assert.equal(
         await p.evaluate(() =>
           performance
@@ -109,34 +109,25 @@ const { chromium } = require("playwright-core"),
       await check("index", "#index[open]");
       assert.equal(await p.locator("#index a").count(), 7);
       await p.click('#index [data-seek="1"]');
-      await wait(".chapter:not([inert]) #showCar");
-      await p.click("#showCar");
-      await check("car", "#stage canvas, #stage img");
-      if (await p.locator("#stage canvas").count()) {
-        await p.locator("#stage canvas").press("ArrowRight");
-        await p.getByRole("button", { name: "Focus on cockpit" }).click();
-        assert.equal(
-          await p.getAttribute("#component a", "href"),
-          "#telemetry",
-        );
-      }
-      await p.click('[data-view="tyres"]');
-      assert.equal(await p.getAttribute("#component a", "href"), "#strategy");
-      await p.keyboard.press("Escape");
+      await check("corner", ".chapter:not([inert]).slide");
+      assert.equal(await p.locator("#garage, #showCar").count(), 0);
+      await p.click('.timeline [data-seek="2"]');
+      await check("cockpit", ".chapter:not([inert]) #toSignals");
+      await p.click("#toSignals");
       for (const [i, selector] of [
-        [2, "#sample input"],
-        [3, "#raceSummary"],
-        [4, "#pitPreview input"],
-        [5, "#prediction input"],
+        [3, "#sample input"],
+        [4, "#raceSummary"],
+        [5, "#pitPreview input"],
+        [6, "#prediction input"],
       ]) {
-        await p.click('.timeline [data-seek="' + i + '"]');
+        if (i !== 3) await p.click('.timeline [data-seek="' + i + '"]');
         await wait(".chapter:not([inert]) " + selector);
         await p.waitForFunction(
           (index) =>
             Math.abs(
               (window.scrollY /
                 (document.documentElement.scrollHeight - innerHeight)) *
-                5 -
+                6 -
                 index,
             ) < 0.01,
           i,
@@ -148,13 +139,13 @@ const { chromium } = require("playwright-core"),
           selector,
         );
         await check("scene" + i, selector);
-        if (i === 2 || i === 4 || i === 5) {
+        if (i === 3 || i === 5 || i === 6) {
           const input = p.locator(selector);
           const before = await input.getAttribute("aria-valuetext");
           await input.press("ArrowRight");
           assert.notEqual(await input.getAttribute("aria-valuetext"), before);
         }
-        if (i === 4 && width === 1440) {
+        if (i === 5 && width === 1440) {
           assert.equal(await p.locator(".lapNumbers span").count(), 20);
           assert.equal(
             await p
@@ -170,11 +161,11 @@ const { chromium } = require("playwright-core"),
       }
       const strip = await p.locator(".timeline").boundingBox();
       const y = strip.y + strip.height / 2;
-      await p.mouse.move(strip.x + (strip.width * 11) / 12, y);
+      await p.mouse.move(strip.x + (strip.width * 13) / 14, y);
       await p.mouse.down();
-      await p.mouse.move(strip.x + (strip.width * 5) / 12, y, { steps: 5 });
+      await p.mouse.move(strip.x + strip.width / 2, y, { steps: 5 });
       await p.mouse.up();
-      await wait('.timeline [data-seek="2"][aria-current="step"]');
+      await wait('.timeline [data-seek="3"][aria-current="step"]');
       await p.click("#enter");
       await check("mission", "#useLap");
       if (width === 390)

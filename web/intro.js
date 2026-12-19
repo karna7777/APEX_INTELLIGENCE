@@ -1,9 +1,9 @@
 import { $, get, api, state as S, clock, signed, n } from "./core.js";
-import { bindCar } from "./tour.js";
 import { makeFilm } from "./film.js";
 
 const chapters = [
   "The frozen millisecond",
+  "Through the corner",
   "Inside the cockpit",
   "Driver telemetry",
   "Circuit archive",
@@ -32,11 +32,16 @@ export function render(main) {
         <div class="byline">A motorsport study</div>
         <h1><span>Anatomy</span> <em>of</em> <span>Speed</span></h1>
       </div>
+      <section class="chapter slide" inert>
+        <div class="subtitle">Corner study</div>
+        <h2>Catch<br> <em>the slide</em></h2>
+        <p>The rear steps out. A touch of opposite steering brings the car back in line.</p>
+      </section>
       <section class="chapter cockpit" inert>
         <div class="subtitle">Driver perspective</div>
         <h2>Behind<br> <em>the visor</em></h2>
         <p>A lift, a shift, a brush of the brakes. In the cockpit it’s instinct. At the pit wall it’s a signal.</p>
-        <button id="showCar" class="filmLink" aria-haspopup="dialog"><i aria-hidden="true">+</i> Explore the car in 3D ${arrow}</button>
+        <button id="toSignals" class="filmLink" data-seek="3">Follow the telemetry <span aria-hidden="true">↓</span></button>
       </section>
       <section class="chapter signals" inert>
         <h2>Speed <em>trace</em></h2>
@@ -86,18 +91,7 @@ export function render(main) {
         .map((a) => `<a href="${a.hash}">${a.textContent}${arrow}</a>`)
         .join("")}<button id="askMenu">Race Engineer ${arrow}</button></div>
     </div>
-  </dialog>
-    <dialog id="garage" aria-labelledby="carTitle">
-      <div class="row"><h2 id="carTitle">Explore the car</h2><button id="exit" aria-label="Close 3D viewer">✕</button></div>
-      <div id="stage"><p role="status">Preparing the 3D model…</p></div>
-      <div class="views" aria-label="Car views" role="group">
-        <button data-view="front">Front wing</button>
-        <button data-view="cockpit">Cockpit</button>
-        <button data-view="tyres">Rear tyres</button>
-      </div>
-      <div id="component" aria-live="polite"></div>
-    </dialog>`;
-  const unbind = bindCar();
+  </dialog>`;
   const sections = [...main.querySelectorAll(".frontMatter,.chapter")];
   const seek = [...main.querySelectorAll(".timeline button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -106,7 +100,7 @@ export function render(main) {
   const index = $("#index");
   const controller = new AbortController();
   const { signal } = controller;
-  const film = makeFilm(screen);
+  const film = makeFilm(screen, schedule);
   let frame = 0,
     current = -1,
     position = 0,
@@ -139,7 +133,7 @@ export function render(main) {
     else if (Math.abs(diff) < 0.002) position = target;
     else position += diff * (1 - Math.exp(-elapsed / 69));
     if (!loading && target > 0) preload();
-    if (target > 1.85 && !$("#pit").src) {
+    if (target > 2.85 && !$("#pit").src) {
       $("#pit").src = "/assets/pitwall.webp";
       $("#finish").src = "/assets/finish.webp";
       loadScenarios();
@@ -169,7 +163,11 @@ export function render(main) {
       });
     }
     sections.forEach((section, i) => {
-      const offset = i - cue;
+      let offset = i - cue;
+      // Give the shot room to take over before the driver's caption arrives.
+      if (i === 0) offset = -position * 2.48;
+      if (i === 1) offset = (1 - position) * 1.4;
+      if (i === 2 && position < 2) offset = (2 - position) * 1.72;
       section.style.visibility = Math.abs(offset) > 0.5 ? "hidden" : "visible";
       section.style.opacity = Math.min(
         1,
@@ -178,7 +176,8 @@ export function render(main) {
       if (Math.abs(offset) <= 0.5) {
         const d = offset * 2;
         const moves = [
-          `translateY(${d * 16}vh) scale(${1 - d * 0.34})`,
+          `translateY(${d * 5}vh) scale(${1 - d * 0.16})`,
+          `translate3d(${d * -7}vw,${d * 4}vh,0)`,
           `translateX(${d * 9}vw) rotateY(${-d * 15}deg)`,
           `translateY(${d * 6}vh)`,
           `translateX(${-d * 8}vw)`,
@@ -193,7 +192,15 @@ export function render(main) {
         Math.min(1, Math.max(0, position - i + 1)),
       );
     });
-    if (film.paint(cue, reduced.matches)) schedule();
+    if (
+      film.paint(
+        cue,
+        reduced.matches,
+        position,
+        position !== target || glide !== 0,
+      )
+    )
+      schedule();
     if (audio) audio.move(position, Math.abs(diff));
     if (!reduced.matches && position !== target) schedule();
   }
@@ -202,9 +209,52 @@ export function render(main) {
     target = Math.max(0, Math.min(last, (scrollY * last) / travel));
     schedule();
   }
-  function jump(i) {
+  let glide = 0;
+  function stopGlide() {
+    if (glide) {
+      cancelAnimationFrame(glide);
+      glide = 0;
+      schedule();
+    }
+  }
+  for (const event of [
+    "wheel",
+    "pointerdown",
+    "touchstart",
+    "keydown",
+    "resize",
+  ])
+    window.addEventListener(event, stopGlide, { signal, passive: true });
+  reduced.addEventListener("change", stopGlide, { signal });
+  function jump(i, play = false) {
+    stopGlide();
     index.close();
     const top = (i * (sequence.offsetHeight - screen.offsetHeight)) / last;
+    // Play the camera pass only on explicit advance. Wheel and touch always
+    // use the native scroll offset and can take over immediately.
+    if (play && !reduced.matches && i > 0 && i <= 2 && position < i) {
+      const from = scrollY;
+      let elapsed = 0,
+        previous = performance.now();
+      const duration = Math.max(360, (i - position) * 1570);
+      const step = (now) => {
+        // Never jump across the corner when a device misses a frame.
+        elapsed += Math.min(90, Math.max(0, now - previous));
+        previous = now;
+        const t = Math.min(1, elapsed / duration);
+        window.scrollTo({
+          top: from + (top - from) * t * t * (3 - 2 * t),
+          behavior: "instant",
+        });
+        if (t < 1) glide = requestAnimationFrame(step);
+        else {
+          glide = 0;
+          schedule();
+        }
+      };
+      glide = requestAnimationFrame(step);
+      return;
+    }
     window.scrollTo({
       top,
       behavior:
@@ -254,7 +304,7 @@ export function render(main) {
     }
     drag = null;
   };
-  $("#advance").onclick = () => jump((current + 1) % chapters.length);
+  $("#advance").onclick = () => jump((current + 1) % chapters.length, true);
   $("#openIndex").onclick = () => index.showModal();
   $("#closeIndex").onclick = () => index.close();
   $("#askMenu").onclick = $("#ask").onclick = () => {
@@ -418,7 +468,7 @@ export function render(main) {
       };
       slider.oninput();
       function inspect(e) {
-        const overGraph = current === 2 && e.target === screen;
+        const overGraph = current === 3 && e.target === screen;
         if (!overGraph) {
           screen.removeAttribute("data-chart-hit");
           return;
@@ -496,14 +546,16 @@ export function render(main) {
     });
   }
   scroll();
-
+  const warm = setTimeout(film.warm, 420);
   return () => {
+    clearTimeout(warm);
+    stopGlide();
     controller.abort();
 
     cancelAnimationFrame(frame);
     audio?.close();
     film.dispose();
-    unbind();
+
     index.close();
     document.querySelector(".brand").onclick = null;
     $("#openIndex").onclick = null;

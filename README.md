@@ -6,11 +6,11 @@ APEX Intelligence is a motorsport research application for exploring historical 
 
 ## Hosted workstation
 
-[Anatomy of Speed](https://apex-intelligence-lab.vercel.app) is a six-chapter introduction. Scroll in either direction, click or drag the chapter strip, or jump straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). Sound is opt-in. Reduced motion switches scenes without the camera moves and particle transitions.
+[Anatomy of Speed](https://apex-intelligence-lab.vercel.app) is a seven-chapter introduction. Scroll in either direction, click or drag the chapter strip, or jump straight to [Mission Control](https://apex-intelligence-lab.vercel.app/#mission). Sound is opt-in. Reduced motion switches scenes without the camera moves and particle transitions.
 
 The film uses a WebGL 2 shader for focus, light and transitions over still artwork. Without WebGL the same chapters use CSS masks and canvas graphics. Anton, Instrument Serif, Manrope and Barlow Condensed are bundled with their licenses in [web/assets](web/assets).
 
-The cockpit chapter opens an optional Three.js car viewer. Drag or use the arrow keys to rotate the illustrative car. A photo tour is available without WebGL 2. Later chapters carry the selected telemetry window, race, simulated stop or scored lap into the corresponding workspace.
+Scroll forward or backward to follow the car through an illustrated wet corner. The path, oversteer and tyre spray are choreographed for the film. Reduced motion shows a fixed view of the bend. Later chapters carry the selected telemetry window, race, simulated stop or scored lap into the corresponding workspace.
 
 The film uses original generated artwork. The speed trace shows five-second averages for driver 1 at Lusail in 2023. The transition to the circuit outline is illustrative. The telemetry does not include corner coordinates. Circuit outlines are adapted from [Tomislav Bacinger’s f1-circuits](https://github.com/bacinger/f1-circuits) under the [MIT license](web/assets/circuits-LICENSE.txt).
 
